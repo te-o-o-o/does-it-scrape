@@ -3,52 +3,16 @@
   "version": "v5.1.2",
   "sites": {
     "github": {
-      "search": [
-        "python3",
-        "skill/skills/last30days/scripts/last30days.py",
-        "Claude Code",
-        "--search",
-        "github",
-        "--emit",
-        "json",
-        "--no-browser-cookies"
-      ]
+      "search": ["python3", "skill/skills/last30days/scripts/last30days.py", "Claude Code", "--search", "github", "--emit", "json", "--no-browser-cookies"]
     },
     "youtube": {
-      "search": [
-        "python3",
-        "skill/skills/last30days/scripts/last30days.py",
-        "Claude Code",
-        "--search",
-        "youtube",
-        "--emit",
-        "json",
-        "--no-browser-cookies"
-      ]
+      "search": ["python3", "skill/skills/last30days/scripts/last30days.py", "Claude Code", "--search", "youtube", "--emit", "json", "--no-browser-cookies"]
     },
     "reddit": {
-      "search": [
-        "python3",
-        "skill/skills/last30days/scripts/last30days.py",
-        "Claude Code",
-        "--search",
-        "reddit",
-        "--emit",
-        "json",
-        "--no-browser-cookies"
-      ]
+      "search": ["python3", "skill/skills/last30days/scripts/last30days.py", "Claude Code", "--search", "reddit", "--emit", "json", "--no-browser-cookies"]
     },
     "tiktok": {
-      "search": [
-        "python3",
-        "skill/skills/last30days/scripts/last30days.py",
-        "Claude Code",
-        "--search",
-        "tiktok",
-        "--emit",
-        "json",
-        "--no-browser-cookies"
-      ]
+      "search": ["python3", "skill/skills/last30days/scripts/last30days.py", "Claude Code", "--search", "tiktok", "--emit", "json", "--no-browser-cookies"]
     }
   }
 }
