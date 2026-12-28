@@ -1,0 +1,80 @@
+{
+  "repo": "https://github.com/curl/curl",
+  "version": "8.24.0",
+  "unnamed": [
+    "control",
+    "github",
+    "youtube",
+    "reddit",
+    "x",
+    "amazon",
+    "tiktok",
+    "cloudflare"
+  ],
+  "sites": {
+    "control": {
+      "page": [
+        "curl",
+        "-sL",
+        "--compressed",
+        "https://www.rfc-editor.org/rfc/rfc2324.html"
+      ]
+    },
+    "github": {
+      "thread": [
+        "curl",
+        "-sL",
+        "--compressed",
+        "https://github.com/bitcoin/bitcoin/issues/1"
+      ]
+    },
+    "youtube": {
+      "info": [
+        "curl",
+        "-sL",
+        "--compressed",
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      ]
+    },
+    "reddit": {
+      "post": [
+        "curl",
+        "-sL",
+        "--compressed",
+        "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/"
+      ]
+    },
+    "x": {
+      "post": [
+        "curl",
+        "-sL",
+        "--compressed",
+        "https://x.com/jack/status/20"
+      ]
+    },
+    "amazon": {
+      "product": [
+        "curl",
+        "-sL",
+        "--compressed",
+        "https://www.amazon.com/dp/0135957052"
+      ]
+    },
+    "tiktok": {
+      "video": [
+        "curl",
+        "-sL",
+        "--compressed",
+        "https://www.tiktok.com/@scout2015/video/6718335390845095173"
+      ]
+    },
+    "cloudflare": {
+      "page": [
+        "curl",
+        "-sL",
+        "--compressed",
+        "https://www.scrapingcourse.com/cloudflare-challenge"
+      ]
+    }
+  }
+}
