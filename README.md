@@ -4,7 +4,7 @@
 
 <p align="center"><sub>Go · zero dependencies · tested on macOS (Apple silicon) · MIT</sub></p>
 
-<p align="center"><a href="#thanks">Thanks</a> · <a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#run-a-test">Run a test</a> · <a href="#add-a-scraper">Add a scraper</a> · <a href="docs/notes.md">Notes</a></p>
+<p align="center"><a href="#thanks">Thanks</a> · <a href="#features">Features</a> · <a href="#how-we-test">How we test</a> · <a href="#install">Install</a> · <a href="#run-a-test">Run a test</a> · <a href="#add-a-scraper">Add a scraper</a> · <a href="docs/notes.md">Notes</a></p>
 
 > [!NOTE]
 > No logged-in account has been used so far, so the data is not complete yet: some scrapers need one to read sites like Reddit or X.
@@ -32,6 +32,40 @@ Thank you to each of them, and to everyone who maintains them:
 - **One HTML page.** The results become a single animated page that opens from disk.
 
 Tested so far: agent-reach, scrapling, crawl4ai, last30days and curl, on up to eight sites: a control page, YouTube, GitHub, Reddit, X, Amazon, TikTok and a Cloudflare demo.
+
+## How we test
+
+One question for every scraper: **does it bring back what we know is on the page?**
+
+1. **Install** it as its docs say, in its own container, at a fixed version.
+2. **Point it** at public pages where we already know a few exact facts: a title, an author, a sentence.
+3. **Run it** five times per site, in a new container each time. No account, no paid key, no proxy.
+4. **Compare** its output with the facts. All of them must be there. A program decides, not an AI.
+5. **Read the logs** of the failures, to see what stood in the way and rule out a mistake of ours.
+
+These are the commands we ran:
+
+| Tool | Sites | Command |
+|---|---|---|
+| **curl** 8.24.0 | All | `curl -sL --compressed <url>` |
+| **agent-reach** v1.6.3 | GitHub | `agent-reach github read <repo or url>` |
+| | YouTube | `agent-reach youtube read <url>`<br>`agent-reach youtube subtitle <url>` |
+| | Reddit | `agent-reach reddit read <url>` |
+| | X | `agent-reach twitter thread <url>` |
+| | Control page, Amazon, TikTok | `agent-reach read <url>` |
+| **crawl4ai** v0.9.7 | Control page, GitHub, YouTube | `crwl crawl <url> -o markdown` |
+| | Reddit, X, Amazon, TikTok, Cloudflare demo | `crwl crawl <url> -b enable_stealth=true -c magic=true,delay_before_return_html=8 -o markdown` |
+| **scrapling** v0.5.4 | Control page, GitHub | `scrapling extract get <url> out.md` |
+| | YouTube, Reddit, X, Amazon, TikTok | `scrapling extract fetch <url> out.md --network-idle` |
+| | Cloudflare demo | `scrapling extract fetch <url> out.md --solve-cloudflare` |
+| **last30days** v5.1.2 | GitHub, YouTube | `python3 last30days.py "Claude Code" --search <site> --emit json --no-browser-cookies` |
+
+> [!TIP]
+> Did we get a command wrong, or miss a better way to use a tool? [Open an issue](https://github.com/te-o-o-o/does-it-scrape/issues/new) with the command we should have run, and we will test again.
+
+last30days searches instead of reading a given page, so we ask the site itself whether one of its results is real.
+
+The results are a snapshot from one computer and one connection, on one or two pages per site. What each verdict means, how each tool reads pages and the other limits are in [docs/method.md](docs/method.md).
 
 ## Install
 
