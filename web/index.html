@@ -48,7 +48,7 @@ h2{font-size:18px;line-height:1.3;font-weight:500;margin-bottom:16px}
 html:has(dialog[open]){overflow:hidden}
 .dive{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--text);overflow:hidden auto;overscroll-behavior:contain} .dive::backdrop{background:none} #deep{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .around{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) min(32vw,46vh,400px) minmax(0,1fr);gap:0 clamp(40px,7vw,120px);align-items:center;max-width:1320px;margin:auto;padding:64px 32px} .orb{position:relative;aspect-ratio:1}
-.about{justify-self:end;width:min(100%,330px)} .about h2{font-size:30px;font-weight:300;font-stretch:112%;line-height:1.2;margin-bottom:4px} .about>p{color:var(--v);font-size:17px;margin-bottom:22px} .about dl{grid-template-columns:1fr;gap:2px} .about dt{font-size:13px} .about dd{margin-bottom:12px}
+.about{justify-self:end;width:min(100%,330px)} .about h2{font-size:30px;font-weight:300;font-stretch:112%;line-height:1.2;margin-bottom:4px} .about>p{color:var(--v);font-size:17px;margin-bottom:22px} .about dl{grid-template-columns:1fr;gap:2px} .about dt{font-size:13px} .about dd{margin-bottom:12px;color:var(--text)} .facts li{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:start;padding:2px 0} .facts svg{width:16px;height:16px;margin-top:3px;fill:none;stroke:var(--v);stroke-width:1.8} .facts small{color:var(--muted);font-size:13px;line-height:23px;font-variant-numeric:tabular-nums}
 .shots{display:grid;gap:22px;width:min(100%,300px)} .shots li{display:grid;grid-template-columns:24px 1fr;gap:0 14px;align-items:center} .shots svg{width:24px;height:24px;fill:none;stroke:var(--v);stroke-width:1.2;grid-row:span 2} .shots b{font-weight:400;color:var(--v);line-height:1.35} .shots small{color:var(--muted);font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums}
 .about,.shots li,.shut,#kanji{animation:rise .7s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(.35s + var(--i,0)*.09s)} @keyframes rise{from{opacity:0;translate:0 8px}} .dive :is(.about,.shots,.shut,#kanji){transition:opacity .22s} .dive.out :is(.about,.shots,.shut,#kanji){opacity:0} .calm .dive *{animation:none!important}
 .shut{position:fixed;z-index:1;top:22px;right:26px;width:44px;height:44px;display:grid;place-items:center;color:var(--muted);transition:color .3s,opacity .22s} .shut:hover{color:var(--text)} .shut svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.2;transition:rotate .5s cubic-bezier(.16,1,.3,1)} .shut:hover svg{rotate:90deg}
@@ -62,7 +62,7 @@ footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
 .calm *{transition:none!important}
 @media(max-width:1080px){.around{gap:0 44px}}
 @media(max-width:820px){.wrap{padding-inline:16px} .top{text-align:left;justify-items:start} .tools{justify-content:flex-start;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:14px 16px 6px;max-width:100vw} .pick{width:auto;flex:1 0 98px} .pick b{white-space:nowrap} .score{width:88%} .tool{position:static;margin:0;width:auto;text-align:left;padding:18px 0 14px 78px} .sites{margin-left:44px} .site .tag{justify-content:flex-start} .site.site{gap:10px;transform:none!important;position:relative;left:auto!important;top:auto!important;width:100%;flex-direction:row;text-align:left} .site .tag.tag{flex-direction:row} .site .tag.tag path{transform-origin:2.5px 6px} tbody th{white-space:nowrap!important} th svg{margin-right:7px!important}
-.result{justify-content:flex-start} #summary{width:100%} .how{columns:1} .around{grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:56px 24px 40px} .orb{width:190px;justify-self:center;order:-1} .about{display:contents} .about h2{margin:0} .about>p{margin:-24px 0 0} #evidence{order:1} .shots{width:auto;gap:16px} .shut{top:10px;right:10px} th,td{padding-right:8px;white-space:normal;font-size:14px}}
+.result{justify-content:flex-start} #summary{width:100%} .how{columns:1} .around{grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:56px 24px 40px} .orb{width:190px;justify-self:center;order:-1} .about{display:contents} .about h2{margin:0} .about>p{margin:-24px 0 0} #evidence{order:1} .shots{order:2;width:auto;gap:16px} .shut{top:10px;right:10px} th,td{padding-right:8px;white-space:normal;font-size:14px}}
 </style>
 </head>
 <body>
@@ -89,11 +89,12 @@ const DATA = /*DATA*/null; // filled in by `does-it-scrape page`
 const VERDICT = {works:'pass', unreliable:'flaky', 'needs-login':'login', blocked:'blocked', broken:'fail'};
 const LABEL = {pass:'Works', flaky:'Unreliable', fail:'Broken', login:'Needs your login', blocked:'Blocked', none:'Not tested'};
 const WHY = {fail:'Its README promises this site.', login:'Its README asks for an account here. We use none.', blocked:'Its README never names this site.'};
-const OUTCOME = {pass:'expected data', missing:'data missing', error:'error', timeout:'timed out'}, tone = c => c === 'pass' ? 'pass' : 'fail';
+const OUTCOME = {pass:'expected data', partial:'part of the data', missing:'data missing', error:'error', timeout:'timed out'}, tone = c => c === 'pass' ? 'pass' : 'fail';
 const SITES = DATA.sites, TOOLS = DATA.tools;
 const tries = (t, s) => t.results[s.id]?.attempts ?? [], verdict = (t, s) => VERDICT[t.results[s.id]?.verdict] ?? 'none';
 const median = a => { const s = a.map(t => t.seconds).sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const secs = n => (n < 10 ? n.toFixed(1) : Math.round(n)) + ' s', stars = n => n < 1000 ? n : (n / 1000).toFixed(n < 1e5 ? 1 : 0) + 'k';
+const weight = n => n < 1e3 ? n + ' bytes' : n < 1e6 ? Math.round(n / 1e3) + ' KB' : (n / 1e6).toFixed(1) + ' MB';
 const day = d => new Date(d).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -137,15 +138,27 @@ function render() {
   body.append(...SITES.map(s => { const tr = el('tr'), th = el('th'); th.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon(s.id)}"/></svg>`), s.name); tr.append(th, ...TOOLS.map(t => { const v = verdict(t, s), td = el('td', v, LABEL[v]); if (v !== 'none') td.append(el('small', '', secs(median(tries(t, s))))); return td; })); return tr; }));
   $('history').replaceChildren(thead, body);
 }
-const MARK = {pass: 'M7.5 12.5l3 3 6-7', missing: 'M8.5 8.5l7 7M15.5 8.5l-7 7', error: 'M8.5 8.5l7 7M15.5 8.5l-7 7', timeout: 'M12 7.5V12l3 2'};
+const MARK = {pass: 'M7.5 12.5l3 3 6-7', partial: 'M7.5 12h9', missing: 'M8.5 8.5l7 7M15.5 8.5l-7 7', error: 'M8.5 8.5l7 7M15.5 8.5l-7 7', timeout: 'M12 7.5V12l3 2'};
 function evidence(i) {
-  const site = SITES[i], r = tool.results[site.id], v = verdict(tool, site), dl = el('dl'), rows = [];
-  if (WHY[v]) rows.push(['Why', WHY[v]]);
-  if (r) rows.push(['We expected', r.checks.flatMap(c => c === 'search' ? ['a search result the site confirms'] : site.checks[c].map(f => `“${f}”`)).join(', ')], ['Tested', `${day(r.date)}, ${tool.version}`]);
-  else rows.push(['Result', `We have none for ${tool.name} on this site yet.`]);
-  for (const [k, t] of rows) dl.append(el('dt', '', k), el('dd', '', t));
+  const site = SITES[i], r = tool.results[site.id], v = verdict(tool, site), dl = el('dl');
+  const row = (k, ...v) => { const dd = el('dd'); dd.append(...v); dl.append(el('dt', '', k), dd); };
+  if (r) {
+    const walls = [...new Set(r.attempts.map(t => t.wall).filter(Boolean))], all = r.attempts.length;
+    if (walls.length) row('What stood in the way', walls.join(' '));
+    const facts = el('ul', 'facts');
+    for (const c of r.checks) for (const f of c === 'search' ? ['a search result the site confirms'] : site.checks[c]) {
+      // An attempt that failed outright may list nothing as missing: only a pass, or a partial answer without this fact in its list, counts.
+      const got = r.attempts.filter(t => t.outcome === 'pass' || t.outcome === 'partial' && !(t.missing ?? []).includes(`${c}: ${f}`)).length, li = el('li', got === all ? 'pass' : got ? 'flaky' : 'fail');
+      li.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MARK[got ? 'pass' : 'missing']}"/></svg>`), el('span', '', c === 'search' ? f : `“${f}”`), el('small', '', `${got}/${all}`)); facts.append(li);
+    }
+    row(v === 'pass' ? 'What it brought back' : 'What we looked for', facts);
+    row('How it reads this site', tool.how[site.id] ?? tool.how['*']);
+    row('Size of its answer', weight(median(r.attempts.map(t => ({seconds: t.bytes})))));
+    if (WHY[v]) row('Why this verdict', WHY[v]);
+    row('Tested', `${day(r.date)}, ${tool.version}`);
+  } else row('Result', `We have none for ${tool.name} on this site yet.`);
   $('evTitle').textContent = tool.name + ' on ' + site.name; $('evVerdict').textContent = LABEL[v]; $('evVerdict').className = $('kanji').className = v; $('kanji').textContent = KANJI[v];
-  $('evidence').replaceChildren(dl, ...(r ? [el('pre', '', `does-it-scrape run ${tool.name} -site ${site.id}`)] : []));
+  $('evidence').replaceChildren(dl, ...(r ? [el('pre', '', tool.commands[site.id].join('\n'))] : []));
   $('attempts').replaceChildren(...tries(tool, site).map((t, n) => { const li = el('li', tone(t.outcome)); li.style.setProperty('--i', n); li.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="${MARK[t.outcome]}"/></svg>`), el('b', '', OUTCOME[t.outcome]), el('small', '', `Attempt ${n + 1}, ${secs(t.seconds)}`)); return li; }));
 }
 /* The clicked bubble leaves its place in the graph, grows to the centre, and flies back when the dive ends. */

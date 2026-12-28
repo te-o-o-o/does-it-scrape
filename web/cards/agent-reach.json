@@ -4,5 +4,12 @@
   "notes": [
     "Reads web pages through Jina Reader, an outside service.",
     "Its README asks for an account on Reddit and X. We test without one."
-  ]
+  ],
+  "how": {
+    "*": "Asks Jina Reader, an outside service, to read the page for it.",
+    "github": "Asks GitHub's official API, not the web page.",
+    "youtube": "Runs yt-dlp, a separate open-source tool.",
+    "reddit": "Tries OpenCLI in its own browser, then Jina Reader, an outside service.",
+    "x": "Drives its own browser through OpenCLI."
+  }
 }

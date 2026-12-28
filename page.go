@@ -14,9 +14,10 @@ import (
 
 // card is what the page says about a tool besides its results.
 type card struct {
-	Stars   int      `json:"stars"`
-	Promise string   `json:"promise"` // quoted from its README or GitHub description
-	Notes   []string `json:"notes"`
+	Stars   int               `json:"stars"`
+	Promise string            `json:"promise"` // quoted from its README or GitHub description
+	Notes   []string          `json:"notes"`
+	How     map[string]string `json:"how"` // site -> how the tool gets the page; "*" for the others
 }
 
 type pageSite struct {
@@ -29,7 +30,8 @@ type pageTool struct {
 	Repo    string `json:"repo"`
 	Version string `json:"version"`
 	card
-	Results map[string]result `json:"results"` // site -> its series; a site without one was not tested
+	Commands map[string][]string `json:"commands"` // site -> what we ran
+	Results  map[string]result   `json:"results"`  // site -> its series; a site without one was not tested
 }
 
 type pageData struct {
@@ -77,6 +79,21 @@ func fill(tmpl []byte, data pageData) ([]byte, error) {
 	return bytes.Replace(tmpl, []byte(dataSlot), b, 1), nil
 }
 
+// shown is a command as a visitor would type it. Scrapling only writes to a
+// file, so its recipe goes through sh to print that file: not worth showing.
+func shown(cmd []string) string {
+	if len(cmd) > 4 && cmd[0] == "sh" {
+		cmd = append([]string{"scrapling", "extract"}, cmd[4:]...)
+	}
+	words := slices.Clone(cmd)
+	for i, w := range words {
+		if strings.ContainsAny(w, " ?&") {
+			words[i] = "'" + w + "'"
+		}
+	}
+	return strings.Join(words, " ")
+}
+
 func loadPage() (pageData, error) {
 	var data pageData
 	if err := readJSON(filepath.Join("web", "cards.json"), &data); err != nil {
@@ -92,7 +109,7 @@ func loadPage() (pageData, error) {
 		if err := readJSON(path, &rec); err != nil {
 			return data, err
 		}
-		t := pageTool{Name: filepath.Base(filepath.Dir(path)), Repo: rec.Repo, Version: rec.Version, Results: map[string]result{}}
+		t := pageTool{Name: filepath.Base(filepath.Dir(path)), Repo: rec.Repo, Version: rec.Version, Commands: map[string][]string{}, Results: map[string]result{}}
 		if err := readJSON(filepath.Join("web", "cards", t.Name+".json"), &t.card); err != nil {
 			return data, err
 		}
@@ -111,6 +128,9 @@ func loadPage() (pageData, error) {
 				continue
 			}
 			t.Results[id] = r
+			for _, check := range r.Checks {
+				t.Commands[id] = append(t.Commands[id], shown(rec.Sites[id][check]))
+			}
 			tested[id]++
 		}
 		if len(t.Results) == 0 {

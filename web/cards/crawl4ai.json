@@ -4,5 +4,13 @@
   "notes": [
     "On Reddit, X, Amazon, TikTok and the Cloudflare demo, we turned on its stealth and “magic” options.",
     "Its README names none of them, so a failure there is not a broken promise."
-  ]
+  ],
+  "how": {
+    "*": "Opens the page in a headless Chromium browser, then turns it into Markdown.",
+    "reddit": "Opens the page in a headless Chromium browser with its stealth and “magic” options on, waits 8 seconds, then turns it into Markdown.",
+    "cloudflare": "Opens the page in a headless Chromium browser with its stealth and “magic” options on, waits 8 seconds, then turns it into Markdown.",
+    "x": "Opens the page in a headless Chromium browser with its stealth and “magic” options on, waits 8 seconds, then turns it into Markdown.",
+    "amazon": "Opens the page in a headless Chromium browser with its stealth and “magic” options on, waits 8 seconds, then turns it into Markdown.",
+    "tiktok": "Opens the page in a headless Chromium browser with its stealth and “magic” options on, waits 8 seconds, then turns it into Markdown."
+  }
 }

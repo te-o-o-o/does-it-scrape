@@ -4,5 +4,9 @@
   "notes": [
     "It searches instead of reading a given page. An attempt passes when the site itself confirms one of its results.",
     "No result for Reddit yet: the archive it relies on was down when we tested."
-  ]
+  ],
+  "how": {
+    "github": "Searches with GitHub's official API.",
+    "youtube": "Searches with yt-dlp, a separate open-source tool."
+  }
 }

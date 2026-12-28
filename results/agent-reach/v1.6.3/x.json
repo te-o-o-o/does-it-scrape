@@ -10,23 +10,33 @@
   "attempts": [
     {
       "outcome": "error",
-      "seconds": 6.037
+      "seconds": 6.037,
+      "bytes": 682,
+      "wall": "The tool stopped before reading the page: it wants a browser logged in to the site."
     },
     {
       "outcome": "error",
-      "seconds": 4.643
+      "seconds": 4.643,
+      "bytes": 682,
+      "wall": "The tool stopped before reading the page: it wants a browser logged in to the site."
     },
     {
       "outcome": "error",
-      "seconds": 4.66
+      "seconds": 4.66,
+      "bytes": 682,
+      "wall": "The tool stopped before reading the page: it wants a browser logged in to the site."
     },
     {
       "outcome": "error",
-      "seconds": 5.635
+      "seconds": 5.635,
+      "bytes": 682,
+      "wall": "The tool stopped before reading the page: it wants a browser logged in to the site."
     },
     {
       "outcome": "error",
-      "seconds": 4.726
+      "seconds": 4.726,
+      "bytes": 682,
+      "wall": "The tool stopped before reading the page: it wants a browser logged in to the site."
     }
   ]
 }

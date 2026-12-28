@@ -13,35 +13,45 @@
       "seconds": 0.846,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
-      ]
+      ],
+      "bytes": 5065,
+      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
     },
     {
       "outcome": "missing",
       "seconds": 0.375,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
-      ]
+      ],
+      "bytes": 5062,
+      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
     },
     {
       "outcome": "missing",
       "seconds": 0.573,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
-      ]
+      ],
+      "bytes": 5065,
+      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
     },
     {
       "outcome": "missing",
       "seconds": 0.782,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
-      ]
+      ],
+      "bytes": 5065,
+      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
     },
     {
       "outcome": "missing",
       "seconds": 0.978,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
-      ]
+      ],
+      "bytes": 5065,
+      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
     }
   ]
 }

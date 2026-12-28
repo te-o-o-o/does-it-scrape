@@ -4,5 +4,11 @@
   "notes": [
     "On the Cloudflare demo, we used its --solve-cloudflare option.",
     "It reports “Content successfully saved” for Reddit’s “Prove your humanity” page. We count that as a failure."
-  ]
+  ],
+  "how": {
+    "*": "Opens the page in a headless browser with its stealth fetcher, waits for the network to go quiet, then saves it as Markdown.",
+    "control": "One HTTP request that imitates a real browser. No browser is opened.",
+    "github": "One HTTP request that imitates a real browser. No browser is opened.",
+    "cloudflare": "Opens the page in a headless browser with its stealth fetcher and its option to solve Cloudflare challenges."
+  }
 }

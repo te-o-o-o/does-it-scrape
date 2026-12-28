@@ -10,23 +10,33 @@
   "attempts": [
     {
       "outcome": "error",
-      "seconds": 12.053
+      "seconds": 12.053,
+      "bytes": 908,
+      "wall": "The site refused the connection: “blocked by network security”."
     },
     {
       "outcome": "error",
-      "seconds": 11.132
+      "seconds": 11.132,
+      "bytes": 908,
+      "wall": "The site refused the connection: “blocked by network security”."
     },
     {
       "outcome": "error",
-      "seconds": 11.102
+      "seconds": 11.102,
+      "bytes": 908,
+      "wall": "The site refused the connection: “blocked by network security”."
     },
     {
       "outcome": "error",
-      "seconds": 13.09
+      "seconds": 13.09,
+      "bytes": 908,
+      "wall": "The site refused the connection: “blocked by network security”."
     },
     {
       "outcome": "error",
-      "seconds": 11.393
+      "seconds": 11.393,
+      "bytes": 908,
+      "wall": "The site refused the connection: “blocked by network security”."
     }
   ]
 }

@@ -36,3 +36,5 @@ Site names are in `sites.json`; the repo and version of each tool in `tools/<too
 - `web/cards/<tool>.json` holds the stars, a quote from the README or GitHub description, and notes. The portrait is drawn: it is as complete as the share of sites where the tool works. Update `counted` in `web/cards.json` with the stars.
 - A new site needs its logo in `ICON` (Simple Icons, CC0), or it gets a plain page icon.
 - `archive/` holds the first mockups, with invented tools. `web/index.html` is the only page to edit.
+
+Each attempt also has `bytes` (size of everything the tool printed) and, when it failed for a reason we recognise, `wall`: one of our own sentences from `wall.go`, never the site's text. A failure without one makes `go test` fail: read the log, then add the refusal to `wall.go`. How a tool reads each site is written by hand in `web/cards/<tool>.json` (`how`, with `*` for the other sites) after checking its code or its log: check it again when the recipe or the version changes.

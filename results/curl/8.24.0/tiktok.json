@@ -10,23 +10,28 @@
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 1.317
+      "seconds": 1.317,
+      "bytes": 472373
     },
     {
       "outcome": "pass",
-      "seconds": 1.03
+      "seconds": 1.03,
+      "bytes": 472234
     },
     {
       "outcome": "pass",
-      "seconds": 0.86
+      "seconds": 0.86,
+      "bytes": 472088
     },
     {
       "outcome": "pass",
-      "seconds": 1.321
+      "seconds": 1.321,
+      "bytes": 471204
     },
     {
       "outcome": "pass",
-      "seconds": 3.885
+      "seconds": 3.885,
+      "bytes": 471819
     }
   ]
 }

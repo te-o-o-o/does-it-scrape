@@ -41,6 +41,8 @@ type attempt struct {
 	Outcome string   `json:"outcome"` // pass, partial, missing, error, timeout or unchecked
 	Seconds float64  `json:"seconds"`
 	Missing []string `json:"missing,omitempty"` // "check: fact"
+	Bytes   int      `json:"bytes"`             // size of everything the tool printed
+	Wall    string   `json:"wall,omitempty"`    // what stood in the way, when we recognise it
 }
 
 type result struct {
@@ -212,6 +214,10 @@ func try(image, tool, id string, n int, cmds map[string][]string, checks map[str
 			for _, m := range missing {
 				a.Missing = append(a.Missing, check+": "+m)
 			}
+		}
+		a.Bytes += out.Len()
+		if a.Outcome != "pass" && a.Wall == "" {
+			a.Wall = wall(out.String())
 		}
 	}
 	a.Seconds = float64(time.Since(start).Milliseconds()) / 1000
