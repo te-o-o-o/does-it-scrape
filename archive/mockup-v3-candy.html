@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>does-it-scrape (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ /* automaty.cell: Candy for the surfaces, Arcade for the lights */
+  --ground:#1a1024; --panel:#2a1a3a; --well:#140b1d; --rule:#432b5a; --line:#7a559c;
+  --text:#fff5fb; --muted:#cdb4db; --core:#ff4fa3; --lemon:#fdffb6;
+  --pass:#5dffb0; --flaky:#ffe14d; --fail:#ff6238; --login:#4de3ff;
+  --title:"Chakra Petch",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--text);font:17px/1.55 var(--body)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;border-radius:0}
+:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+h1,h2,.brand,.tool,.site b,.tools b{font-family:var(--title);font-weight:600}
+h1{font-weight:700;font-size:clamp(46px,8.7vw,128px);line-height:.93;letter-spacing:-.035em;margin:0 0 24px;max-width:12ch;text-wrap:balance}
+h2{font-size:25px;line-height:1.2;margin:0 0 14px}
+p{margin:0 0 12px;max-width:68ch}
+.notice{position:relative;z-index:1;background:var(--lemon);color:var(--ground);padding:6px 0;font-size:15px}
+.brand{font-size:21px;padding-top:24px}
+.lead{font-size:21px;line-height:1.45;max-width:40ch;margin:0}
+.hero{position:relative;overflow:hidden;background:var(--ground)}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1;min-height:max(560px,76svh);display:flex;flex-direction:column;padding-bottom:56px;pointer-events:none}
+.hero h1{margin-top:auto}
+
+/* Cut-corner panel. The edge is the element, the face is ::before, so the border follows the cut. */
+.cut{--edge:var(--rule);--face:var(--panel);--bw:1.5px;--c:14px;position:relative;isolation:isolate;background:var(--edge);
+  clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)));transition:background .2s}
+.cut::before{content:"";position:absolute;inset:var(--bw);z-index:-1;background:var(--face);
+  clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+.cut:hover{--edge:var(--line)}
+.cut[aria-pressed=true]{--edge:var(--text)}
+.cut:focus-visible{--edge:var(--text);--bw:4px;outline:0} /* an outline would be clipped */
+
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 16px}
+.tools button{padding:10px 26px 10px 18px;text-align:left}
+.tools b{font-size:18px;display:block;line-height:1.25}
+.tools span{font-size:14px;color:var(--muted)}
+
+.stage{position:relative;padding:48px;display:grid;grid-template-columns:250px 1fr 300px;align-items:center;
+  border:1px solid var(--rule);
+  background:radial-gradient(ellipse 46% 80% at 16% 50%,#5a1b4f 0,transparent 100%),
+             radial-gradient(ellipse 50% 90% at 88% 50%,#2b2263 0,transparent 100%),var(--well)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.tool{--edge:var(--core)!important;--face:#2b0f2b;--bw:2px;--c:20px;padding:24px;font-size:25px;line-height:1.15;overflow-wrap:anywhere;z-index:1}
+.tool small{display:block;font:16px/1.4 var(--body);margin-top:8px}
+.tool small:nth-of-type(1){color:var(--muted);font-size:15px}
+.sites{grid-column:3;display:grid;gap:18px;z-index:1}
+.site{--edge:#5a3f7a;padding:14px 20px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.site b{font-size:19px;line-height:1.25}
+.pips{display:flex;gap:4px}
+.pips i{width:7px;height:18px;transform:skewX(-14deg);background:#4a3364}
+.pips i.p{background:var(--pass)} .pips i.x,.pips i.t{background:var(--fail)} .pips i.l{background:var(--login);width:18px}
+.verdict{grid-column:1/-1;font-size:15px;color:var(--muted)}
+.pass{color:var(--pass)} .flaky{color:var(--flaky)} .fail{color:var(--fail)} .login{color:var(--login)}
+.after{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:18px 0 60px}
+.after p{margin:0;font-size:19px}
+.replay{--edge:var(--lemon)!important;--face:var(--lemon);--c:10px;color:var(--ground);padding:11px 24px;font-weight:700}
+.replay:hover{--face:#fff}
+.replay:focus-visible{--edge:var(--core)!important}
+
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;margin-bottom:68px}
+dl{margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 24px}
+dt{color:var(--muted)} dd{margin:0;overflow-wrap:anywhere}
+pre{background:var(--panel);padding:16px;margin:0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.how{padding-left:20px;margin:0} .how li{margin-bottom:10px} .how li::marker{color:var(--core)}
+.scroll{overflow-x:auto;margin-bottom:64px}
+table{border-collapse:collapse;min-width:520px}
+th,td{white-space:nowrap;text-align:left;padding:11px 36px 11px 0;font-weight:400;border-bottom:1px solid var(--rule)}
+thead th{color:var(--muted)}
+td::before{content:"";display:inline-block;width:6px;height:15px;transform:skewX(-14deg);background:currentColor;margin-right:11px;vertical-align:-2px}
+footer{color:var(--muted);padding-bottom:48px}
+
+@media(max-width:820px){
+  .wrap{padding:0 16px}
+  .stage{display:block;padding:16px}
+  .tool{padding:16px 18px}
+  .sites{margin:32px 0 0 52px;gap:14px}
+  .site{padding:12px 16px}
+  .cols{grid-template-columns:1fr;gap:40px}
+  .lead{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap">Mockup. These tools do not exist and every result below is invented.</div></div>
+<header class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+  <div class="brand">does-it-scrape</div>
+  <h1>The README says it reads the whole internet.</h1>
+  <p class="lead">We install the scrapers GitHub is excited about, point them at the sites they promise, and show what comes back.</p>
+  </div>
+</header>
+<main class="wrap">
+
+  <div class="tools" id="tools" role="group" aria-label="Choose a scraper"></div>
+  <div class="stage" id="stage">
+    <div class="tool cut" id="tool"></div>
+    <div class="sites" id="sites" role="group" aria-label="Choose a site to see the evidence"></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+  </div>
+  <div class="after">
+    <button class="replay cut" id="replay">Replay the test</button>
+    <p id="summary" aria-live="polite"></p>
+  </div>
+
+  <div class="cols">
+    <section><h2 id="evTitle"></h2><div id="evidence"></div></section>
+    <section><h2>How it really works</h2><ul class="how" id="how"></ul></section>
+  </div>
+
+  <h2>Is it getting better?</h2>
+  <p>Every release is tested on the same day as the one before it, so a change comes from the tool and not from the site.</p>
+  <div class="scroll"><table id="history"></table></div>
+  <footer>Tested from one home connection, without any account. Your results can differ.</footer>
+</main>
+
+<script>
+// Attempt codes: p = expected data came back, x = blocked, t = timed out, l = login wall.
+const SITES = [
+  {id:'control', name:'Our test page', want:'Title, author, 3rd paragraph'},
+  {id:'github',  name:'GitHub',        want:'Repo name, licence, first README line'},
+  {id:'youtube', name:'YouTube',       want:'Video title, channel, one subtitle line'},
+  {id:'reddit',  name:'Reddit',        want:'Post title, author, top comment'},
+];
+const TOOLS = [
+  {name:'omni-peek', stars:'48.2k', version:'v1.4.0', promise:'“Any website. Zero API keys.”',
+   runs:{control:'ppppp', github:'ppppp', youtube:'pxptp', reddit:'l'},
+   how:['Wraps three existing tools. The omni-peek code itself mostly picks which one to call.','Reads Reddit with the cookies of your own browser, so it uses your account.','Pages it cannot read are sent to a third-party reader service.'],
+   history:{versions:['v1.2.0','v1.3.0','v1.4.0'], control:['pass','pass','pass'], github:['flaky','pass','pass'], youtube:['fail','fail','flaky'], reddit:['login','login','login']}},
+  {name:'ghost-fetcher', stars:'21.7k', version:'v0.9.2', promise:'“Undetectable. Works everywhere.”',
+   runs:{control:'ppppp', github:'ppppp', youtube:'xxxxx', reddit:'xxxtx'},
+   how:['Starts a real Chromium with a modified fingerprint.','Returns “success” with a captcha page inside. We count that as blocked.','The proxy pool shown in the demo video is a paid add-on.'],
+   history:{versions:['v0.8.0','v0.9.0','v0.9.2'], control:['pass','pass','pass'], github:['pass','pass','pass'], youtube:['flaky','fail','fail'], reddit:['flaky','flaky','fail']}},
+  {name:'plain-reader', stars:'3.1k', version:'v2.1.0', promise:'“Reads public pages. That is all.”',
+   runs:{control:'ppppp', github:'ppppp', youtube:'ppppp', reddit:'pptpp'},
+   how:['Uses the public feeds and endpoints each site already offers.','No browser, no cookies, nothing sent to another service.','Its README lists what does not work.'],
+   history:{versions:['v1.9.0','v2.0.0','v2.1.0'], control:['pass','pass','pass'], github:['pass','pass','pass'], youtube:['pass','flaky','pass'], reddit:['fail','flaky','flaky']}},
+];
+const LABEL = {pass:'Works', flaky:'Unreliable', fail:'Broken', login:'Needs your login'};
+const OUTCOME = {p:'expected data', x:'blocked', t:'timed out', l:'login page'};
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+const verdict = r => { if (r[0] === 'l') return 'login'; const ok = [...r].filter(c => c === 'p').length; return ok === r.length ? 'pass' : ok ? 'flaky' : 'fail'; };
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+let tool = TOOLS[0], site = SITES[2], packets = [], bits = [], done = {}, raf = 0;
+
+function render() {
+  $('tools').replaceChildren(...TOOLS.map(t => {
+    const b = el('button', 'cut'); b.append(el('b', '', t.name), el('span', '', t.stars + ' stars'));
+    b.setAttribute('aria-pressed', t === tool);
+    b.onclick = () => { tool = t; render(); play(); $('tools').children[TOOLS.indexOf(t)].focus(); };
+    return b;
+  }));
+  $('tool').replaceChildren(tool.name, el('small', '', tool.version), el('small', '', tool.promise));
+  $('sites').replaceChildren(...SITES.map(s => {
+    const b = el('button', 'site cut'), pips = el('span', 'pips');
+    for (const _ of tool.runs[s.id]) pips.append(el('i'));
+    b.append(el('b', '', s.name), pips, el('span', 'verdict', 'Waiting'));
+    b.onclick = () => { site = s; evidence(); };
+    return b;
+  }));
+  $('how').replaceChildren(...tool.how.map(h => el('li', '', h)));
+  const head = el('tr'); head.append(el('th', '', 'Site'), ...tool.history.versions.map(v => el('th', '', v)));
+  const thead = el('thead'); thead.append(head);
+  const body = el('tbody'); body.append(...SITES.map(s => {
+    const tr = el('tr'); tr.append(el('th', '', s.name), ...tool.history[s.id].map(v => el('td', v, LABEL[v]))); return tr;
+  }));
+  $('history').replaceChildren(thead, body);
+  evidence();
+}
+
+function evidence() {
+  [...$('sites').children].forEach((b, i) => b.setAttribute('aria-pressed', SITES[i] === site));
+  const r = tool.runs[site.id], v = verdict(r), dl = el('dl');
+  const row = (k, val, cls) => dl.append(el('dt', '', k), el('dd', cls, val));
+  row('Verdict', LABEL[v], v);
+  row('We expected', site.want);
+  [...r].forEach((c, i) => row('Attempt ' + (i + 1), OUTCOME[c]));
+  row('Tested', '28 December 2026, ' + tool.version);
+  $('evTitle').textContent = tool.name + ' on ' + site.name;
+  $('evidence').replaceChildren(dl, el('pre', '', `does-it-scrape run ${tool.name}@${tool.version} --site ${site.id}`));
+}
+
+/* ---- Graph ---- */
+const cv = $('fx'), cx = cv.getContext('2d');
+const TONE = {p:'pass', x:'fail', t:'fail', l:'login'}, TRAVEL = 950, LIFE = 750, LOST_AT = .68;
+let paths = [];
+const bezier = (a, b, c, d, n = 60) => Array.from({length: n + 1}, (_, i) => {
+  const t = i / n, u = 1 - t;
+  return [0, 1].map(k => u*u*u*a[k] + 3*u*u*t*b[k] + 3*u*t*t*c[k] + t*t*t*d[k]);
+});
+function layout() {
+  // The canvas fills the padding box, so measure from inside the border.
+  const s = $('stage').getBoundingClientRect(), bw = $('stage').clientLeft, d = devicePixelRatio || 1;
+  const ox = s.left + bw, oy = s.top + bw;
+  cv.width = $('stage').clientWidth * d; cv.height = $('stage').clientHeight * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  const t = $('tool').getBoundingClientRect(), stacked = matchMedia('(max-width:820px)').matches;
+  paths = [...$('sites').children].map((b, i) => {
+    const r = b.getBoundingClientRect(), y = r.top + r.height / 2 - oy, x = r.left - ox - 7;
+    if (stacked) { const sx = t.left - ox + 40 - i * 8, sy = t.bottom - oy; return [[sx, sy], ...bezier([sx, y - 22], [sx, y - 6], [sx + 6, y], [x, y], 16)]; }
+    const sx = t.right - ox, sy = t.top + t.height / 2 - oy + (i - 1.5) * 14, bend = (x - sx) * .5;
+    return bezier([sx, sy], [sx + bend, sy], [x - bend, y], [x, y]);
+  }).map(pts => {
+    let len = 0; const at = pts.map((p, i) => len += i ? Math.hypot(p[0] - pts[i-1][0], p[1] - pts[i-1][1]) : 0);
+    return {pts, at, len};
+  });
+}
+function at({pts, at, len}, k) {
+  const d = Math.max(0, Math.min(1, k)) * len, i = Math.max(1, at.findIndex(v => v >= d)), f = (d - at[i-1]) / (at[i] - at[i-1] || 1);
+  return [0, 1].map(j => pts[i-1][j] + (pts[i][j] - pts[i-1][j]) * f);
+}
+function stroke(pts, w, c, a) {
+  cx.globalAlpha = a; cx.lineWidth = w; cx.strokeStyle = c; cx.beginPath();
+  pts.forEach((p, i) => i ? cx.lineTo(...p) : cx.moveTo(...p)); cx.stroke();
+}
+function dot(x, y, rad, c, a) {
+  const g = cx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, c); g.addColorStop(1, 'transparent');
+  cx.globalAlpha = a; cx.fillStyle = g; cx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+}
+function draw(now) {
+  cx.clearRect(0, 0, cv.width, cv.height); cx.lineCap = cx.lineJoin = 'round';
+  const core = css('core');
+  paths.forEach((p, i) => {
+    const v = done[SITES[i].id], [ax, ay] = p.pts[0], [ex, ey] = p.pts[p.pts.length - 1];
+    let c = css('line');
+    if (v) { c = cx.createLinearGradient(ax, ay, ex, ey); c.addColorStop(0, core); c.addColorStop(.55, css(v)); c.addColorStop(1, css(v)); }
+    stroke(p.pts, 9, c, v ? .13 : .1); stroke(p.pts, 1.75, c, v ? .95 : .75);
+    cx.globalAlpha = 1; cx.fillStyle = v ? css(v) : css('line');
+    cx.beginPath(); cx.moveTo(ex + 6, ey); cx.lineTo(ex - 5, ey - 6); cx.lineTo(ex - 5, ey + 6); cx.fill();
+  });
+  cx.globalCompositeOperation = 'lighter';
+  cx.lineCap = 'butt'; // round caps overlap and show as beads along the trail
+  for (const k of packets) {
+    const t = (now - k.start) / TRAVEL; if (t < 0 || k.hit) continue;
+    const stop = k.code === 't' ? LOST_AT : 1, pos = Math.min(t, stop), p = paths[k.i], tail = Math.min(pos, .2);
+    for (let j = 0; j < 14; j++) stroke([at(p, pos - tail * (j + 1) / 14), at(p, pos - tail * j / 14)], 4.5 * (1 - j / 16), core, .8 * (1 - j / 14) ** 1.6);
+    const [x, y] = at(p, pos); dot(x, y, 22, core, .7); dot(x, y, 6, '#fff', 1);
+    if (t >= stop) land(k, now);
+  }
+  bits = bits.filter(b => now - b.t0 < LIFE);
+  for (const b of bits) {
+    const a = (now - b.t0) / LIFE, out = 1 - (1 - a) ** 3, fade = (1 - a) ** 1.5;
+    dot(b.x, b.y, 46, b.c, fade * .6);
+    cx.globalAlpha = fade; cx.strokeStyle = b.c; cx.lineWidth = 2.5 * (1 - a) + .5; cx.beginPath();
+    // Blocked and login hit a wall, so the wave only goes backwards. Success and timeouts spread all around.
+    b.wall ? cx.arc(b.x + 6, b.y, 10 + out * 34, Math.PI * .62, Math.PI * 1.38) : cx.arc(b.x, b.y, 4 + out * 20, 0, 7);
+    cx.stroke(); cx.fillStyle = b.c;
+    for (const q of b.shards) { const z = q.size * (1 - a * .6); cx.fillRect(b.x + q.vx * out, b.y + q.vy * out + 26 * a * a, z, z); }
+  }
+  cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
+}
+function land(k, now) {
+  k.hit = true;
+  const [x, y] = at(paths[k.i], k.code === 't' ? LOST_AT : 1), n = {p: 0, l: 0, x: 20, t: 10}[k.code];
+  const shards = Array.from({length: n}, () => {
+    const a = Math.PI * (k.code === 'x' ? .55 + Math.random() * .9 : Math.random() * 2), v = 24 + Math.random() * 62;
+    return {vx: Math.cos(a) * v, vy: Math.sin(a) * v, size: 2 + Math.random() * 3.5};
+  });
+  bits.push({x, y, c: css(TONE[k.code]), t0: now, wall: k.code === 'x' || k.code === 'l', shards});
+  mark(k.i, k.n, k.code);
+}
+function mark(i, n, code) {
+  const s = SITES[i], r = tool.runs[s.id], b = $('sites').children[i];
+  b.querySelectorAll('.pips i')[n].className = code;
+  if (n === r.length - 1) { const v = verdict(r), l = b.querySelector('.verdict'); done[s.id] = v; l.textContent = LABEL[v]; l.className = 'verdict ' + v; }
+  if (Object.keys(done).length === SITES.length) {
+    const ok = Object.values(done).filter(v => v === 'pass').length;
+    $('summary').textContent = `${tool.name} works reliably on ${ok} of ${SITES.length} sites.`;
+  }
+}
+function play() {
+  cancelAnimationFrame(raf); packets = []; bits = []; done = {}; $('summary').textContent = '';
+  [...$('sites').children].forEach(b => { b.querySelectorAll('.pips i').forEach(p => p.className = ''); const v = b.querySelector('.verdict'); v.className = 'verdict'; v.textContent = 'Testing'; });
+  layout();
+  const t0 = performance.now() + 400;
+  SITES.forEach((s, i) => [...tool.runs[s.id]].forEach((code, n) => calm.matches ? mark(i, n, code) : packets.push({i, n, code, start: t0 + n * 680 + i * 150})));
+  if (calm.matches) return draw(performance.now());
+  const loop = now => {
+    draw(now);
+    if (packets.some(p => !p.hit) || bits.length) raf = requestAnimationFrame(loop); else draw(now);
+  };
+  raf = requestAnimationFrame(loop);
+}
+$('replay').onclick = play;
+new ResizeObserver(() => { layout(); draw(performance.now()); }).observe($('stage'));
+render(); layout(); draw(0);
+// The first run waits until the graph is on screen, so nobody misses it.
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); if (!packets.length) play(); } }, {threshold: .35}).observe($('stage'));
+document.fonts.ready.then(() => { layout(); draw(performance.now()); });
+</script>
+<script>
+/* Hero: the Gray-Scott reaction of automaty.cell, computed on a coarse grid and lit as a liquid surface.
+   Without WebGL2 or float targets the hero simply keeps its plain background. */
+(() => {
+  const cv = document.getElementById('field'), gl = cv.getContext('webgl2', {antialias: false, alpha: false});
+  if (!gl || !gl.getExtension('EXT_color_buffer_float')) return cv.remove();
+  const VS = `#version 300 es
+  in vec2 p; out vec2 uv; void main(){ uv = p*.5+.5; gl_Position = vec4(p,0.,1.); }`;
+  const SIM = `#version 300 es
+  precision highp float; in vec2 uv; out vec4 o; uniform sampler2D s; uniform vec2 px, brush; uniform float aspect, rad, time;
+  void main(){
+    vec2 c = texture(s,uv).xy, l = -c;
+    l += .2*(texture(s,uv+vec2(px.x,0.)).xy+texture(s,uv-vec2(px.x,0.)).xy+texture(s,uv+vec2(0.,px.y)).xy+texture(s,uv-vec2(0.,px.y)).xy);
+    l += .05*(texture(s,uv+px).xy+texture(s,uv-px).xy+texture(s,uv+vec2(px.x,-px.y)).xy+texture(s,uv+vec2(-px.x,px.y)).xy);
+    float f = .037+.006*sin(uv.x*5.+time*.23), k = .0605+.0012*sin(uv.y*6.-time*.17), r = c.x*c.y*c.y;
+    c += vec2(l.x-r+f*(1.-c.x), .5*l.y+r-(f+k)*c.y);
+    if (rad > 0. && length((uv-brush)*vec2(aspect,1.)) < rad) c.y = .5;
+    o = vec4(clamp(c,0.,1.),0.,1.);
+  }`;
+  const SHOW = `#version 300 es
+  precision highp float; in vec2 uv; out vec4 o; uniform sampler2D s; uniform vec2 px; uniform float aspect, time;
+  float h(vec2 p){ float v=0.; for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) v += texture(s,p+vec2(i,j)*px*.75).y*(i==0?2.:1.)*(j==0?2.:1.); return v/16.; }
+  void main(){
+    float v = h(uv); vec2 e = px*1.2;
+    vec3 n = normalize(vec3(h(uv-vec2(e.x,0.))-h(uv+vec2(e.x,0.)), h(uv-vec2(0.,e.y))-h(uv+vec2(0.,e.y)), .11));
+    float m = smoothstep(.06,.3,v), hue = .5+.5*sin(uv.x*3.2-uv.y*2.6+time*.12);
+    vec3 ground = vec3(.102,.063,.141), violet = vec3(.36,.12,.62), pink = vec3(1.,.31,.64), cyan = vec3(.30,.89,1.), lemon = vec3(.99,1.,.71);
+    vec3 body = mix(violet, mix(pink, vec3(.48,.36,1.), hue*.75), smoothstep(.1,.36,v));
+    float dif = .35+.75*max(dot(n,normalize(vec3(-.5,.7,.6))),0.);
+    vec3 col = mix(ground*.7, body*dif, m);
+    col += cyan*pow(max(dot(n,normalize(vec3(.8,-.45,.35))),0.),5.)*.75*m;
+    col += lemon*pow(max(dot(n,normalize(vec3(-.45,.65,.8))),0.),38.)*.95*m;
+    // Quiet the left side, where the headline sits, and melt into the page at the bottom.
+    float text = aspect > 1. ? smoothstep(.22,.8,uv.x+uv.y*.12) : smoothstep(.5,1.,uv.y)*.8;
+    col = mix(ground, col, .1+.9*text); col = mix(ground, col, smoothstep(0.,.2,uv.y));
+    o = vec4(col,1.);
+  }`;
+  const prog = fs => { const p = gl.createProgram(); for (const [t, c] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const q = gl.createShader(t); gl.shaderSource(q, c); gl.compileShader(q); if (!gl.getShaderParameter(q, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(q)); gl.attachShader(p, q); } gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); return {p, u: n => gl.getUniformLocation(p, n)}; };
+  const sim = prog(SIM), show = prog(SHOW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  let W, H, tex = [], cur = 0, frame = 0, visible = true, brush = null, last = [0, 0], width = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function init() {
+    const d = Math.min(devicePixelRatio || 1, 1.5);
+    cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; width = cv.clientWidth;
+    W = Math.round(cv.clientWidth / 4.5); H = Math.round(cv.clientHeight / 4.5); // one cell for 4.5 px: the size of the veins
+    tex.forEach(t => { gl.deleteTexture(t.t); gl.deleteFramebuffer(t.f); });
+    const a = new Float32Array(W * H * 4), wide = W > H;
+    for (let i = 0; i < W * H; i++) a[i * 4] = 1;
+    // A few seeds on the free side of the headline: the growth spreads from them.
+    for (const [x, y, q] of wide ? [[.8,.56,7],[.93,.86,4],[.64,.9,4],[.95,.3,4]] : [[.75,.88,6],[.25,.95,4]])
+      for (let j = -q; j <= q; j++) for (let i = -q; i <= q; i++) if (i*i + j*j <= q*q) { const n = ((Math.round(y*H)+j+H)%H * W + (Math.round(x*W)+i+W)%W) * 4; a[n] = .5; a[n+1] = .5 + Math.random()*.1; }
+    tex = [0, 1].map(() => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, W, H, 0, gl.RGBA, gl.FLOAT, a);
+      for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR);
+      for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return {t, f}; });
+    cur = 0; frame = 0;
+  }
+  function pass(q, target, w, h, time) {
+    gl.useProgram(q.p); gl.bindFramebuffer(gl.FRAMEBUFFER, target); gl.viewport(0, 0, w, h); gl.bindTexture(gl.TEXTURE_2D, tex[cur].t);
+    gl.uniform2f(q.u('px'), 1 / W, 1 / H); gl.uniform1f(q.u('aspect'), W / H); gl.uniform1f(q.u('time'), time);
+  }
+  function step(n, time) {
+    pass(sim, tex[1 - cur].f, W, H, time);
+    gl.uniform1f(sim.u('rad'), brush ? .022 : 0); if (brush) gl.uniform2f(sim.u('brush'), ...brush); brush = null;
+    for (let i = 0; i < n; i++) { if (i === 1) gl.uniform1f(sim.u('rad'), 0); gl.bindFramebuffer(gl.FRAMEBUFFER, tex[1 - cur].f); gl.bindTexture(gl.TEXTURE_2D, tex[cur].t); gl.drawArrays(gl.TRIANGLES, 0, 3); cur = 1 - cur; }
+    pass(show, null, cv.width, cv.height, time); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function loop() { if (visible) { frame++; step(frame < 420 ? 22 : 6, frame / 60); } requestAnimationFrame(loop); } // fast growth on arrival, then slow breathing
+  init();
+  if (still) step(5000, 0); else {
+    new IntersectionObserver(e => visible = e[0].isIntersecting).observe(cv);
+    cv.addEventListener('pointermove', e => { if (Math.hypot(e.offsetX - last[0], e.offsetY - last[1]) < 24) return; last = [e.offsetX, e.offsetY]; brush = [e.offsetX / cv.clientWidth, 1 - e.offsetY / cv.clientHeight]; });
+    requestAnimationFrame(loop);
+  }
+  addEventListener('resize', () => { if (cv.clientWidth !== width) { init(); if (still) step(5000, 0); } }); // width only: mobile address bars change the height
+})();
+</script>
+</body>
+</html>

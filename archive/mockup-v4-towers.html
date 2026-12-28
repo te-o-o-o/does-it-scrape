@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>does-it-scrape (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;600&family=Tektur:wdth,wght@75..100,400..900&family=Martian+Mono:wdth,wght@75,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --acid:#f7ea00; --ink:#0a0b08; --plate:#171913; --seam:#34382b; --bone:#f1f3e4; --dust:#a9ae98;
+  --pass:#1ff0c0; --flaky:#ff9d2e; --fail:#ff4150; --login:#86b4ff;
+  --display:Tektur,sans-serif; --body:"Saira Semi Condensed",sans-serif; --code:"Martian Mono",monospace;
+  --gut:clamp(16px,3.4vw,56px); --step:74px; --cut:min(64%,100% - 510px); /* keeps the slab clear of the tabs */ --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--acid) var(--ink);background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--bone);font:18px/1.5 var(--body);overflow-x:hidden}
+::selection{background:var(--fail);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;border-radius:0;text-align:left}
+:focus-visible{outline:3px solid var(--bone);outline-offset:-6px}
+h1,h2,p,ul,dl,dd{margin:0}
+h1,h2,.brand,.tools b,.site b,#summary{font-family:var(--display);font-stretch:75%}
+.notice{background:var(--ink);color:var(--dust);padding:5px var(--gut);font-size:15px}
+
+/* First screen: the promise on the yellow slab, the test right below it. */
+.first{min-height:calc(100svh - 33px);display:flex;flex-direction:column}
+.claim{position:relative;z-index:2;background:var(--acid);color:var(--ink);padding:18px var(--gut) calc(var(--step) + 22px);
+  display:grid;grid-template-columns:1fr minmax(260px,24vw);gap:14px 40px;align-items:end;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--step)),var(--cut) calc(100% - var(--step)),calc(var(--cut) - var(--step)) 100%,0 100%)}
+.claim ::selection{background:var(--ink);color:var(--acid)}
+.brand{grid-column:1/-1;font-size:22px;font-weight:700}
+h1{font-weight:700;font-size:clamp(42px,6.6vw,96px);line-height:.92;letter-spacing:-.035em;text-wrap:balance;max-width:24ch}
+.lead{font-size:19px;line-height:1.4;font-weight:600;padding-bottom:6px}
+
+.arena{position:relative;flex:1;min-height:470px;margin-top:calc(var(--step) * -1);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  background:linear-gradient(#0a0b08,#3b3800 62%,#0a0b08)} /* what stays when WebGL2 is missing */
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.tools{position:relative;display:flex;flex-wrap:wrap;justify-content:flex-end;align-self:flex-end}
+.tools button{background:var(--ink);height:var(--step);padding:0 24px;transition:background .15s,color .15s}
+.tools b{display:block;font-size:20px;font-weight:700;line-height:1.2}
+.tools span{font-size:15px;color:var(--dust)}
+.tools button:hover{background:var(--seam)}
+.tools [aria-pressed=true],.tools [aria-pressed=true]:hover{background:var(--acid);color:var(--ink)}
+.tools [aria-pressed=true] span{color:inherit}
+.tools [aria-pressed=true]:focus-visible{outline-color:var(--ink)}
+/* Four equal columns, edge to edge: the shader puts one tower in the middle of each. */
+.sites{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+.site{background:rgb(10 11 8/.82);padding:14px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;
+  border-top:4px solid var(--seam);transition:background .15s,border-color .15s}
+.site:hover{background:var(--plate)}
+.site[aria-pressed=true]{background:var(--ink);border-color:var(--acid)}
+.site b{font-size:22px;font-weight:700;line-height:1.1}
+.pips{display:flex;gap:3px}
+.pips i{width:9px;height:20px;background:var(--seam)}
+.pips .p{background:var(--pass)} .pips .x{background:var(--fail)} .pips .l{background:var(--login);width:30px}
+.pips .t{background:linear-gradient(transparent 50%,var(--fail) 50%);box-shadow:inset 0 0 0 1.5px var(--fail)}
+.tag{justify-self:start;padding:1px 9px;font-weight:600;font-size:16px;color:var(--dust);background:var(--plate)}
+.pass{--v:var(--pass)} .flaky{--v:var(--flaky)} .fail{--v:var(--fail)} .login{--v:var(--login)}
+.tag:is(.pass,.flaky,.fail,.login){background:var(--v);color:var(--ink)}
+.slam{animation:slam .32s var(--out)}
+@keyframes slam{from{clip-path:inset(0 100% 0 0);transform:translateX(-14px)}}
+
+.result{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:center;padding:36px var(--gut);min-height:148px}
+#summary{font-size:clamp(28px,4.2vw,60px);font-weight:800;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.replay{background:var(--acid);color:var(--ink);font-weight:600;font-size:19px;padding:15px 34px 15px 24px;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);transition:background .15s}
+.replay:hover{background:var(--bone)} .replay:focus-visible{outline-color:var(--ink)}
+
+h2{font-weight:800;font-size:clamp(28px,3.4vw,46px);line-height:1;letter-spacing:-.02em;margin-bottom:26px;text-wrap:balance}
+.cols{display:grid;grid-template-columns:1.35fr 1fr}
+.proof{padding:64px var(--gut) 72px;background:var(--plate);min-width:0}
+.shots{display:flex;gap:4px;margin-bottom:26px}
+.shots li{flex:1;min-width:0;padding:44px 12px 10px;background:var(--v);color:var(--ink);font-weight:600;line-height:1.15}
+.shots,.how{list-style:none;padding:0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;margin-bottom:26px}
+dt{color:var(--dust)} dd{overflow-wrap:anywhere}
+pre{margin:0;padding:16px 18px;background:var(--ink);font:14px/1.6 var(--code);font-stretch:75%;white-space:pre-wrap;overflow-wrap:anywhere}
+.truth{padding:64px var(--gut) 72px;background:var(--acid);color:var(--ink)}
+.truth ::selection{background:var(--ink);color:var(--acid)}
+.promise{font-weight:600;font-size:20px;margin:-12px 0 24px}
+.how li{padding:16px 0;border-top:2px solid var(--ink);font-size:20px;line-height:1.35}
+
+.trend{padding:80px var(--gut) 72px}
+.trend p{max-width:64ch;color:var(--dust);margin:-10px 0 28px}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:4px;width:100%;min-width:600px;margin:0 -4px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:400;padding:6px 14px 6px 0;color:var(--dust);white-space:nowrap}
+tbody th{color:var(--bone);font-weight:600;font-size:20px;width:22%}
+td{background:var(--v);color:var(--ink);font-weight:600;padding:16px 14px;width:26%}
+footer{padding:26px var(--gut) 34px;color:var(--dust);border-top:1px solid var(--seam)}
+
+@media(max-width:820px){
+  .claim{grid-template-columns:1fr;padding-bottom:22px;clip-path:none}
+  .lead{font-size:18px;max-width:46ch}
+  .tools{align-self:stretch}
+  .tools button{flex:1;padding:0 10px} .tools b{font-size:16px;line-height:1.1} .tools span{font-size:14px}
+  .first{min-height:calc(100svh - 58px)} /* the notice takes two lines here */
+  .arena{min-height:400px;margin-top:0}
+  table{min-width:0;font-size:14px;line-height:1.2} td{padding:14px 6px} th{padding-right:8px} tbody th{font-size:16px;white-space:normal}
+  .site{grid-template-columns:1fr;align-content:start;padding:10px 8px 12px;gap:7px}
+  .site b{font-size:17px} .pips i{width:7px;height:15px} .pips .l{width:24px} .tag{font-size:14px;line-height:1.2;padding:3px 6px}
+  .result,.cols{grid-template-columns:1fr} .replay{justify-self:start}
+  .proof,.truth{padding-block:48px 52px} .trend{padding-top:56px}
+  .shots li{padding:24px 7px 8px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="notice">Mockup. These tools do not exist and every result below is invented.</div>
+<div class="first">
+  <header class="claim">
+    <div class="brand">does-it-scrape</div>
+    <h1 id="claim">The README says it reads the whole internet.</h1>
+    <p class="lead">We install the scrapers GitHub is excited about, point them at the sites they promise, and show what comes back.</p>
+  </header>
+  <section class="arena" id="arena" aria-label="Test run">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="tools" id="tools" role="group" aria-label="Choose a scraper"></div>
+    <div class="sites" id="sites" role="group" aria-label="Choose a site to see the evidence"></div>
+  </section>
+</div>
+<main>
+  <div class="result">
+    <p id="summary" aria-live="polite"></p>
+    <button class="replay" id="replay">Replay the test</button>
+  </div>
+  <div class="cols">
+    <section class="proof"><h2 id="evTitle"></h2><div id="evidence"></div></section>
+    <section class="truth"><h2>How it really works</h2><p class="promise" id="promise"></p><ul class="how" id="how"></ul></section>
+  </div>
+  <section class="trend">
+    <h2>Is it getting better?</h2>
+    <p>Every release is tested on the same day as the one before it, so a change comes from the tool and not from the site.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results by release"><table id="history"></table></div>
+  </section>
+</main>
+<footer>Tested from one home connection, without any account. Your results can differ.</footer>
+
+<script>
+// Attempt codes: p = expected data came back, x = blocked, t = timed out, l = login wall.
+const SITES = [
+  {id:'control', name:'Our test page', want:'Title, author, 3rd paragraph'},
+  {id:'github',  name:'GitHub',        want:'Repo name, licence, first README line'},
+  {id:'youtube', name:'YouTube',       want:'Video title, channel, one subtitle line'},
+  {id:'reddit',  name:'Reddit',        want:'Post title, author, top comment'},
+];
+const TOOLS = [
+  {name:'omni-peek', stars:'48.2k', version:'v1.4.0', promise:'“Any website. Zero API keys.”',
+   runs:{control:'ppppp', github:'ppppp', youtube:'pxptp', reddit:'l'},
+   how:['Wraps three existing tools. The omni-peek code itself mostly picks which one to call.','Reads Reddit with the cookies of your own browser, so it uses your account.','Pages it cannot read are sent to a third-party reader service.'],
+   history:{versions:['v1.2.0','v1.3.0','v1.4.0'], control:['pass','pass','pass'], github:['flaky','pass','pass'], youtube:['fail','fail','flaky'], reddit:['login','login','login']}},
+  {name:'ghost-fetcher', stars:'21.7k', version:'v0.9.2', promise:'“Undetectable. Works everywhere.”',
+   runs:{control:'ppppp', github:'ppppp', youtube:'xxxxx', reddit:'xxxtx'},
+   how:['Starts a real Chromium with a modified fingerprint.','Returns “success” with a captcha page inside. We count that as blocked.','The proxy pool shown in the demo video is a paid add-on.'],
+   history:{versions:['v0.8.0','v0.9.0','v0.9.2'], control:['pass','pass','pass'], github:['pass','pass','pass'], youtube:['flaky','fail','fail'], reddit:['flaky','flaky','fail']}},
+  {name:'plain-reader', stars:'3.1k', version:'v2.1.0', promise:'“Reads public pages. That is all.”',
+   runs:{control:'ppppp', github:'ppppp', youtube:'ppppp', reddit:'pptpp'},
+   how:['Uses the public feeds and endpoints each site already offers.','No browser, no cookies, nothing sent to another service.','Its README lists what does not work.'],
+   history:{versions:['v1.9.0','v2.0.0','v2.1.0'], control:['pass','pass','pass'], github:['pass','pass','pass'], youtube:['pass','flaky','pass'], reddit:['fail','flaky','flaky']}},
+];
+const LABEL = {pass:'Works', flaky:'Unreliable', fail:'Broken', login:'Needs your login'};
+const OUTCOME = {p:'expected data', x:'blocked', t:'timed out', l:'login page'};
+const TONE = {p:'pass', x:'fail', t:'fail', l:'login'};
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const verdict = r => { if (r[0] === 'l') return 'login'; const ok = [...r].filter(c => c === 'p').length; return ok === r.length ? 'pass' : ok ? 'flaky' : 'fail'; };
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const TRAVEL = 620, GAP = 560, LOST_AT = .62;
+
+let tool = TOOLS[0], site = SITES[2], shots = [], done = {}, scene = null;
+
+function render() {
+  $('tools').replaceChildren(...TOOLS.map(t => {
+    const b = el('button'); b.append(el('b', '', t.name), el('span', '', t.stars + ' stars'));
+    b.setAttribute('aria-pressed', t === tool);
+    b.onclick = () => { tool = t; render(); play(); $('tools').children[TOOLS.indexOf(t)].focus(); };
+    return b;
+  }));
+  $('sites').replaceChildren(...SITES.map((s, i) => {
+    const b = el('button', 'site'), pips = el('span', 'pips');
+    for (const _ of tool.runs[s.id]) pips.append(el('i'));
+    b.append(el('b', '', s.name), pips, el('span', 'tag', 'Waiting'));
+    b.onclick = () => { site = s; evidence(); scene?.ping(i); };
+    return b;
+  }));
+  $('promise').textContent = `${tool.name} ${tool.version} promises: ${tool.promise}`;
+  $('how').replaceChildren(...tool.how.map(h => el('li', '', h)));
+  const head = el('tr'); head.append(el('th', '', 'Site'), ...tool.history.versions.map(v => el('th', '', v)));
+  const thead = el('thead'), body = el('tbody'); thead.append(head);
+  body.append(...SITES.map(s => { const tr = el('tr'); tr.append(el('th', '', s.name), ...tool.history[s.id].map(v => el('td', v, LABEL[v]))); return tr; }));
+  $('history').replaceChildren(thead, body);
+  evidence();
+}
+
+function evidence() {
+  [...$('sites').children].forEach((b, i) => b.setAttribute('aria-pressed', SITES[i] === site));
+  const r = tool.runs[site.id], v = verdict(r), dl = el('dl'), list = el('ol', 'shots');
+  [...r].forEach((c, i) => list.append(el('li', TONE[c], `${i + 1}. ${OUTCOME[c]}`)));
+  const dd = el('dd'); dd.append(el('span', 'tag ' + v, LABEL[v]));
+  dl.append(el('dt', '', 'Verdict'), dd);
+  for (const [k, t] of [['We expected', site.want], ['Tested', '28 December 2026, ' + tool.version]]) dl.append(el('dt', '', k), el('dd', '', t));
+  $('evTitle').textContent = tool.name + ' on ' + site.name;
+  $('evidence').replaceChildren(list, dl, el('pre', '', `does-it-scrape run ${tool.name}@${tool.version} --site ${site.id}`));
+}
+
+/* The run itself. It only touches the page and a list of shots, so it also works without WebGL. */
+function mark(i, n, code) {
+  const s = SITES[i], r = tool.runs[s.id], b = $('sites').children[i];
+  b.querySelectorAll('.pips i')[n].className = code;
+  if (n === r.length - 1) { const v = verdict(r), l = b.querySelector('.tag'); done[s.id] = v; l.textContent = LABEL[v]; l.className = 'tag slam ' + v; scene?.settle(i, v); }
+  if (Object.keys(done).length === SITES.length) {
+    const ok = Object.values(done).filter(v => v === 'pass').length;
+    $('summary').textContent = `${tool.name} works reliably on ${ok} of ${SITES.length} sites.`;
+    glitch($('summary'));
+  }
+}
+let timer = 0;
+function play() {
+  clearInterval(timer); shots = []; done = {}; $('summary').textContent = 'Testing ' + tool.name; scene?.reset();
+  [...$('sites').children].forEach(b => { b.querySelectorAll('.pips i').forEach(p => p.className = ''); const v = b.querySelector('.tag'); v.className = 'tag'; v.textContent = 'Testing'; });
+  const t0 = performance.now() + 700;
+  SITES.forEach((s, i) => [...tool.runs[s.id]].forEach((code, n, all) => {
+    if (calm.matches) { scene?.hit(i, code, all.length); mark(i, n, code); }
+    else shots.push({i, n, code, of: all.length, start: t0 + n * GAP + i * 120});
+  }));
+  if (calm.matches) return scene?.still();
+  timer = setInterval(() => {
+    const now = performance.now();
+    for (const k of shots) if (!k.hit && now - k.start >= TRAVEL * (k.code === 't' ? LOST_AT : 1)) { k.hit = true; scene?.hit(k.i, k.code, k.of); mark(k.i, k.n, k.code); }
+    if (shots.every(k => k.hit)) clearInterval(timer);
+  }, 16);
+}
+/* Torn-signal cut, used twice: when the page lands and when a verdict drops. */
+function glitch(node) {
+  if (calm.matches) return;
+  const f = (top, bottom, x) => ({clipPath: `inset(${top}% -5% ${bottom}% -5%)`, transform: `translateX(${x}px)`, easing: 'steps(1)'});
+  node.animate([f(0, 62, -46), f(38, 20, 64), f(12, 44, -28), f(55, 0, 34), f(0, 26, 12), f(0, 0, -8), f(-10, -10, 0)], {duration: 420});
+}
+$('replay').onclick = () => { play(); $('arena').scrollIntoView({block: 'end', behavior: calm.matches ? 'auto' : 'smooth'}); };
+</script>
+<script>
+/* The arena: one tower for each site, raw WebGL2. A shot that brings the data back drills the tower open,
+   a blocked one breaks on it. The hole is as wide as the success rate, so the picture is the result. */
+scene = (() => {
+  const cv = $('gl'), gl = cv.getContext('webgl2', {antialias: false, alpha: false});
+  if (!gl || !gl.getExtension('EXT_color_buffer_float')) { cv.remove(); return null; }
+  const TAN = .4167, DIST = 12, BASE = -.42, N = SITES.length;
+  const HUE = {pass:[.08,.95,.72], flaky:[1,.5,.08], fail:[1,.09,.14], login:[.32,.55,1]}, IDLE = [.95,.86,.35];
+  const HEAD = `#version 300 es
+  precision highp float;
+  uniform vec3 cam; uniform float asp, time; uniform vec2 shift;
+  float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }`;
+  // Off-axis projection: the tower plane never moves on screen, so towers stay above their labels while the camera drifts.
+  const PROJ = `vec4 proj(vec3 p){ vec3 q = p-cam; float w = -q.z; return vec4(q.x/(${TAN}*asp)+shift.x*w, q.y/${TAN}+shift.y*w, w*1.0075-.602, w); }`;
+  const QUAD = HEAD + `in vec2 v; out vec2 uv; void main(){ uv = v*.5+.5; gl_Position = vec4(v,0.,1.); }`;
+  const SKY = HEAD + `in vec2 uv; out vec4 o;
+  float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+  float fbm(vec2 p){ return noise(p)*.5+noise(p*2.1+7.)*.3+noise(p*4.3+3.)*.2; }
+  void main(){
+    vec2 p = uv*2.-1.; float y = p.y-shift.y, floorMask = step(y,0.); p.x *= asp;
+    if (y < 0.) { p.x += (noise(vec2(p.x*3., y*90.+time*.6))-.5)*.22; y = -y*1.25; } // wet ground
+    float smog = fbm(vec2(p.x*.9+time*.03, y*2.2-time*.02));
+    vec3 c = mix(vec3(.95,.56,.05), vec3(.05,.04,.035), smoothstep(-.1,1.25,y+smog*.5-.2));
+    for (int k=0;k<3;k++) { // far skyline, one paler layer behind the other
+      float f = float(k), s = 9.-f*2.4, x = p.x*s+f*31.+cam.x*(.2+f*.14)*s*.3, id = floor(x);
+      float h = .2+.55*pow(hash(vec2(id,f)),2.)*(1.-f*.16)+.05*step(.5,fract(x));
+      vec3 far = mix(vec3(.5,.28,.03), vec3(.05,.038,.03), (f+1.)/3.);
+      vec2 w = vec2(fract(x)*7., y*70.); float lit = step(.9,hash(floor(w)+id*3.))*step(.3,fract(w.x))*step(.4,fract(w.y));
+      c = mix(c, far+lit*vec3(.6,.42,.12)*(.4+f*.3), step(y,h)*(1.-.35*smog));
+    }
+    c *= mix(1., .3, floorMask);
+    o = vec4(c,1.);
+  }`;
+  const BLOCK_V = HEAD + PROJ + `
+  in vec3 v, n; in vec4 cell; // cell: x, y, tower, seed
+  uniform float size, mirror, ty, open[${N}], shock[${N}]; uniform vec4 hits[${N}];
+  out vec3 nn, wp; out vec2 face; flat out int id; flat out float seed; out float wave;
+  void main(){
+    id = int(cell.z); seed = cell.w;
+    vec3 c = vec3(cell.xy, (seed-.5)*size*.9);
+    vec2 d = c.xy-vec2(hits[id].x, ty); float r = length(d)+(seed-.5)*size*1.4;
+    float k = open[id] > .01 ? 1.-smoothstep(open[id]-size*.5, open[id]+size*.7, r) : 0.;
+    c.xy += normalize(d+.001)*k*size*1.6; c.z += k*size*(3.+seed*5.);
+    float age = hits[id].z; wave = exp(-pow((r-age*9.)/.7,2.))*exp(-age*3.2)*hits[id].w;
+    c.z -= wave*size*1.3; c.x += (hash(vec2(floor(c.y/size),floor(time*30.)))-.5)*shock[id]*size*2.4;
+    float a = k*(3.+seed*4.); mat2 rot = mat2(cos(a),sin(a),-sin(a),cos(a));
+    vec3 q = v*size*vec3(.46,.46,.9)*(1.-k); q.xy = rot*q.xy; nn = n; nn.xy = rot*nn.xy;
+    face = v.xy*.5+.5; wp = c+q; vec3 s = wp; s.y *= mirror; gl_Position = proj(s);
+  }`;
+  const BLOCK_F = HEAD + `in vec3 nn, wp; in vec2 face; flat in int id; flat in float seed; in float wave; out vec4 o;
+  uniform vec3 tint[${N}], hitCol[${N}]; uniform float mirror, tall, lit[${N}], bars[${N}];
+  void main(){
+    vec3 t = tint[id]; float h = wp.y/tall;
+    vec3 c = vec3(.022,.024,.018)+vec3(.8,.48,.06)*(max(nn.y,0.)*.4+abs(nn.x)*.16); // smog light from behind
+    if (nn.z > .5) {
+      vec2 g = face*vec2(3.,2.), i = floor(g), f = fract(g); float tick = floor(time*(.4+seed*1.6)+seed*9.);
+      float on = step(.74-lit[id]*.14, hash(i+vec2(seed*71.,tick*.37+seed*13.)));
+      float win = step(.18,f.x)*step(f.x,.82)*step(.25,f.y)*step(f.y,.75);
+      c += t*on*win*(.2+seed*seed*1.1)*(.6+lit[id]*.6);
+      c += t*(.035+.05*h)*lit[id];
+      c += t*bars[id]*step(.8,fract(h*14.-time*.12))*.9; // login: shutters down
+    }
+    c += hitCol[id]*wave*2.6;
+    if (mirror < 0.) c *= .42*exp(-wp.y*.5);
+    o = vec4(c,1.);
+  }`;
+  // The light behind a breach: square rings falling inwards.
+  const GATE_V = HEAD + PROJ + `in vec2 v; uniform vec4 gate; uniform float mirror; out vec2 q; void main(){ q = v; gl_Position = proj(vec3(gate.x+v.x*gate.z,(gate.y+v.y*gate.z)*mirror,-.4)); }`;
+  const GATE_F = HEAD + `in vec2 q; out vec4 o; uniform vec3 col; uniform float mirror; uniform vec4 gate;
+  void main(){ float d = max(abs(q.x),abs(q.y)), r = -log(d+.02)*3.+time*-1.6, ring = smoothstep(.55,.95,fract(r));
+    float cells = step(.45,hash(vec2(floor(r),floor((abs(q.x)>abs(q.y)?q.y/q.x:q.x/q.y)*5.))));
+    o = vec4((col*(.12+ring*cells*.9)+mix(col,vec3(1.),.6)*exp(-d*5.)*1.5)*(mirror<0.?.25:1.),smoothstep(1.,.85,length(q))*step(abs(q.x)*gate.z,gate.w)); o.rgb *= o.a; }`;
+  const RAY_V = HEAD + PROJ + `in vec3 v, a, b, col; in float w; out vec3 c; out float along;
+  void main(){ vec3 d = normalize(a-b+1e-5), s = normalize(cross(d,vec3(.13,.97,.2))), u = cross(s,d);
+    along = v.z*.5+.5; vec3 p = mix(b,a,along)+(s*v.x+u*v.y)*w*(.25+.75*along); c = col; gl_Position = proj(p); }`;
+  const RAY_F = HEAD + `in vec3 c; in float along; out vec4 o; void main(){ o = vec4(c*pow(along,1.8),1.); }`;
+  const BLUR = HEAD + `in vec2 uv; out vec4 o; uniform sampler2D s; uniform vec2 dir; uniform float cut;
+  void main(){ vec3 c = vec3(0.); float t = 0.; for (int i=-5;i<=5;i++){ float w = exp(-float(i*i)*.09); c += max(texture(s,uv+dir*float(i)).rgb-cut,0.)*w; t += w; } o = vec4(c/t,1.); }`;
+  const MIX = HEAD + `in vec2 uv; out vec4 o; uniform sampler2D s, g; uniform float shock[${N}], jolt, ground;
+  void main(){
+    vec2 p = uv; int id = int(clamp(floor(uv.x*${N}.),0.,${N - 1}.));
+    float tear = shock[id]; p.x += (hash(vec2(floor(uv.y*46.),floor(time*24.)))-.5)*tear*tear*.07;
+    if (uv.y < ground) p.x += (hash(vec2(floor(uv.y*260.),floor(time*5.)))-.5)*.011*(1.-uv.y/ground+.25);
+    vec2 e = (uv-.5)*(.0022+jolt*.012)+vec2(tear*.004,0.);
+    vec3 c = vec3(texture(s,p+e).r, texture(s,p).g, texture(s,p-e).b)+texture(g,p).rgb*1.15;
+    c = 1.-exp(-c*1.55); c *= 1.-.45*pow(length((uv-.5)*vec2(1.1,1.)),2.2)*1.6;
+    c += (hash(uv*917.+fract(time))-.5)*.035; o = vec4(c,1.);
+  }`;
+  function program(vs, fs, attrs) {
+    const p = gl.createProgram();
+    for (const [t, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const q = gl.createShader(t); gl.shaderSource(q, src); gl.compileShader(q); if (!gl.getShaderParameter(q, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(q)); gl.attachShader(p, q); }
+    attrs.forEach((a, i) => gl.bindAttribLocation(p, i, a)); gl.linkProgram(p);
+    const at = {}; return {p, u: n => n in at ? at[n] : at[n] = gl.getUniformLocation(p, n)};
+  }
+  const sky = program(QUAD, SKY, ['v']), blur = program(QUAD, BLUR, ['v']), post = program(QUAD, MIX, ['v']);
+  const block = program(BLOCK_V, BLOCK_F, ['v', 'n', 'cell']), gate = program(GATE_V, GATE_F, ['v']), ray = program(RAY_V, RAY_F, ['v', 'a', 'b', 'col', 'w']);
+  const buffer = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW); return b; };
+  function vao(parts) { // parts: [buffer, stride, [[location, size, offset]], divisor]
+    const o = gl.createVertexArray(); gl.bindVertexArray(o);
+    for (const [b, stride, list, div] of parts) { gl.bindBuffer(gl.ARRAY_BUFFER, b); for (const [loc, n, off] of list) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, stride * 4, off * 4); gl.vertexAttribDivisor(loc, div); } }
+    return o;
+  }
+  const cube = []; // 6 faces, position + normal
+  for (let ax = 0; ax < 3; ax++) for (const s of [-1, 1]) for (const [a, b] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]) {
+    const p = [0,0,0], n = [0,0,0]; p[ax] = n[ax] = s; p[(ax + 1) % 3] = a; p[(ax + 2) % 3] = b; cube.push(...p, ...n);
+  }
+  const cubeB = buffer(new Float32Array(cube)), cellB = buffer(new Float32Array(4)), RAYS = 700, rays = new Float32Array(RAYS * 10), rayB = buffer(rays);
+  const quadO = vao([[buffer(new Float32Array([-1,-1,1,-1,-1,1,1,1])), 2, [[0,2,0]], 0]]);
+  const blockO = vao([[cubeB, 6, [[0,3,0],[1,3,3]], 0], [cellB, 4, [[2,4,0]], 1]]);
+  const rayO = vao([[cubeB, 6, [[0,3,0]], 0], [rayB, 10, [[1,3,0],[2,3,3],[3,3,6],[4,1,9]], 1]]);
+
+  let W = 0, H = 0, asp = 1, size = 1, col = 1, tall = 6, cells = 0, full, small = [];
+  const ty = () => tall * .5, cx = i => (i - (N - 1) / 2) * col;
+  function target(w, h, depth) {
+    const t = gl.createTexture(), f = gl.createFramebuffer(); let z = null;
+    gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR);
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    if (depth) { z = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, z); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, z); }
+    return {t, f, w, h, free() { gl.deleteTexture(t); gl.deleteFramebuffer(f); gl.deleteRenderbuffer(z); }};
+  }
+  function resize() {
+    const d = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+    if (!w || !h || (w === W && h === H)) return;
+    W = cv.width = w; H = cv.height = h; asp = W / H; [full, ...small].forEach(t => t?.free());
+    full = target(W, H, true); small = [0, 1].map(() => target(W >> 2, H >> 2));
+    col = 2 * DIST * TAN * asp / N; const cols = asp < 1.3 ? 9 : 18; size = col * .74 / cols;
+    const rows = Math.round(6.4 / size), list = []; tall = rows * size;
+    for (let i = 0; i < N; i++) for (let x = 0; x < cols; x++) {
+      const top = rows - Math.floor(((Math.sin(Math.floor(x / 3) * 12.9 + i * 78.2) * 43758.5 % 1 + 1) % 1) * rows * .3); // stepped roofs
+      for (let y = 0; y < top; y++) list.push(cx(i) + (x - (cols - 1) / 2) * size, (y + .5) * size, i, Math.random());
+    }
+    cells = list.length / 4; gl.bindBuffer(gl.ARRAY_BUFFER, cellB); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(list), gl.STATIC_DRAW);
+  }
+
+  const towers = SITES.map(() => ({}));
+  let sparks = [], jolt = 0, look = [0, 0], aim = [0, 0], born = performance.now(), last = born;
+  function reset() { sparks = []; towers.forEach(t => Object.assign(t, {want: 0, open: t.open || 0, age: 9, power: 0, hit: IDLE, tint: [...IDLE], goal: IDLE, lit: 0, glow: 0, bars: 0, shut: 0, shock: 0})); }
+  function burst(p, c, n, speed, back) { for (let i = 0; i < n && sparks.length < 600; i++) sparks.push({p: [...p], v: [(Math.random() - .5) * speed, (Math.random() - .3) * speed, Math.random() * speed * back], c, life: 1, fade: 1 + Math.random() * 1.6}); }
+  function hit(i, code, of) {
+    const t = towers[i], c = HUE[TONE[code]], p = [cx(i), ty(), .7];
+    if (code === 't') { const m = path(i, LOST_AT); burst(m, c, 26, 3, .3); return; }
+    t.age = 0; t.hit = c; t.power = code === 'p' ? .7 : 1.25;
+    if (code === 'p') { t.want += .33 / of; /* share of a column, so a resize keeps the hole true */ burst(p, c, 26, 6, 1); }
+    else { burst(p, c, 90, 11, 1.1); t.shock = 1; jolt = code === 'x' ? 1 : .5; }
+  }
+  const settle = (i, v) => { const t = towers[i]; t.goal = HUE[v]; t.glow = 1; t.shut = v === 'login' ? 1 : 0; };
+  const ping = i => { Object.assign(towers[i], {age: 0, power: .5, hit: IDLE}); if (calm.matches) still(); };
+  const path = (i, k) => { const a = [0, .5, DIST - 1.5], b = [cx(i), ty(), .5]; return a.map((v, j) => v + (b[j] - v) * k + (j === 1 ? Math.sin(k * Math.PI) * .5 : 0)); };
+
+  function step(dt) {
+    const ease = r => 1 - Math.exp(-dt * r);
+    for (const t of towers) {
+      t.age += dt; t.open += (t.want - t.open) * ease(9); t.lit += (t.glow - t.lit) * ease(5); t.bars += (t.shut - t.bars) * ease(6); t.shock *= Math.exp(-dt * 7);
+      t.tint = t.tint.map((v, j) => v + (t.goal[j] - v) * ease(6));
+    }
+    jolt *= Math.exp(-dt * 8); look = look.map((v, j) => v + (aim[j] - v) * ease(3));
+    for (const s of sparks) { s.life -= dt * s.fade; s.v[1] -= 11 * dt; s.p = s.p.map((v, j) => v + s.v[j] * dt); if (s.p[1] < .03) { s.p[1] = .03; s.v[1] *= -.4; } }
+    sparks = sparks.filter(s => s.life > 0);
+  }
+  function draw(now) {
+    if (!W) return;
+    const time = (now - born) / 1000 % 600, arrive = calm.matches ? 0 : Math.exp(-(now - born) / 330), sh = () => (Math.random() - .5) * jolt * .28;
+    const cam = [look[0] * 1.5 + sh(), 1.7 + look[1] * .5 + arrive * 3 + sh(), DIST - arrive * 6];
+    const shift = [cam[0] / (cam[2] * TAN * asp), BASE + cam[1] / (cam[2] * TAN)];
+    const use = q => { gl.useProgram(q.p); gl.uniform3f(q.u('cam'), ...cam); gl.uniform1f(q.u('asp'), asp); gl.uniform1f(q.u('time'), time); gl.uniform2f(q.u('shift'), ...shift); return q; };
+    const all = f => new Float32Array(towers.flatMap(f));
+    gl.bindFramebuffer(gl.FRAMEBUFFER, full.f); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT);
+    use(sky); gl.bindVertexArray(quadO); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    gl.enable(gl.DEPTH_TEST); use(block); gl.bindVertexArray(blockO);
+    gl.uniform1f(block.u('size'), size); gl.uniform1f(block.u('ty'), ty()); gl.uniform1f(block.u('tall'), tall);
+    for (const k of ['shock', 'lit', 'bars']) gl.uniform1fv(block.u(k), all(t => t[k]));
+    gl.uniform1fv(block.u('open'), all(t => t.open * col));
+    gl.uniform4fv(block.u('hits'), all((t, i) => [cx(i), 0, t.age, t.power])); gl.uniform3fv(block.u('tint'), all(t => t.tint)); gl.uniform3fv(block.u('hitCol'), all(t => t.hit));
+    for (const m of [-1, 1]) { gl.uniform1f(block.u('mirror'), m); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, cells); }
+
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); // the tunnel hides the city behind it
+    use(gate); gl.bindVertexArray(quadO); gl.uniform3f(gate.u('col'), ...HUE.pass);
+    towers.forEach((t, i) => { if (t.open > .01) for (const m of [-1, 1]) { gl.uniform1f(gate.u('mirror'), m); gl.uniform4f(gate.u('gate'), cx(i), ty(), t.open * col * 1.28, col * .355); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } });
+
+    gl.blendFunc(gl.ONE, gl.ONE);
+    let n = 0; const add = (a, b, c, w) => { if (n < RAYS) rays.set([...a, ...b, ...c, w], n++ * 10); };
+    for (const k of shots) {
+      const t = (now - k.start) / TRAVEL; if (t < 0 || k.hit) continue;
+      const e = Math.min(1, t) ** 1.5, a = path(k.i, e), b = path(k.i, Math.max(0, e - .3));
+      add(a, b, [2.2, 1.95, .35], .055); add(a, b, [3, 3, 2.4], .018);
+      add([a[0], -a[1], a[2]], [b[0], -b[1], b[2]], [.5, .44, .05], .06);
+    }
+    for (const s of sparks) add(s.p, s.p.map((v, j) => v - s.v[j] * .035), s.c.map(v => v * 2.4 * s.life), .022);
+    if (n) { use(ray); gl.bindVertexArray(rayO); gl.bindBuffer(gl.ARRAY_BUFFER, rayB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, rays, 0, n * 10); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, n); }
+
+    gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(quadO); gl.activeTexture(gl.TEXTURE0);
+    use(blur); gl.uniform1i(blur.u('s'), 0); gl.viewport(0, 0, small[0].w, small[0].h);
+    let from = full;
+    [[1.3, 0, .42], [0, 1.3, 0], [3.2, 0, 0], [0, 3.2, 0]].forEach(([x, y, cut], i) => { const to = small[i % 2]; gl.bindFramebuffer(gl.FRAMEBUFFER, to.f); gl.bindTexture(gl.TEXTURE_2D, from.t); gl.uniform2f(blur.u('dir'), x / to.w, y / to.h); gl.uniform1f(blur.u('cut'), cut); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); from = to; });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); use(post);
+    gl.uniform1i(post.u('s'), 0); gl.uniform1i(post.u('g'), 1); gl.uniform1fv(post.u('shock'), all(t => t.shock)); gl.uniform1f(post.u('jolt'), jolt); gl.uniform1f(post.u('ground'), BASE * .5 + .5);
+    gl.bindTexture(gl.TEXTURE_2D, full.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, from.t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.activeTexture(gl.TEXTURE0);
+  }
+  // Reduced motion: jump straight to the end of the run and paint one frame.
+  function still() { sparks = []; jolt = 0; step(9); towers.forEach(t => t.shock = 0); draw(performance.now()); }
+  let raf = 0;
+  const frame = now => { step(Math.min(.05, Math.max(0, (now - last) / 1000))); last = now; draw(now); raf = requestAnimationFrame(frame); };
+  reset(); resize();
+  new ResizeObserver(() => { resize(); if (calm.matches) still(); }).observe(cv);
+  new IntersectionObserver(e => { cancelAnimationFrame(raf); if (e.at(-1).isIntersecting && !calm.matches) { last = performance.now(); raf = requestAnimationFrame(frame); } }).observe(cv);
+  $('arena').addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); aim = [(e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2]; });
+  return {reset, hit, settle, ping, still};
+})();
+render(); play(); glitch($('claim'));
+</script>
+</body>
+</html>
