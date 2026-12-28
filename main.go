@@ -2,6 +2,7 @@
 // that they bring back the facts we already know are on the page.
 //
 //	does-it-scrape run <tool> [-site youtube] [-n 5]
+//	does-it-scrape page    write index.html from the results
 package main
 
 import (
@@ -65,8 +66,11 @@ func main() {
 }
 
 func run(args []string) error {
+	if len(args) == 1 && args[0] == "page" {
+		return page()
+	}
 	if len(args) < 2 || args[0] != "run" {
-		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]")
+		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]\n       does-it-scrape page")
 	}
 	tool := args[1]
 	if !regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`).MatchString(tool) {

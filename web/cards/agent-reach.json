@@ -1,0 +1,8 @@
+{
+  "stars": 128286,
+  "promise": "Give your AI agent eyes to see the entire internet.",
+  "notes": [
+    "Reads web pages through Jina Reader, an outside service.",
+    "Its README asks for an account on Reddit. We test without one."
+  ]
+}
