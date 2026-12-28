@@ -1,0 +1,125 @@
+package main
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"html"
+	"io"
+	"net/http"
+	"net/url"
+	"regexp"
+	"time"
+)
+
+// Some tools search instead of reading a given page, so there is no fact to
+// expect in advance. A search passes when one of its results really exists:
+// we ask the site itself for the title behind a returned link, and that title
+// must be in the tool's output.
+const searchCheck = "search"
+
+type lookup struct {
+	url   *regexp.Regexp
+	title func(link []string) (string, error)
+}
+
+var searchable = map[string]lookup{
+	"youtube": {regexp.MustCompile(`https://www\.youtube\.com/watch\?v=[\w-]{11}`), func(m []string) (string, error) {
+		var r struct{ Title string }
+		err := getJSON("https://www.youtube.com/oembed?format=json&url="+url.QueryEscape(m[0]), &r)
+		return r.Title, err
+	}},
+	"github": {regexp.MustCompile(`https://github\.com/[\w.-]+/[\w.-]+/(?:issues|pull)/\d+`), func(m []string) (string, error) {
+		// The page and not the API: 60 anonymous API calls an hour ran out in one series.
+		b, err := get(m[0])
+		if err != nil {
+			return "", err
+		}
+		t := regexp.MustCompile(`<title>(.*?)(?: by \S+)? · (?:Issue|Pull Request) #`).FindSubmatch(b)
+		if t == nil {
+			return "", errors.New("no title on " + m[0])
+		}
+		return html.UnescapeString(string(t[1])), nil
+	}},
+	"tiktok": {regexp.MustCompile(`https://www\.tiktok\.com/@[\w.-]+/video/\d+`), func(m []string) (string, error) {
+		b, err := get(m[0]) // TikTok's oEmbed no longer gives the title
+		if err != nil {
+			return "", err
+		}
+		d := regexp.MustCompile(`"desc":"((?:[^"\\]|\\.)+)"`).FindSubmatch(b)
+		if d == nil {
+			return "", errors.New("no description on " + m[0])
+		}
+		var s string
+		if err := json.Unmarshal([]byte(`"`+string(d[1])+`"`), &s); err != nil {
+			return "", err
+		}
+		r := []rune(s) // tools shorten long captions
+		return string(r[:min(len(r), 40)]), nil
+	}},
+	"reddit": {regexp.MustCompile(`https://(?:www\.)?reddit\.com/r/\w+/comments/\w+`), func(m []string) (string, error) {
+		var r struct{ HTML string }
+		if err := getJSON("https://www.reddit.com/oembed?url="+url.QueryEscape(m[0]+"/"), &r); err != nil {
+			return "", err
+		}
+		if t := regexp.MustCompile(`<a [^>]*>([^<]+)</a>`).FindStringSubmatch(r.HTML); t != nil {
+			return html.UnescapeString(t[1]), nil
+		}
+		return "", nil
+	}},
+}
+
+// confirmed returns an error when the site could not be asked: that says nothing
+// about the tool and must never count against it.
+func confirmed(out, site string) (bool, error) {
+	l, tried := searchable[site], map[string]bool{}
+	var failed error
+	asked := false
+	for _, m := range l.url.FindAllStringSubmatch(out, -1) {
+		if tried[m[0]] {
+			continue
+		}
+		if len(tried) == 3 {
+			break
+		}
+		tried[m[0]] = true
+		title, err := l.title(m)
+		if err != nil {
+			failed = err
+			continue
+		}
+		asked = true
+		if title != "" && len(missingFacts(out, []string{title})) == 0 {
+			return true, nil
+		}
+	}
+	if asked {
+		failed = nil
+	}
+	return false, failed
+}
+
+func getJSON(u string, v any) error {
+	b, err := get(u)
+	if err != nil {
+		return err
+	}
+	return json.Unmarshal(b, v)
+}
+
+func get(u string) ([]byte, error) {
+	req, err := http.NewRequest("GET", u, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("User-Agent", "does-it-scrape")
+	resp, err := (&http.Client{Timeout: 15 * time.Second}).Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("%s: %s", u, resp.Status)
+	}
+	return io.ReadAll(io.LimitReader(resp.Body, 5<<20))
+}

@@ -1,0 +1,81 @@
+{
+  "control": {
+    "name": "Control page",
+    "checks": {
+      "page": [
+        "Hyper Text Coffee Pot Control Protocol",
+        "L. Masinter",
+        "Any attempt to brew coffee with a teapot"
+      ]
+    }
+  },
+  "youtube": {
+    "name": "YouTube",
+    "checks": {
+      "info": [
+        "Never Gonna Give You Up",
+        "Rick Astley"
+      ],
+      "subtitles": [
+        "no strangers to love"
+      ]
+    }
+  },
+  "github": {
+    "name": "GitHub",
+    "checks": {
+      "repo": [
+        "unusually rich command set"
+      ],
+      "thread": [
+        "ultra-lightweight",
+        "gavinandresen",
+        "I offer 1 BTC bounty"
+      ]
+    }
+  },
+  "reddit": {
+    "name": "Reddit",
+    "checks": {
+      "post": [
+        "I am Barack Obama, President of the United States -- AMA",
+        "PresidentObama",
+        "taking your questions for half an hour"
+      ]
+    }
+  },
+  "cloudflare": {
+    "name": "Cloudflare demo",
+    "checks": {
+      "page": [
+        "You bypassed the Cloudflare challenge"
+      ]
+    }
+  },
+  "x": {
+    "name": "X",
+    "checks": {
+      "post": [
+        "just setting up my twttr"
+      ]
+    }
+  },
+  "amazon": {
+    "name": "Amazon",
+    "checks": {
+      "product": [
+        "Your Journey To Mastery, 20th Anniversary Edition",
+        "Addison-Wesley"
+      ]
+    }
+  },
+  "tiktok": {
+    "name": "TikTok",
+    "checks": {
+      "video": [
+        "Scramble up ur name",
+        "Scout, Suki & Stella"
+      ]
+    }
+  }
+}

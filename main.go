@@ -1,0 +1,308 @@
+// does-it-scrape runs open-source scrapers in throwaway containers and checks
+// that they bring back the facts we already know are on the page.
+//
+//	does-it-scrape run <tool> [-site youtube] [-n 5]
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"html"
+	"maps"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strings"
+	"sync"
+	"time"
+)
+
+type site struct {
+	Name   string              `json:"name"`
+	Checks map[string][]string `json:"checks"` // check name -> facts its output must contain
+}
+
+type recipe struct {
+	Repo    string                         `json:"repo"`
+	Version string                         `json:"version"`
+	Sites   map[string]map[string][]string `json:"sites"`   // site -> check name -> command
+	Login   []string                       `json:"login"`   // sites the README says need an account
+	Unnamed []string                       `json:"unnamed"` // sites the README never names: a failure is not a broken promise
+}
+
+type attempt struct {
+	Outcome string   `json:"outcome"` // pass, partial, missing, error, timeout or unchecked
+	Seconds float64  `json:"seconds"`
+	Missing []string `json:"missing,omitempty"` // "check: fact"
+}
+
+type result struct {
+	Tool     string    `json:"tool"`
+	Version  string    `json:"version"`
+	Site     string    `json:"site"`
+	Date     string    `json:"date"`
+	Checks   []string  `json:"checks"`  // what was asked, since not every tool promises everything
+	Verdict  string    `json:"verdict"` // works, unreliable, incomplete, needs-login, blocked or broken
+	Attempts []attempt `json:"attempts"`
+}
+
+const (
+	checkTimeout = 150 * time.Second // agent-reach needs up to 85 s to try all its Reddit paths
+	pause        = 4 * time.Second   // between attempts: we test sites, we don't hammer them
+)
+
+func main() {
+	if err := run(os.Args[1:]); err != nil {
+		fmt.Fprintln(os.Stderr, "error:", err)
+		os.Exit(1)
+	}
+}
+
+func run(args []string) error {
+	if len(args) < 2 || args[0] != "run" {
+		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]")
+	}
+	tool := args[1]
+	if !regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`).MatchString(tool) {
+		return fmt.Errorf("invalid tool name %q", tool)
+	}
+	fs := flag.NewFlagSet("run", flag.ContinueOnError)
+	only := fs.String("site", "", "test this site only")
+	n := fs.Int("n", 5, "attempts per site")
+	if err := fs.Parse(args[2:]); err != nil {
+		return err
+	}
+	if *n < 1 {
+		return errors.New("-n must be at least 1")
+	}
+
+	var sites map[string]site
+	var rec recipe
+	dir := filepath.Join("tools", tool)
+	if err := readJSON("sites.json", &sites); err != nil {
+		return err
+	}
+	if err := readJSON(filepath.Join(dir, "recipe.json"), &rec); err != nil {
+		return err
+	}
+	if *only != "" && rec.Sites[*only] == nil {
+		return fmt.Errorf("%s has no recipe for site %q", tool, *only)
+	}
+	for id, cmds := range rec.Sites {
+		if len(cmds) == 0 {
+			return fmt.Errorf("recipe %s: site %s has no command", tool, id)
+		}
+		for check := range cmds { // a check without facts would pass everything
+			if check != searchCheck && len(sites[id].Checks[check]) == 0 {
+				return fmt.Errorf("sites.json has no facts for %s, check %q", id, check)
+			}
+			if check == searchCheck && searchable[id].url == nil {
+				return fmt.Errorf("search results on %s cannot be confirmed", id)
+			}
+		}
+	}
+	if out, err := exec.Command("./sandbox.sh").CombinedOutput(); err != nil {
+		return fmt.Errorf("sandbox: %w\n%s", err, out)
+	}
+	image := "dis/" + tool + ":" + rec.Version
+	if docker(context.Background(), nil, "image", "inspect", image) != nil {
+		var log bytes.Buffer
+		if err := docker(context.Background(), &log, "build", "--build-arg", "VERSION="+rec.Version, "-t", image, dir); err != nil {
+			return fmt.Errorf("install failed, nothing was tested: %w\n%s", err, log.String())
+		}
+	}
+
+	// Sites are independent, so they run side by side; attempts on one site never do.
+	var wg sync.WaitGroup
+	var mu sync.Mutex
+	var errs []error
+	for id := range rec.Sites {
+		if *only != "" && id != *only {
+			continue
+		}
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			r := result{Tool: tool, Version: rec.Version, Site: id, Date: time.Now().UTC().Format(time.RFC3339),
+				Checks: slices.Sorted(maps.Keys(rec.Sites[id]))}
+			for i := 0; i < *n; i++ {
+				if i > 0 {
+					time.Sleep(pause)
+				}
+				r.Attempts = append(r.Attempts, try(image, tool, id, i+1, rec.Sites[id], sites[id].Checks))
+			}
+			r.Verdict = verdict(r.Attempts, slices.Contains(rec.Login, id), slices.Contains(rec.Unnamed, id))
+			if slices.ContainsFunc(r.Attempts, func(a attempt) bool { return a.Outcome == "unchecked" }) {
+				mu.Lock()
+				defer mu.Unlock()
+				errs = append(errs, fmt.Errorf("%s: some attempts could not be checked, nothing was saved", id))
+				return
+			}
+			err := writeJSON(filepath.Join("results", tool, rec.Version, id+".json"), r)
+			mu.Lock()
+			defer mu.Unlock()
+			errs = append(errs, err)
+			fmt.Printf("%-10s %-12s", id, r.Verdict)
+			for _, a := range r.Attempts {
+				fmt.Printf("  %s %.1fs", a.Outcome, a.Seconds)
+			}
+			fmt.Println()
+		}()
+	}
+	wg.Wait()
+	return errors.Join(errs...)
+}
+
+// try runs every check of a site once, each in a new container.
+func try(image, tool, id string, n int, cmds map[string][]string, checks map[string][]string) attempt {
+	a := attempt{Outcome: "pass"}
+	start := time.Now()
+	for check, cmd := range cmds {
+		ctx, cancel := context.WithTimeout(context.Background(), checkTimeout)
+		name := fmt.Sprintf("dis-%s-%s-%s-%d-%d", tool, id, check, n, os.Getpid())
+		var out bytes.Buffer
+		err := docker(ctx, &out, append([]string{"run", "--rm", "--name", name,
+			"--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+			"--memory", "2g", "--pids-limit", "256", image}, cmd...)...)
+		timedOut := ctx.Err() != nil
+		cancel()
+		if timedOut { // killing the docker client leaves the container running
+			_ = docker(context.Background(), nil, "rm", "-f", name)
+		}
+		// Raw output stays on this machine (gitignored): it holds the site's content.
+		_ = os.MkdirAll("logs", 0o755)
+		_ = os.WriteFile(filepath.Join("logs", fmt.Sprintf("%s-%s-%s-%d.log", tool, id, check, n)), out.Bytes(), 0o600)
+
+		var missing []string
+		if check == searchCheck {
+			if !timedOut && err == nil {
+				ok, lookupErr := confirmed(out.String(), id)
+				if lookupErr != nil {
+					fmt.Fprintln(os.Stderr, "cannot confirm:", lookupErr)
+					a.Outcome = "unchecked"
+				} else if !ok {
+					missing = []string{"no result confirmed by the site"}
+				}
+			}
+		} else {
+			missing = missingFacts(out.String(), checks[check])
+		}
+		switch {
+		case timedOut:
+			a.Outcome = "timeout"
+		case err != nil && a.Outcome != "timeout":
+			a.Outcome = "error"
+		case len(missing) > 0:
+			if a.Outcome == "pass" {
+				a.Outcome = "missing"
+				if check != searchCheck && len(missing) < len(checks[check]) {
+					a.Outcome = "partial"
+				}
+			}
+			for _, m := range missing {
+				a.Missing = append(a.Missing, check+": "+m)
+			}
+		}
+	}
+	a.Seconds = float64(time.Since(start).Milliseconds()) / 1000
+	return a
+}
+
+var (
+	unescape = strings.NewReplacer(`\n`, " ", `\r`, " ", `\t`, " ", `\"`, `"`, "’", "'")
+	unicodes = regexp.MustCompile(`(?:\\u[0-9a-fA-F]{4})+`)
+)
+
+// norm makes a text and the same text inside JSON or HTML output comparable.
+func norm(s string) string {
+	s = unicodes.ReplaceAllStringFunc(s, func(e string) string {
+		var r string
+		if json.Unmarshal([]byte(`"`+e+`"`), &r) != nil {
+			return e
+		}
+		return r
+	})
+	return strings.ToLower(strings.Join(strings.Fields(unescape.Replace(html.UnescapeString(s))), " "))
+}
+
+// missingFacts compares text without caring about line breaks, case, JSON
+// escapes or curly quotes: a tool must not fail on its formatting.
+func missingFacts(out string, facts []string) []string {
+	out = norm(out)
+	var missing []string
+	for _, f := range facts {
+		if !strings.Contains(out, norm(f)) {
+			missing = append(missing, f)
+		}
+	}
+	return missing
+}
+
+// verdict never calls a tool broken for lacking an account its README asks for:
+// we test without one.
+func verdict(as []attempt, login, unnamed bool) string {
+	ok := 0
+	for _, a := range as {
+		if a.Outcome == "pass" {
+			ok++
+		}
+	}
+	switch ok {
+	case len(as):
+		return "works"
+	case 0:
+		if slices.ContainsFunc(as, func(a attempt) bool { return a.Outcome == "partial" }) {
+			return "incomplete" // some of the facts, never all of them
+		}
+		if login {
+			return "needs-login"
+		}
+		if unnamed {
+			return "blocked"
+		}
+		return "broken"
+	}
+	return "unreliable"
+}
+
+func docker(ctx context.Context, out *bytes.Buffer, args ...string) error {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return err
+	}
+	cmd := exec.CommandContext(ctx, "docker", args...)
+	// Always our own VM, whatever Docker context the user has active.
+	cmd.Env = append(os.Environ(), "DOCKER_HOST=unix://"+filepath.Join(home, ".colima", "does-it-scrape", "docker.sock"))
+	if out != nil {
+		cmd.Stdout, cmd.Stderr = out, out
+	}
+	return cmd.Run()
+}
+
+func readJSON(path string, v any) error {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(b, v); err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
+	return nil
+}
+
+func writeJSON(path string, v any) error {
+	b, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(path, append(b, '\n'), 0o644)
+}
