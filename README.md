@@ -6,7 +6,7 @@
 
 <p align="center"><a href="#not-a-competition">Thanks</a> · <a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#run-a-test">Run a test</a> · <a href="#add-a-scraper">Add a scraper</a> · <a href="docs/notes.md">Notes</a></p>
 
-<p align="center"><img src="docs/preview.gif" width="880" alt="crawl4ai is tested on eight sites drawn as small spheres: seven unlock, the Cloudflare demo stays blocked, and a click shows its five failed attempts"></p>
+<p align="center"><img src="docs/preview.webp" width="880" alt="crawl4ai is tested on eight sites drawn as small spheres. Seven unlock. A click on YouTube brings its sphere forward with what came back in five attempts, then the Cloudflare demo shows what blocked it."></p>
 
 ## Not a competition
 
