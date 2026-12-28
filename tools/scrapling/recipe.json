@@ -1,107 +1,31 @@
 {
   "repo": "https://github.com/D4Vinci/Scrapling",
   "version": "v0.5.4",
-  "unnamed": [
-    "youtube",
-    "reddit",
-    "x",
-    "amazon",
-    "tiktok"
-  ],
+  "unnamed": ["youtube", "reddit", "x", "amazon", "tiktok"],
   "sites": {
     "control": {
-      "page": [
-        "sh",
-        "-c",
-        "scrapling extract \"$@\" >&2 && cat out.md",
-        "scrapling",
-        "get",
-        "https://www.rfc-editor.org/rfc/rfc2324.html",
-        "out.md"
-      ]
+      "page": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "get", "https://www.rfc-editor.org/rfc/rfc2324.html", "out.md"]
     },
     "github": {
-      "thread": [
-        "sh",
-        "-c",
-        "scrapling extract \"$@\" >&2 && cat out.md",
-        "scrapling",
-        "get",
-        "https://github.com/bitcoin/bitcoin/issues/1",
-        "out.md"
-      ]
+      "thread": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "get", "https://github.com/bitcoin/bitcoin/issues/1", "out.md"]
     },
     "youtube": {
-      "info": [
-        "sh",
-        "-c",
-        "scrapling extract \"$@\" >&2 && cat out.md",
-        "scrapling",
-        "fetch",
-        "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-        "out.md",
-        "--network-idle"
-      ]
+      "info": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "out.md", "--network-idle"]
     },
     "reddit": {
-      "post": [
-        "sh",
-        "-c",
-        "scrapling extract \"$@\" >&2 && cat out.md",
-        "scrapling",
-        "fetch",
-        "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
-        "out.md",
-        "--network-idle"
-      ]
+      "post": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/", "out.md", "--network-idle"]
     },
     "cloudflare": {
-      "page": [
-        "sh",
-        "-c",
-        "scrapling extract \"$@\" >&2 && cat out.md",
-        "scrapling",
-        "fetch",
-        "https://www.scrapingcourse.com/cloudflare-challenge",
-        "out.md",
-        "--solve-cloudflare"
-      ]
+      "page": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.scrapingcourse.com/cloudflare-challenge", "out.md", "--solve-cloudflare"]
     },
     "x": {
-      "post": [
-        "sh",
-        "-c",
-        "scrapling extract \"$@\" >&2 && cat out.md",
-        "scrapling",
-        "fetch",
-        "https://x.com/jack/status/20",
-        "out.md",
-        "--network-idle"
-      ]
+      "post": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://x.com/jack/status/20", "out.md", "--network-idle"]
     },
     "amazon": {
-      "product": [
-        "sh",
-        "-c",
-        "scrapling extract \"$@\" >&2 && cat out.md",
-        "scrapling",
-        "fetch",
-        "https://www.amazon.com/dp/0135957052",
-        "out.md",
-        "--network-idle"
-      ]
+      "product": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.amazon.com/dp/0135957052", "out.md", "--network-idle"]
     },
     "tiktok": {
-      "video": [
-        "sh",
-        "-c",
-        "scrapling extract \"$@\" >&2 && cat out.md",
-        "scrapling",
-        "fetch",
-        "https://www.tiktok.com/@scout2015/video/6718335390845095173",
-        "out.md",
-        "--network-idle"
-      ]
+      "video": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.tiktok.com/@scout2015/video/6718335390845095173", "out.md", "--network-idle"]
     }
   }
 }

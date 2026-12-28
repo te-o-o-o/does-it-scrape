@@ -1,106 +1,31 @@
 {
   "repo": "https://github.com/unclecode/crawl4ai",
   "version": "v0.9.7",
-  "unnamed": [
-    "youtube",
-    "reddit",
-    "cloudflare",
-    "x",
-    "amazon",
-    "tiktok"
-  ],
+  "unnamed": ["youtube", "reddit", "cloudflare", "x", "amazon", "tiktok"],
   "sites": {
     "control": {
-      "page": [
-        "crwl",
-        "crawl",
-        "https://www.rfc-editor.org/rfc/rfc2324.html",
-        "-o",
-        "markdown"
-      ]
+      "page": ["crwl", "crawl", "https://www.rfc-editor.org/rfc/rfc2324.html", "-o", "markdown"]
     },
     "github": {
-      "thread": [
-        "crwl",
-        "crawl",
-        "https://github.com/bitcoin/bitcoin/issues/1",
-        "-o",
-        "markdown"
-      ]
+      "thread": ["crwl", "crawl", "https://github.com/bitcoin/bitcoin/issues/1", "-o", "markdown"]
     },
     "youtube": {
-      "info": [
-        "crwl",
-        "crawl",
-        "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-        "-o",
-        "markdown"
-      ]
+      "info": ["crwl", "crawl", "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "-o", "markdown"]
     },
     "reddit": {
-      "post": [
-        "crwl",
-        "crawl",
-        "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
-        "-b",
-        "enable_stealth=true",
-        "-c",
-        "magic=true,delay_before_return_html=8",
-        "-o",
-        "markdown"
-      ]
+      "post": ["crwl", "crawl", "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/", "-b", "enable_stealth=true", "-c", "magic=true,delay_before_return_html=8", "-o", "markdown"]
     },
     "cloudflare": {
-      "page": [
-        "crwl",
-        "crawl",
-        "https://www.scrapingcourse.com/cloudflare-challenge",
-        "-b",
-        "enable_stealth=true",
-        "-c",
-        "magic=true,delay_before_return_html=8",
-        "-o",
-        "markdown"
-      ]
+      "page": ["crwl", "crawl", "https://www.scrapingcourse.com/cloudflare-challenge", "-b", "enable_stealth=true", "-c", "magic=true,delay_before_return_html=8", "-o", "markdown"]
     },
     "x": {
-      "post": [
-        "crwl",
-        "crawl",
-        "https://x.com/jack/status/20",
-        "-b",
-        "enable_stealth=true",
-        "-c",
-        "magic=true,delay_before_return_html=8",
-        "-o",
-        "markdown"
-      ]
+      "post": ["crwl", "crawl", "https://x.com/jack/status/20", "-b", "enable_stealth=true", "-c", "magic=true,delay_before_return_html=8", "-o", "markdown"]
     },
     "amazon": {
-      "product": [
-        "crwl",
-        "crawl",
-        "https://www.amazon.com/dp/0135957052",
-        "-b",
-        "enable_stealth=true",
-        "-c",
-        "magic=true,delay_before_return_html=8",
-        "-o",
-        "markdown"
-      ]
+      "product": ["crwl", "crawl", "https://www.amazon.com/dp/0135957052", "-b", "enable_stealth=true", "-c", "magic=true,delay_before_return_html=8", "-o", "markdown"]
     },
     "tiktok": {
-      "video": [
-        "crwl",
-        "crawl",
-        "https://www.tiktok.com/@scout2015/video/6718335390845095173",
-        "-b",
-        "enable_stealth=true",
-        "-c",
-        "magic=true,delay_before_return_html=8",
-        "-o",
-        "markdown"
-      ]
+      "video": ["crwl", "crawl", "https://www.tiktok.com/@scout2015/video/6718335390845095173", "-b", "enable_stealth=true", "-c", "magic=true,delay_before_return_html=8", "-o", "markdown"]
     }
   }
 }
