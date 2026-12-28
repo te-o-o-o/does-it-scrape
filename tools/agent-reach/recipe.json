@@ -1,0 +1,79 @@
+{
+  "repo": "https://github.com/Panniantong/Agent-Reach",
+  "version": "v1.6.3",
+  "sites": {
+    "control": {
+      "page": [
+        "agent-reach",
+        "read",
+        "https://www.rfc-editor.org/rfc/rfc2324.html"
+      ]
+    },
+    "youtube": {
+      "info": [
+        "agent-reach",
+        "youtube",
+        "read",
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      ],
+      "subtitles": [
+        "agent-reach",
+        "youtube",
+        "subtitle",
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      ]
+    },
+    "github": {
+      "repo": [
+        "agent-reach",
+        "github",
+        "read",
+        "git/git"
+      ],
+      "thread": [
+        "agent-reach",
+        "github",
+        "read",
+        "https://github.com/bitcoin/bitcoin/issues/1"
+      ]
+    },
+    "reddit": {
+      "post": [
+        "agent-reach",
+        "reddit",
+        "read",
+        "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/"
+      ]
+    },
+    "x": {
+      "post": [
+        "agent-reach",
+        "twitter",
+        "thread",
+        "https://x.com/jack/status/20"
+      ]
+    },
+    "amazon": {
+      "product": [
+        "agent-reach",
+        "read",
+        "https://www.amazon.com/dp/0135957052"
+      ]
+    },
+    "tiktok": {
+      "video": [
+        "agent-reach",
+        "read",
+        "https://www.tiktok.com/@scout2015/video/6718335390845095173"
+      ]
+    }
+  },
+  "login": [
+    "reddit",
+    "x"
+  ],
+  "unnamed": [
+    "amazon",
+    "tiktok"
+  ]
+}
