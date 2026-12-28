@@ -20,35 +20,35 @@ const searchCheck = "search"
 
 type lookup struct {
 	url   *regexp.Regexp
-	title func(link []string) (string, error)
+	title func(link string) (string, error)
 }
 
 var searchable = map[string]lookup{
-	"youtube": {regexp.MustCompile(`https://www\.youtube\.com/watch\?v=[\w-]{11}`), func(m []string) (string, error) {
+	"youtube": {regexp.MustCompile(`https://www\.youtube\.com/watch\?v=[\w-]{11}`), func(link string) (string, error) {
 		var r struct{ Title string }
-		err := getJSON("https://www.youtube.com/oembed?format=json&url="+url.QueryEscape(m[0]), &r)
+		err := getJSON("https://www.youtube.com/oembed?format=json&url="+url.QueryEscape(link), &r)
 		return r.Title, err
 	}},
-	"github": {regexp.MustCompile(`https://github\.com/[\w.-]+/[\w.-]+/(?:issues|pull)/\d+`), func(m []string) (string, error) {
+	"github": {regexp.MustCompile(`https://github\.com/[\w.-]+/[\w.-]+/(?:issues|pull)/\d+`), func(link string) (string, error) {
 		// The page and not the API: 60 anonymous API calls an hour ran out in one series.
-		b, err := get(m[0])
+		b, err := get(link)
 		if err != nil {
 			return "", err
 		}
 		t := regexp.MustCompile(`<title>(.*?)(?: by \S+)? · (?:Issue|Pull Request) #`).FindSubmatch(b)
 		if t == nil {
-			return "", errors.New("no title on " + m[0])
+			return "", errors.New("no title on " + link)
 		}
 		return html.UnescapeString(string(t[1])), nil
 	}},
-	"tiktok": {regexp.MustCompile(`https://www\.tiktok\.com/@[\w.-]+/video/\d+`), func(m []string) (string, error) {
-		b, err := get(m[0]) // TikTok's oEmbed no longer gives the title
+	"tiktok": {regexp.MustCompile(`https://www\.tiktok\.com/@[\w.-]+/video/\d+`), func(link string) (string, error) {
+		b, err := get(link) // TikTok's oEmbed no longer gives the title
 		if err != nil {
 			return "", err
 		}
 		d := regexp.MustCompile(`"desc":"((?:[^"\\]|\\.)+)"`).FindSubmatch(b)
 		if d == nil {
-			return "", errors.New("no description on " + m[0])
+			return "", errors.New("no description on " + link)
 		}
 		var s string
 		if err := json.Unmarshal([]byte(`"`+string(d[1])+`"`), &s); err != nil {
@@ -57,9 +57,9 @@ var searchable = map[string]lookup{
 		r := []rune(s) // tools shorten long captions
 		return string(r[:min(len(r), 40)]), nil
 	}},
-	"reddit": {regexp.MustCompile(`https://(?:www\.)?reddit\.com/r/\w+/comments/\w+`), func(m []string) (string, error) {
+	"reddit": {regexp.MustCompile(`https://(?:www\.)?reddit\.com/r/\w+/comments/\w+`), func(link string) (string, error) {
 		var r struct{ HTML string }
-		if err := getJSON("https://www.reddit.com/oembed?url="+url.QueryEscape(m[0]+"/"), &r); err != nil {
+		if err := getJSON("https://www.reddit.com/oembed?url="+url.QueryEscape(link+"/"), &r); err != nil {
 			return "", err
 		}
 		if t := regexp.MustCompile(`<a [^>]*>([^<]+)</a>`).FindStringSubmatch(r.HTML); t != nil {
@@ -75,15 +75,15 @@ func confirmed(out, site string) (bool, error) {
 	l, tried := searchable[site], map[string]bool{}
 	var failed error
 	asked := false
-	for _, m := range l.url.FindAllStringSubmatch(out, -1) {
-		if tried[m[0]] {
+	for _, link := range l.url.FindAllString(out, -1) {
+		if tried[link] {
 			continue
 		}
 		if len(tried) == 3 {
 			break
 		}
-		tried[m[0]] = true
-		title, err := l.title(m)
+		tried[link] = true
+		title, err := l.title(link)
 		if err != nil {
 			failed = err
 			continue
