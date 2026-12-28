@@ -1,0 +1,38 @@
+# Notes
+
+Verified on macOS (Apple silicon) only.
+
+- **"The tool failed" can mean "our container failed".** The first agent-reach series on Reddit scored 0/5 because Chromium never opened: `chromium-sandbox` was missing, and a profile lock from the build was baked into the image. Read `logs/` before publishing any 0/5.
+- **Tests don't run on GitHub Actions.** Its terms limit hosted runners to work related to the repository's own project.
+- **The control page must be public.** Agent Reach reads pages through Jina Reader, which cannot reach a local server.
+- **Don't test a tool on its own test pages.** Agent Reach checks itself on example.com and the video "Me at the zoo".
+- **Reddit facts** (title and author) were checked with Reddit's oEmbed endpoint. Its `.json` pages answer 403 to a plain request from the same connection.
+- **A 200 is not a success.** Scrapling reports "Content successfully saved" for Reddit's "Prove your humanity" page. Only the expected facts count.
+- **Our own checks can fail too.** Confirming GitHub results through its API used up the 60 anonymous calls an hour, and last30days looked unreliable. The runner now saves nothing when it cannot confirm a result.
+- **Compare tools on a hard site back to back.** Reddit on 2026-12-29, same connection, no login: crawl4ai 5/5, agent-reach 0/5, scrapling 0/5.
+- **last30days on Reddit is not published yet.** It found 0 threads in 5 runs, but the web searches it relies on were throttled and Arctic Shift, the archive it reads threads from, answered HTTP 500. Still to do: a run with the archive up, and one with links given through `--reddit-threads`, as its host agent does.
+- **GitHub tests share 60 anonymous API calls an hour.** agent-reach (20 calls a series) and last30days both use them. Check the quota before a series: RATE_LIMITED after a day of testing is our doing.
+- **curl is the yardstick.** Plain `curl -sL`, no browser identity. If it passes, the site is easy and a pass there says little about a scraper: control page, GitHub, YouTube and TikTok on 2026-12-29.
+- **Give every tool the same patience.** crawl4ai looked blocked on TikTok until it got a wait time (`delay_before_return_html=8`), as Scrapling had with `--network-idle`. With it, the Cloudflare demo still fails.
+- **agent-reach on TikTok answers `ok: true` with an empty text.** Two series, 0/5 each. A trial just before did bring back the caption, without the author. The five answers may all come from Jina's cache.
+- **last30days is not tested on X and Amazon**: they need a key, a login or a paid service. Its TikTok search found no web search it could use for free: not published, like Reddit.
+- **The VM disk (20 GB) fills up with old image layers.** `docker image prune -f` after rebuilding.
+
+## Results format
+
+`results/<tool>/<version>/<site>.json`, one file per series:
+
+- `verdict`: `works` (all attempts), `unreliable` (some), and with none: `incomplete` (some of the facts, never all), `needs-login` (its README asks for an account, we use none), `blocked` (its README never names this site) or `broken` (a promise not kept).
+- `checks`: what was asked: `page`, `post`, `thread`, `repo`, `info`, `subtitles`, `product`, `video`, or `search` (one of its results was confirmed by the site).
+- `attempts[]`: `outcome` (`pass`, `partial`, `missing`, `error`, `timeout`), `seconds`, and `missing` for the facts that were not found.
+
+Site names are in `sites.json`; the repo and version of each tool in `tools/<tool>/recipe.json`.
+
+## Page
+
+`does-it-scrape page` writes `index.html` from `web/index.html`, `sites.json`, the recipes and the results. Run it after each series.
+
+- Only the version in the recipe is shown, and only series of at least 5 attempts: one try is not enough to call a project broken.
+- `web/cards/<tool>.json` holds the stars, a quote from the README or GitHub description, and notes. The portrait is drawn: it is as complete as the share of sites where the tool works. Update `counted` in `web/cards.json` with the stars.
+- A new site needs its logo in `ICON` (Simple Icons, CC0), or it gets a plain page icon.
+- `archive/` holds the first mockups, with invented tools. `web/index.html` is the only page to edit.
