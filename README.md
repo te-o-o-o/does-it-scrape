@@ -6,6 +6,8 @@
 
 <p align="center"><a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#run-a-test">Run a test</a> · <a href="#add-a-scraper">Add a scraper</a> · <a href="docs/notes.md">Notes</a></p>
 
+<p align="center"><img src="docs/preview.gif" width="880" alt="crawl4ai is tested on eight sites drawn as small spheres: seven unlock, the Cloudflare demo stays blocked, and a click shows its five failed attempts"></p>
+
 ## Features
 
 - **Facts, not status codes.** A test passes only if the output contains facts we know are on the page. A captcha served with a 200 is a failure.
