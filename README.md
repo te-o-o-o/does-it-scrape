@@ -4,7 +4,7 @@
 
 <p align="center"><sub>Go · zero dependencies · tested on macOS (Apple silicon) · MIT</sub></p>
 
-<p align="center"><a href="#not-a-competition">Thanks</a> · <a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#run-a-test">Run a test</a> · <a href="#add-a-scraper">Add a scraper</a> · <a href="docs/method.md">How we test</a> · <a href="docs/notes.md">Notes</a></p>
+<p align="center"><a href="#not-a-competition">Thanks</a> · <a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#run-a-test">Run a test</a> · <a href="#add-a-scraper">Add a scraper</a> · <a href="docs/notes.md">Notes</a></p>
 
 <p align="center"><img src="docs/preview.webp" width="880" alt="crawl4ai is tested on eight sites drawn as small spheres. Seven unlock. A click on YouTube brings its sphere forward with what came back in five attempts, then the Cloudflare demo shows what blocked it."></p>
 
@@ -27,8 +27,6 @@ Thank you to each of them, and to everyone who maintains them:
 - **Fair verdicts.** "Broken" is kept for sites announced in the README. No account is used, and `curl` runs as the yardstick.
 - **Sandboxed.** Each check runs in a new container, in a VM that sees neither your files nor your local network.
 - **One HTML page.** The results become a single animated page that opens from disk.
-
-The whole method, with its limits, is in [How we test](docs/method.md).
 
 Tested so far: agent-reach, scrapling, crawl4ai, last30days and curl, on up to eight sites: a control page, YouTube, GitHub, Reddit, X, Amazon, TikTok and a Cloudflare demo.
 
