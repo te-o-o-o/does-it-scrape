@@ -52,7 +52,7 @@ html:has(dialog[open]){overflow:hidden}
 .shots{display:grid;gap:22px;width:min(100%,300px)} .shots li{display:grid;grid-template-columns:24px 1fr;gap:0 14px;align-items:center} .shots svg{width:24px;height:24px;fill:none;stroke:var(--v);stroke-width:1.2;grid-row:span 2} .shots b{font-weight:400;color:var(--v);line-height:1.35} .shots small{color:var(--muted);font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums}
 .about,.shots li,.shut,#kanji{animation:rise .7s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(.35s + var(--i,0)*.09s)} @keyframes rise{from{opacity:0;translate:0 8px}} .dive :is(.about,.shots,.shut,#kanji){transition:opacity .22s} .dive.out :is(.about,.shots,.shut,#kanji){opacity:0} .calm .dive *{animation:none!important}
 .shut{position:fixed;z-index:1;top:22px;right:26px;width:44px;height:44px;display:grid;place-items:center;color:var(--muted);transition:color .3s,opacity .22s} .shut:hover{color:var(--text)} .shut svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.2;transition:rotate .5s cubic-bezier(.16,1,.3,1)} .shut:hover svg{rotate:90deg}
-#kanji{position:absolute;top:0;left:-6px;writing-mode:vertical-rl;font:400 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;letter-spacing:.35em;color:var(--v,var(--muted));transition:color .8s}
+#evTitle,#evVerdict{position:relative} .mask{position:absolute;inset:0} #kanji{position:absolute;top:0;left:-6px;writing-mode:vertical-rl;font:400 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;letter-spacing:.35em;color:var(--v,var(--muted));transition:color .8s}
 .how li{padding:8px 0;border-bottom:1px solid var(--line)} td small{font-size:13px;color:var(--muted);margin-left:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin-bottom:12px} dt{color:var(--muted)} dd{overflow-wrap:anywhere;color:var(--v)}
 pre{margin:16px 0 0;padding:11px 13px;background:var(--well);font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -164,7 +164,7 @@ function evidence(i) {
 /* The clicked bubble leaves its place in the graph, grows to the centre, and flies back when the dive ends. */
 function dive(i) {
   const now = calm ? 0 : performance.now(); shots.forEach(k => { if (k.i === i && !k.hit) hit(k, now); }); // still under test: show how it ended
-  evidence(i); hover = -1; deep = {i, at: now, out: 0}; $('dive').classList.remove('out'); $('dive').showModal(); $('dive').scrollTop = 0; layout(); if (calm) draw(STILL);
+  evidence(i); hover = -1; deep = {i, at: now, out: 0, words: calm ? [] : [$('evTitle'), $('evVerdict')].map(encode)}; $('kanji').style.cssText = ''; $('dive').classList.remove('out'); $('dive').showModal(); $('dive').scrollTop = 0; layout(); if (calm) draw(STILL);
 }
 function surface() { if (!deep || deep.out) return; if (calm) { $('dive').close(); return; } deep.out = performance.now(); $('dive').classList.add('out'); }
 $('shut').onclick = surface; $('dive').addEventListener('cancel', e => { e.preventDefault(); surface(); });
@@ -312,12 +312,13 @@ function lock(now, i, X, Y, R, rot, big) {
 let spun = -1e9, way = [1, 1, 1];
 function tumble(now) { const k = Math.min(1, (now - spun) / 2000); if (calm || k >= 1) return null; const e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2, w = Math.sin(k * Math.PI); return {x: way[0] * (TAU * e + w * .7), y: way[1] * TAU * 2 * e, z: way[2] * TAU * e, w}; }
 /* A glitch: for a fifth of a second the picture tears into bands that slip sideways. Rare, and never on a fixed beat. */
+const shred = () => { const b = []; let y = -1.25; while (y < 1.25) { const h = .08 + Math.random() * .4; b.push([y, h, Math.random() < .55 ? (Math.random() - .5) * .55 : 0]); y += h; } return b; };
 let tearAt = 0, tearEnd = 0, bands = [], cut = 0;
 function tear(now) {
   if (calm) return null; if (!tearAt || now - tearEnd > 4000 && now > tearAt + 4000) tearAt = now + 2500 + Math.random() * 3000;
   if (now < tearAt) return null; if (tearEnd < tearAt) tearEnd = tearAt + 140 + Math.random() * 200;
   if (now > tearEnd) { tearAt = now + 3500 + Math.random() * 8000; return null; }
-  if (now > cut) { cut = now + 45; let y = -1.25; bands = []; while (y < 1.25) { const h = .08 + Math.random() * .4; bands.push([y, h, Math.random() < .55 ? (Math.random() - .5) * .55 : 0]); y += h; } }
+  if (now > cut) { cut = now + 45; bands = shred(); }
   return bands;
 }
 function core(now, skin, tone, h, k) {
@@ -341,21 +342,74 @@ function specks(now, i, x, y, r) {
     else { cx.globalAlpha = .8; cx.fillStyle = q.c; cx.fillRect(u, v, s, s); cx.globalAlpha = 1; } }
   cx.restore();
 }
+/* The close-up is a shakier signal: it takes three tries to lock on, then slips now and then (more often behind a closed
+   door), and once more on its way home. */
+const any = (a, b) => a + Math.random() * (b - a), closed = i => ['fail', 'blocked', 'login'].includes(verdict(tool, SITES[i]));
+function slip(now) {
+  const g = deep.slip ??= {next: [200, 480, 800].map(t => deep.at + t), till: 0, cut: 0, at: 0, bands: null};
+  if (deep.out && !g.home) { g.home = true; g.till = 0; g.next = [deep.out + 30, deep.out + 360]; }
+  if (now >= g.till) {
+    if (!g.next.length || now < g.next[0]) return null;
+    g.next.shift(); g.at = now; g.till = now + any(100, 190); g.cut = 0;
+    if (!g.next.length && !deep.out) g.next.push(now + (closed(deep.i) ? any(2000, 5000) : any(3000, 8000)));
+  }
+  if (now > g.cut) { g.cut = now + 45; g.bands = shred(); }
+  return g.bands;
+}
+// The bubble is drawn aside first, so it can be cut into bands, tinted, or lit up by the data coming in.
+const scrap = document.createElement('canvas').getContext('2d'), ghost = document.createElement('canvas').getContext('2d');
+function orb(now, i, X, Y, R, rot, k, bands, glow) {
+  if (!bands && glow < .02) return lock(now, i, X, Y, R, rot, k);
+  const d = front.getTransform().a, S = Math.ceil(R * 3 * d), w = S / d, x0 = Math.round((X - w / 2) * d) / d, y0 = Math.round((Y - w / 2) * d) / d;
+  scrap.canvas.width = scrap.canvas.height = S; scrap.setTransform(d, 0, 0, d, 0, 0); cx = scrap; lock(now, i, X - x0, Y - y0, R, rot, k); cx = front;
+  const strips = (src, push) => { for (const [y, len, dx] of bands) { const a = Math.round((w / 2 + y * R) * d), h = Math.min(S - a, Math.round((w / 2 + (y + len) * R) * d) - a); if (h > 0) front.drawImage(src, 0, a, S, h, x0 + dx * R * push, y0 + a / d, w, h / d); } };
+  if (!bands) { front.drawImage(scrap.canvas, x0, y0, w, w); front.globalCompositeOperation = 'screen'; front.globalAlpha = glow; front.drawImage(scrap.canvas, x0, y0, w, w); }
+  else {
+    strips(scrap.canvas, .5);
+    for (const [c, push] of [[closed(i) ? C.fail : C.pass, .72], [C.fail, .3]]) {
+      ghost.canvas.width = ghost.canvas.height = S; ghost.fillRect(0, 0, S, S); ghost.drawImage(scrap.canvas, 0, 0); ghost.globalCompositeOperation = 'multiply'; ghost.fillStyle = c; ghost.fillRect(0, 0, S, S); ghost.globalCompositeOperation = 'destination-in'; ghost.drawImage(scrap.canvas, 0, 0); // tinted on black, then cut back to its shape: a black square would hide the page while it fades
+      front.globalCompositeOperation = 'lighten'; front.globalAlpha = .7; strips(ghost.canvas, push); front.globalCompositeOperation = 'source-over'; front.globalAlpha = 1;
+    }
+  }
+  front.globalCompositeOperation = 'source-over'; front.globalAlpha = 1;
+}
+// Title and verdict come in as noise, then settle from left to right. The real text stays in place for screen readers.
+const NOISE = [...Object.values(KANJI).join(''), ...'/<>=+*#01/<>=+*#01'];
+function encode(e) { const text = e.textContent, real = el('span', '', text), mask = el('span', 'mask'); real.style.opacity = 0; mask.setAttribute('aria-hidden', true); e.replaceChildren(real, mask); return {e, text, mask}; }
+function decode(now) {
+  const k = calm ? 1 : (now - deep.at - 380) / 560; if (!deep.words.length || !calm && now < (deep.said ?? 0)) return; deep.said = now + 40;
+  if (k >= 1) { deep.words.forEach(w => w.e.textContent = w.text); deep.words = []; return; }
+  for (const {text, mask} of deep.words) mask.textContent = [...text].map((c, j) => c === ' ' || j < k * text.length ? c : NOISE[Math.random() * NOISE.length | 0]).join('');
+}
+function twitch(now, slipping) { // the lock's state in Japanese never sits quite still
+  const n = $('kanji').style, h = deep.hop ??= {next: now + any(1500, 4000), till: 0, cut: 0, on: false};
+  if (now > h.next) { h.till = now + any(120, 280); h.next = h.till + any(2500, 7000); }
+  const on = !calm && (slipping || now < h.till);
+  if (on && now > h.cut) { h.cut = now + 50; n.transform = `translate(${any(-2, 2).toFixed(1)}px,${any(-2, 2).toFixed(1)}px)`; n.textShadow = `1.5px 0 ${C.fail},-1.5px 0 ${C.pass}`; }
+  if (!on && h.on) n.transform = n.textShadow = ''; h.on = on;
+}
+function spark(u, v, age, seed) { // where a wire is cut
+  const q = age / 420; if (q < 0 || q >= 1) return;
+  for (let j = 0; j < 7; j++) { const a = seed * 2.3 + j * 2.4, r = (6 + j * 7 % 5 * 3) * (1 - (1 - q) ** 3), c = Math.cos(a), d = Math.sin(a); stroke([[u + c * r * .55, v + d * r * .55], [u + c * r, v + d * r]], j % 3 ? C.fail : C.text, .9, 1 - q); }
+}
 function plunge(now, T) {
   const {i, at: t0, out} = deep, p = spots[i], o = $('stage').getBoundingClientRect(), c = $('orb').getBoundingClientRect(), W = innerWidth, H = innerHeight;
   const q = out ? Math.min(1, (now - out) / 620) : 0; if (q >= 1) { $('dive').close(); return; }
   const k = calm ? 1 : out ? 1 - (q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2) : ease(now, t0, 1100), there = calm ? 1 : out ? Math.max(0, 1 - q * 3) : 1;
-  const X = mix(o.left + p.x, c.left + c.width / 2, k), Y = mix(o.top + p.y, c.top + c.height / 2, k), R = mix(p.r, c.width / 2, k); cx = front; cx.clearRect(0, 0, W, H);
+  const bands = calm ? null : slip(now), g = deep.slip, codes = tries(tool, SITES[i]).map(t => t.outcome), cuts = codes.map((code, n) => code === 'pass' || calm ? [] : [t0 + 840 + n * 90, ...(g.at > t0 + 2000 && !out && Math.floor(g.at) % codes.length === n ? [g.at] : [])]); // when each cut wire sparks: once at first, then one of them with each glitch
+  const kick = out ? 0 : cuts.flat().reduce((sum, t) => sum + fade(now, t, 130), 0); let glow = 0; decode(now); twitch(now, !!bands);
+  const X = mix(o.left + p.x, c.left + c.width / 2, k) - kick * (2.5 + Math.sin(now * .11) * 1.5), Y = mix(o.top + p.y, c.top + c.height / 2, k), R = mix(p.r, c.width / 2, k); cx = front; cx.clearRect(0, 0, W, H);
   cx.globalAlpha = k * .97; cx.fillStyle = C.ground; cx.fillRect(0, 0, W, H); cx.globalAlpha = 1;
   // One wire for each attempt: it arrives if the data came back, and is cut short if not.
   if (!narrow()) [...$('attempts').children].forEach((li, n, all) => {
-    const m = li.firstChild.getBoundingClientRect(), e = [m.left - 8, m.top + m.height / 2], g = (n - (all.length - 1) / 2) * .24, s = [X + Math.cos(g) * R * .97, Y + Math.sin(g) * R * .97], d = (e[0] - s[0]) * .5, code = tries(tool, SITES[i])[n].outcome, ok = code === 'pass';
+    const m = li.firstChild.getBoundingClientRect(), e = [m.left - 8, m.top + m.height / 2], g = (n - (all.length - 1) / 2) * .24, s = [X + Math.cos(g) * R * .97, Y + Math.sin(g) * R * .97], d = (e[0] - s[0]) * .5, ok = codes[n] === 'pass';
     const go = (calm ? 1 : ease(now, t0 + 420 + n * 90, 1300)) * there; if (go < .01) return;
     const P = measure(Array.from({length: 31}, (_, j) => { const t = j / 30, u = 1 - t; return [u*u*u*s[0] + 3*u*u*t*(s[0] + d) + 3*u*t*t*(e[0] - d) + t*t*t*e[0], (u*u*u + 3*u*u*t) * s[1] + (3*u*t*t + t*t*t) * e[1]]; })), part = (a, b) => Array.from({length: 25}, (_, j) => at(P, mix(a, b, j / 24)));
-    if (ok) { stroke(part(0, go), C.pass, .8, .6 * there); if (!calm) { const z = (T * .16 + n * .37) % 1, [u, v] = at(P, z); disc(u, v, 1.4, C.text, Math.sin(z * Math.PI) * .85 * there * ease(now, t0 + 1400, 1500)); } }
-    else { stroke(part(0, go * .46), C.fail, .8, .7 * there); stroke(part(.56, .56 + go * .44), C.fail, .7, .3 * there, [2, 5]); const [u, v] = at(P, go * .46); disc(u, v, 1.8, C.fail, there); }
+    if (ok) { stroke(part(0, go), C.pass, .8, .6 * there); if (!calm) for (let j = 0; j < 3; j++) { // data coming in: the bubble lights up a little as each grain lands
+      const f = (T * .2 + n * .37 + j * .29) % 1, on = there * ease(now, t0 + 1400, 1500), [u, v] = at(P, 1 - f), land = Math.exp(-f * 22) * on; disc(u, v, 1.2, C.text, Math.min(1, f * 6, (1 - f) * 5) * .85 * on); disc(...s, 1 + land * 2, C.text, land); glow += land * .3; } }
+    else { stroke(part(0, go * .46), C.fail, .8, .7 * there); stroke(part(.56, .56 + go * .44), C.fail, .7, .3 * there, [2, 5]); const [u, v] = at(P, go * .46); disc(u, v, 1.8, C.fail, there); if (!out) cuts[n].forEach(t => spark(u, v, now - t, n)); }
   });
-  lock(now, i, X, Y, R, mix(p.turn, p.turn > 0 ? Math.PI : -Math.PI, k), k); specks(now, i, X, Y, R); cx = main;
+  orb(now, i, X, Y, R, mix(p.turn, p.turn > 0 ? Math.PI : -Math.PI, k), k, bands, Math.min(.6, glow)); specks(now, i, X, Y, R); cx = main;
 }
 function draw(now) {
   if (!state.length || !spots.length) return; const slim = narrow(), T = calm ? 3 : now / 1000, h = heart; clock(now); if (!slim) drift(T);
