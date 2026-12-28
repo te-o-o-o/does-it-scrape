@@ -1,0 +1,32 @@
+{
+  "tool": "scrapling",
+  "version": "v0.5.4",
+  "site": "youtube",
+  "date": "2026-12-28T16:53:07Z",
+  "checks": [
+    "info"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 9.139
+    },
+    {
+      "outcome": "pass",
+      "seconds": 8.778
+    },
+    {
+      "outcome": "pass",
+      "seconds": 8.457
+    },
+    {
+      "outcome": "pass",
+      "seconds": 12.273
+    },
+    {
+      "outcome": "pass",
+      "seconds": 7.249
+    }
+  ]
+}

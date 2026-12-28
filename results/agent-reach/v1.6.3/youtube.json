@@ -1,0 +1,33 @@
+{
+  "tool": "agent-reach",
+  "version": "v1.6.3",
+  "site": "youtube",
+  "date": "2026-12-28T17:09:07Z",
+  "checks": [
+    "info",
+    "subtitles"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 10.452
+    },
+    {
+      "outcome": "pass",
+      "seconds": 10.136
+    },
+    {
+      "outcome": "pass",
+      "seconds": 9.357
+    },
+    {
+      "outcome": "pass",
+      "seconds": 9.988
+    },
+    {
+      "outcome": "pass",
+      "seconds": 10.261
+    }
+  ]
+}

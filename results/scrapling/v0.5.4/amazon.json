@@ -1,0 +1,32 @@
+{
+  "tool": "scrapling",
+  "version": "v0.5.4",
+  "site": "amazon",
+  "date": "2026-12-28T17:25:18Z",
+  "checks": [
+    "product"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 39.173
+    },
+    {
+      "outcome": "pass",
+      "seconds": 36.156
+    },
+    {
+      "outcome": "pass",
+      "seconds": 34.852
+    },
+    {
+      "outcome": "pass",
+      "seconds": 35.67
+    },
+    {
+      "outcome": "pass",
+      "seconds": 35.424
+    }
+  ]
+}

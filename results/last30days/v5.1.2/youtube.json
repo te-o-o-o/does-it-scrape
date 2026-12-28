@@ -1,0 +1,32 @@
+{
+  "tool": "last30days",
+  "version": "v5.1.2",
+  "site": "youtube",
+  "date": "2026-12-28T16:53:32Z",
+  "checks": [
+    "search"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 72.443
+    },
+    {
+      "outcome": "pass",
+      "seconds": 56.419
+    },
+    {
+      "outcome": "pass",
+      "seconds": 36.959
+    },
+    {
+      "outcome": "pass",
+      "seconds": 61.966
+    },
+    {
+      "outcome": "pass",
+      "seconds": 45.748
+    }
+  ]
+}

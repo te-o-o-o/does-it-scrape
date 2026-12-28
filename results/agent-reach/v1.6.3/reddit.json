@@ -1,0 +1,32 @@
+{
+  "tool": "agent-reach",
+  "version": "v1.6.3",
+  "site": "reddit",
+  "date": "2026-12-28T17:06:14Z",
+  "checks": [
+    "post"
+  ],
+  "verdict": "needs-login",
+  "attempts": [
+    {
+      "outcome": "error",
+      "seconds": 12.053
+    },
+    {
+      "outcome": "error",
+      "seconds": 11.132
+    },
+    {
+      "outcome": "error",
+      "seconds": 11.102
+    },
+    {
+      "outcome": "error",
+      "seconds": 13.09
+    },
+    {
+      "outcome": "error",
+      "seconds": 11.393
+    }
+  ]
+}

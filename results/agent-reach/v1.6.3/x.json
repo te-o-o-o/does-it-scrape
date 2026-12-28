@@ -1,0 +1,32 @@
+{
+  "tool": "agent-reach",
+  "version": "v1.6.3",
+  "site": "x",
+  "date": "2026-12-28T17:37:09Z",
+  "checks": [
+    "post"
+  ],
+  "verdict": "needs-login",
+  "attempts": [
+    {
+      "outcome": "error",
+      "seconds": 6.037
+    },
+    {
+      "outcome": "error",
+      "seconds": 4.643
+    },
+    {
+      "outcome": "error",
+      "seconds": 4.66
+    },
+    {
+      "outcome": "error",
+      "seconds": 5.635
+    },
+    {
+      "outcome": "error",
+      "seconds": 4.726
+    }
+  ]
+}

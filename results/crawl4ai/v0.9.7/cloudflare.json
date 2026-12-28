@@ -1,0 +1,47 @@
+{
+  "tool": "crawl4ai",
+  "version": "v0.9.7",
+  "site": "cloudflare",
+  "date": "2026-12-28T17:27:05Z",
+  "checks": [
+    "page"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 11.817,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 13.72,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 12.341,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 12.367,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 12.789,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ]
+    }
+  ]
+}

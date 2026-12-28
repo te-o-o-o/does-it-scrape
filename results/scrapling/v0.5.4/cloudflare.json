@@ -1,0 +1,32 @@
+{
+  "tool": "scrapling",
+  "version": "v0.5.4",
+  "site": "cloudflare",
+  "date": "2026-12-28T16:54:10Z",
+  "checks": [
+    "page"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 95.804
+    },
+    {
+      "outcome": "pass",
+      "seconds": 96.394
+    },
+    {
+      "outcome": "pass",
+      "seconds": 96.211
+    },
+    {
+      "outcome": "pass",
+      "seconds": 97.884
+    },
+    {
+      "outcome": "pass",
+      "seconds": 96.477
+    }
+  ]
+}

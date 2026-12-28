@@ -1,0 +1,32 @@
+{
+  "tool": "curl",
+  "version": "8.24.0",
+  "site": "tiktok",
+  "date": "2026-12-28T17:24:26Z",
+  "checks": [
+    "video"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 1.317
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.03
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.86
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.321
+    },
+    {
+      "outcome": "pass",
+      "seconds": 3.885
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "tool": "agent-reach",
+  "version": "v1.6.3",
+  "site": "tiktok",
+  "date": "2026-12-28T17:32:22Z",
+  "checks": [
+    "video"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 1.693,
+      "missing": [
+        "video: Scramble up ur name",
+        "video: Scout, Suki \u0026 Stella"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.383,
+      "missing": [
+        "video: Scramble up ur name",
+        "video: Scout, Suki \u0026 Stella"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.295,
+      "missing": [
+        "video: Scramble up ur name",
+        "video: Scout, Suki \u0026 Stella"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.4,
+      "missing": [
+        "video: Scramble up ur name",
+        "video: Scout, Suki \u0026 Stella"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.267,
+      "missing": [
+        "video: Scramble up ur name",
+        "video: Scout, Suki \u0026 Stella"
+      ]
+    }
+  ]
+}

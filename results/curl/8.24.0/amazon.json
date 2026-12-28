@@ -1,0 +1,52 @@
+{
+  "tool": "curl",
+  "version": "8.24.0",
+  "site": "amazon",
+  "date": "2026-12-28T17:24:26Z",
+  "checks": [
+    "product"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 1.142,
+      "missing": [
+        "product: Your Journey To Mastery, 20th Anniversary Edition",
+        "product: Addison-Wesley"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.664,
+      "missing": [
+        "product: Your Journey To Mastery, 20th Anniversary Edition",
+        "product: Addison-Wesley"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.695,
+      "missing": [
+        "product: Your Journey To Mastery, 20th Anniversary Edition",
+        "product: Addison-Wesley"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.924,
+      "missing": [
+        "product: Your Journey To Mastery, 20th Anniversary Edition",
+        "product: Addison-Wesley"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 2.002,
+      "missing": [
+        "product: Your Journey To Mastery, 20th Anniversary Edition",
+        "product: Addison-Wesley"
+      ]
+    }
+  ]
+}

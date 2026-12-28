@@ -1,0 +1,32 @@
+{
+  "tool": "crawl4ai",
+  "version": "v0.9.7",
+  "site": "amazon",
+  "date": "2026-12-28T17:23:30Z",
+  "checks": [
+    "product"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 17.116
+    },
+    {
+      "outcome": "pass",
+      "seconds": 18.769
+    },
+    {
+      "outcome": "pass",
+      "seconds": 16.252
+    },
+    {
+      "outcome": "pass",
+      "seconds": 23.498
+    },
+    {
+      "outcome": "pass",
+      "seconds": 24.36
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "tool": "curl",
+  "version": "8.24.0",
+  "site": "control",
+  "date": "2026-12-28T17:24:26Z",
+  "checks": [
+    "page"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 0.998
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.588
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.749
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.974
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.554
+    }
+  ]
+}

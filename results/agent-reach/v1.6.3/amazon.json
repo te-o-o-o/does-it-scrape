@@ -1,0 +1,32 @@
+{
+  "tool": "agent-reach",
+  "version": "v1.6.3",
+  "site": "amazon",
+  "date": "2026-12-28T17:20:58Z",
+  "checks": [
+    "product"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 2.688
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.919
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.187
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.734
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.602
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "tool": "last30days",
+  "version": "v5.1.2",
+  "site": "github",
+  "date": "2026-12-28T17:06:14Z",
+  "checks": [
+    "search"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 9.481
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.683
+    },
+    {
+      "outcome": "pass",
+      "seconds": 6.624
+    },
+    {
+      "outcome": "pass",
+      "seconds": 6.433
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.632
+    }
+  ]
+}

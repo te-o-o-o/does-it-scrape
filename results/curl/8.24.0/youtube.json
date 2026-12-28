@@ -1,0 +1,32 @@
+{
+  "tool": "curl",
+  "version": "8.24.0",
+  "site": "youtube",
+  "date": "2026-12-28T17:24:26Z",
+  "checks": [
+    "info"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 1.388
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.065
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.153
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.789
+    },
+    {
+      "outcome": "pass",
+      "seconds": 3.342
+    }
+  ]
+}

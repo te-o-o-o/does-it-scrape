@@ -1,0 +1,32 @@
+{
+  "tool": "crawl4ai",
+  "version": "v0.9.7",
+  "site": "tiktok",
+  "date": "2026-12-28T17:21:59Z",
+  "checks": [
+    "video"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 13.766
+    },
+    {
+      "outcome": "pass",
+      "seconds": 21.101
+    },
+    {
+      "outcome": "pass",
+      "seconds": 13.862
+    },
+    {
+      "outcome": "pass",
+      "seconds": 11.836
+    },
+    {
+      "outcome": "pass",
+      "seconds": 12.75
+    }
+  ]
+}

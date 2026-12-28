@@ -1,0 +1,32 @@
+{
+  "tool": "curl",
+  "version": "8.24.0",
+  "site": "github",
+  "date": "2026-12-28T17:24:26Z",
+  "checks": [
+    "thread"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 1.067
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.497
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.752
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.919
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.036
+    }
+  ]
+}

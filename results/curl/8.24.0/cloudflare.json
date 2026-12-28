@@ -1,0 +1,47 @@
+{
+  "tool": "curl",
+  "version": "8.24.0",
+  "site": "cloudflare",
+  "date": "2026-12-28T17:24:26Z",
+  "checks": [
+    "page"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 0.846,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.375,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.573,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.782,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.978,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ]
+    }
+  ]
+}

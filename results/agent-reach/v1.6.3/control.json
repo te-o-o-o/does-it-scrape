@@ -1,0 +1,32 @@
+{
+  "tool": "agent-reach",
+  "version": "v1.6.3",
+  "site": "control",
+  "date": "2026-12-28T17:09:07Z",
+  "checks": [
+    "page"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 2.89
+    },
+    {
+      "outcome": "pass",
+      "seconds": 4.136
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.655
+    },
+    {
+      "outcome": "pass",
+      "seconds": 4.84
+    },
+    {
+      "outcome": "pass",
+      "seconds": 3.945
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "tool": "crawl4ai",
+  "version": "v0.9.7",
+  "site": "github",
+  "date": "2026-12-28T17:02:58Z",
+  "checks": [
+    "thread"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 8.364
+    },
+    {
+      "outcome": "pass",
+      "seconds": 4.757
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.806
+    },
+    {
+      "outcome": "pass",
+      "seconds": 4.69
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.234
+    }
+  ]
+}

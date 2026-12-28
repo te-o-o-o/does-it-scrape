@@ -1,0 +1,33 @@
+{
+  "tool": "agent-reach",
+  "version": "v1.6.3",
+  "site": "github",
+  "date": "2026-12-28T17:31:33Z",
+  "checks": [
+    "repo",
+    "thread"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 4.555
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.518
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.154
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.314
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.789
+    }
+  ]
+}

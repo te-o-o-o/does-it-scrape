@@ -1,0 +1,32 @@
+{
+  "tool": "crawl4ai",
+  "version": "v0.9.7",
+  "site": "control",
+  "date": "2026-12-28T17:02:58Z",
+  "checks": [
+    "page"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 6.557
+    },
+    {
+      "outcome": "pass",
+      "seconds": 4.304
+    },
+    {
+      "outcome": "pass",
+      "seconds": 3.688
+    },
+    {
+      "outcome": "pass",
+      "seconds": 4.612
+    },
+    {
+      "outcome": "pass",
+      "seconds": 3.754
+    }
+  ]
+}

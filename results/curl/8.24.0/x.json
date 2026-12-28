@@ -1,0 +1,47 @@
+{
+  "tool": "curl",
+  "version": "8.24.0",
+  "site": "x",
+  "date": "2026-12-28T17:24:26Z",
+  "checks": [
+    "post"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 1.996,
+      "missing": [
+        "post: just setting up my twttr"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.096,
+      "missing": [
+        "post: just setting up my twttr"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.137,
+      "missing": [
+        "post: just setting up my twttr"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.736,
+      "missing": [
+        "post: just setting up my twttr"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 3.566,
+      "missing": [
+        "post: just setting up my twttr"
+      ]
+    }
+  ]
+}

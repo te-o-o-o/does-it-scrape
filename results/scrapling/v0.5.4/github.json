@@ -1,0 +1,32 @@
+{
+  "tool": "scrapling",
+  "version": "v0.5.4",
+  "site": "github",
+  "date": "2026-12-28T16:52:42Z",
+  "checks": [
+    "thread"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 2.302
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.04
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.821
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.612
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.954
+    }
+  ]
+}

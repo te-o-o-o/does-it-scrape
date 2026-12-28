@@ -1,0 +1,57 @@
+{
+  "tool": "scrapling",
+  "version": "v0.5.4",
+  "site": "reddit",
+  "date": "2026-12-28T17:07:30Z",
+  "checks": [
+    "post"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 4.761,
+      "missing": [
+        "post: I am Barack Obama, President of the United States -- AMA",
+        "post: PresidentObama",
+        "post: taking your questions for half an hour"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 3.93,
+      "missing": [
+        "post: I am Barack Obama, President of the United States -- AMA",
+        "post: PresidentObama",
+        "post: taking your questions for half an hour"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 3.82,
+      "missing": [
+        "post: I am Barack Obama, President of the United States -- AMA",
+        "post: PresidentObama",
+        "post: taking your questions for half an hour"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 3.816,
+      "missing": [
+        "post: I am Barack Obama, President of the United States -- AMA",
+        "post: PresidentObama",
+        "post: taking your questions for half an hour"
+      ]
+    },
+    {
+      "outcome": "missing",
+      "seconds": 3.752,
+      "missing": [
+        "post: I am Barack Obama, President of the United States -- AMA",
+        "post: PresidentObama",
+        "post: taking your questions for half an hour"
+      ]
+    }
+  ]
+}
