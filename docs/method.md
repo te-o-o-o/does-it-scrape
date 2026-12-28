@@ -26,17 +26,15 @@ A page can answer "200 OK" and contain only a captcha. That is why we look for f
 
 If the installation fails, or if we cannot check an answer, we publish nothing.
 
-## How we ran each tool
+## How each tool reads pages
 
-| Tool | What we ran | How it reads pages |
-|---|---|---|
-| **curl** 8.24.0 | `curl -sL --compressed <url>` | One HTTP request, no browser. It is our yardstick: if curl gets the page, the site is easy |
-| **agent-reach** v1.6.3 | Its GitHub, YouTube, Reddit and X commands, and `agent-reach read` for the other sites | GitHub's API, yt-dlp for YouTube, its own browser for Reddit and X, and Jina Reader, an outside service, for the rest |
-| **crawl4ai** v0.9.7 | `crwl crawl <url>` | A headless browser. On Reddit, X, Amazon, TikTok and Cloudflare, we turned on its stealth and "magic" options and an 8-second wait |
-| **scrapling** v0.5.4 | `scrapling extract get` for the control page and GitHub, `scrapling extract fetch` for the others | `get` is an HTTP request that imitates a browser. `fetch` opens a stealth browser. We waited for the network to go quiet, or used its Cloudflare option on the Cloudflare demo |
-| **last30days** v5.1.2 | A search for "Claude Code" on one site at a time | GitHub's API, and yt-dlp for YouTube |
+- **curl**: one HTTP request, no browser. It is our yardstick: if curl gets the page, the site is easy.
+- **agent-reach**: GitHub's API, yt-dlp for YouTube, its own browser for Reddit and X, and Jina Reader, an outside service, for the rest.
+- **crawl4ai**: a headless browser. On Reddit, X, Amazon, TikTok and Cloudflare, we turned on its stealth and "magic" options and an 8-second wait.
+- **scrapling**: an HTTP request that imitates a browser for the control page and GitHub, a stealth browser for the others. We waited for the network to go quiet, or used its Cloudflare option on the Cloudflare demo.
+- **last30days**: GitHub's API, and yt-dlp for YouTube.
 
-The exact command is shown on the page when you click a site, and kept in `tools/<tool>/recipe.json`.
+The commands are in the [README](../README.md#how-we-test), and on the page when you click a site.
 
 **last30days is a special case.** It searches instead of reading a page we choose, so we cannot know the answer in advance. We take a link from its results, ask the site for the real title behind it, and check that the tool gave that title.
 
