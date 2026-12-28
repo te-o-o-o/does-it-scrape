@@ -4,9 +4,21 @@
 
 <p align="center"><sub>Go · zero dependencies · tested on macOS (Apple silicon) · MIT</sub></p>
 
-<p align="center"><a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#run-a-test">Run a test</a> · <a href="#add-a-scraper">Add a scraper</a> · <a href="docs/notes.md">Notes</a></p>
+<p align="center"><a href="#not-a-competition">Thanks</a> · <a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#run-a-test">Run a test</a> · <a href="#add-a-scraper">Add a scraper</a> · <a href="docs/notes.md">Notes</a></p>
 
 <p align="center"><img src="docs/preview.gif" width="880" alt="crawl4ai is tested on eight sites drawn as small spheres: seven unlock, the Cloudflare demo stays blocked, and a click shows its five failed attempts"></p>
+
+## Not a competition
+
+Scraping is a very complex field: sites change all the time and defend themselves. This project is not here to pit scrapers against each other, but to give an overall picture of the open-source ones people use today.
+
+Thank you to each of them, and to everyone who maintains them:
+
+- [agent-reach](https://github.com/Panniantong/Agent-Reach)
+- [crawl4ai](https://github.com/unclecode/crawl4ai)
+- [curl](https://github.com/curl/curl)
+- [last30days](https://github.com/mvanhorn/last30days-skill)
+- [scrapling](https://github.com/D4Vinci/Scrapling)
 
 ## Features
 
@@ -48,6 +60,7 @@ Results depend on the day and the connection: read the logs before calling a too
 1. `tools/<name>/Dockerfile` installs it, following its own README.
 2. `tools/<name>/recipe.json` gives the repo, the version and the command for each site.
 3. `web/cards/<name>.json` holds its stars, its promise and our notes.
+4. Thank it in this README. The page does it by itself.
 
 The expected facts are in `sites.json`.
 
