@@ -11,6 +11,13 @@
 > [!NOTE]
 > No logged-in account has been used so far, so the data is not complete yet: some scrapers need one to read sites like Reddit or X.
 
+<!-- The widths follow each image's proportions, so both have the same height. -->
+<p align="center">
+  <img src="docs/home.png" width="45%" alt="The home page after a test of crawl4ai: eight sites drawn as small spheres around the scraper. Seven are green and unlocked, the Cloudflare demo is blocked.">
+  &nbsp;
+  <img src="docs/scraper.png" width="49.8%" alt="The view of one scraper, agent-reach: a list of sites on the left, the result for GitHub on the right, and below it a link to scrape with the command to copy.">
+</p>
+
 <p align="center"><img src="docs/preview.webp" width="880" alt="crawl4ai is tested on eight sites drawn as small spheres. Seven unlock. A click on YouTube brings its sphere forward with what came back in five attempts, then the Cloudflare demo shows what blocked it."></p>
 
 ## Thanks
