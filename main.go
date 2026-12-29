@@ -23,6 +23,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 )
 
@@ -146,7 +147,16 @@ func series(tool string, rec recipe, ids []string, n int) ([]result, error) {
 	if out, err := exec.Command("./sandbox.sh").CombinedOutput(); err != nil {
 		return nil, fmt.Errorf("sandbox: %w\n%s", err, out)
 	}
-	image := "dis/" + tool + ":" + rec.Version
+	vm, err := vmDir()
+	if err != nil {
+		return nil, err
+	}
+	unlock, err := lock(vm, syscall.LOCK_SH) // waits for a cleanup to finish
+	if err != nil {
+		return nil, err
+	}
+	defer unlock()
+	image := imageName(tool, rec.Version)
 	if docker(context.Background(), nil, "image", "inspect", image) != nil {
 		var log bytes.Buffer
 		if err := docker(context.Background(), &log, "build", "--build-arg", "VERSION="+rec.Version, "-t", image, dir); err != nil {
@@ -309,14 +319,22 @@ func verdict(as []attempt, login, unnamed bool) string {
 	return "unreliable"
 }
 
-func docker(ctx context.Context, out *bytes.Buffer, args ...string) error {
+func imageName(tool, version string) string { return "dis/" + tool + ":" + version }
+
+// vmDir is where Colima keeps our VM.
+func vmDir() (string, error) {
 	home, err := os.UserHomeDir()
+	return filepath.Join(home, ".colima", "does-it-scrape"), err
+}
+
+func docker(ctx context.Context, out *bytes.Buffer, args ...string) error {
+	vm, err := vmDir()
 	if err != nil {
 		return err
 	}
 	cmd := exec.CommandContext(ctx, "docker", args...)
 	// Always our own VM, whatever Docker context the user has active.
-	cmd.Env = append(os.Environ(), "DOCKER_HOST=unix://"+filepath.Join(home, ".colima", "does-it-scrape", "docker.sock"))
+	cmd.Env = append(os.Environ(), "DOCKER_HOST=unix://"+filepath.Join(vm, "docker.sock"))
 	if out != nil {
 		cmd.Stdout, cmd.Stderr = out, out
 	}

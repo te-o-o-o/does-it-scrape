@@ -40,7 +40,7 @@ func update() error {
 			errs = append(errs, fmt.Errorf("%s: %w", tool, err))
 		}
 	}
-	return errors.Join(errs...)
+	return errors.Join(append(errs, cleanup())...)
 }
 
 func updateTool(tool string) error {
