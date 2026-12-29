@@ -1,0 +1,57 @@
+{
+  "tool": "agent-reach",
+  "version": "v1.6.3",
+  "site": "cloudflare",
+  "date": "2026-12-29T14:59:33Z",
+  "checks": [
+    "page"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 1.412,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1864,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.283,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1864,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.484,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1864,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.359,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1864,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.483,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1864,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
+    }
+  ]
+}

@@ -44,7 +44,7 @@ This product includes software developed by UncleCode (https://x.com/unclecode) 
 
 - **Facts, not status codes.** A test passes only if the output contains facts we know are on the page. A captcha served with a 200 is a failure.
 - **Five attempts per site.** Works, unreliable, incomplete, needs your login, blocked or broken: one lucky try is not enough.
-- **Fair verdicts.** "Broken" is kept for sites announced in the README. No account is used, and `curl` runs as the yardstick.
+- **Fair verdicts.** "Broken" is kept for sites announced in the README, when the site itself did not refuse. No account is used, and `curl` runs as the yardstick.
 - **Sandboxed.** Each check runs in a new container, in a VM that sees neither your files nor your local network.
 - **One HTML page.** The results become a single animated page that opens from disk.
 
@@ -69,13 +69,13 @@ These are the commands we ran:
 | | YouTube | `agent-reach youtube read <url>`<br>`agent-reach youtube subtitle <url>` |
 | | Reddit | `agent-reach reddit read <url>` |
 | | X | `agent-reach twitter thread <url>` |
-| | Control page, Amazon, TikTok | `agent-reach read <url>` |
+| | Control page, Amazon, TikTok, Cloudflare demo | `agent-reach read <url>` |
 | **crawl4ai** v0.9.7 | Control page, GitHub, YouTube | `crwl crawl <url> -o markdown` |
 | | Reddit, X, Amazon, TikTok, Cloudflare demo | `crwl crawl <url> -b enable_stealth=true -c magic=true,delay_before_return_html=8 -o markdown` |
 | **scrapling** v0.5.4 | Control page, GitHub | `scrapling extract get <url> out.md` |
 | | YouTube, Reddit, X, Amazon, TikTok | `scrapling extract fetch <url> out.md --network-idle` |
 | | Cloudflare demo | `scrapling extract fetch <url> out.md --solve-cloudflare` |
-| **last30days** v5.1.2 | GitHub, YouTube | `python3 last30days.py "Claude Code" --search <site> --emit json --no-browser-cookies` |
+| **last30days** v5.1.2 | GitHub, YouTube, Reddit, TikTok, X, Amazon | `python3 last30days.py "Claude Code" --search <site> --emit json --no-browser-cookies` |
 
 > [!TIP]
 > Did we get a command wrong, or miss a better way to use a tool? [Open an issue](https://github.com/te-o-o-o/does-it-scrape/issues/new) with the command we should have run, and we will test again.
