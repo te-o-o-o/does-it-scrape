@@ -10,6 +10,7 @@ var walls = []struct {
 }{
 	{regexp.MustCompile(`Prove your humanity`), "The site answered with a captcha: “Prove your humanity”."},
 	{regexp.MustCompile(`blocked by network security`), "The site refused the connection: “blocked by network security”."},
+	{regexp.MustCompile(`captcha-delivery\.com`), "The site answered with a captcha from DataDome, a service that blocks bots."},
 	{regexp.MustCompile(`Not logged into`), "The tool stopped before reading the page: it wants a browser logged in to the site."},
 	{regexp.MustCompile(`Performing security verification`), "Cloudflare kept it on the waiting page: “Performing security verification”."},
 	{regexp.MustCompile(`Just a moment\.\.\.`), "Cloudflare kept it on the waiting page: “Just a moment...”."},
