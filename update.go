@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -29,6 +30,14 @@ func pendingPath(tool string) string { return filepath.Join("pending", tool+".js
 // update tests the tools that have a new version or old results. One tool that
 // fails does not stop the others.
 func update() error {
+	unlock, err := lock("tools", syscall.LOCK_EX|syscall.LOCK_NB)
+	if errors.Is(err, syscall.EWOULDBLOCK) {
+		return errors.New("another update is running")
+	}
+	if err != nil {
+		return err
+	}
+	defer unlock()
 	recipes, err := filepath.Glob(filepath.Join("tools", "*", "recipe.json"))
 	if err != nil {
 		return err

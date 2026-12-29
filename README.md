@@ -105,6 +105,17 @@ If every verdict stays the same, `update` publishes the new results, the version
 
 It then removes the images we no longer test from the project's own VM. Your other Docker images are never touched.
 
+On a Mac, it can run by itself:
+
+```sh
+./does-it-scrape schedule        # every day at 10:00, and when you log in
+./does-it-scrape schedule off    # stop
+```
+
+A notification tells you when a verdict needs your review, when results are ready to commit, or when something failed. The VM is stopped at the end. The log is `logs/daily.log`.
+
+The daily run uses the binary in this folder: run `go build` again after you change the code.
+
 ## Add a scraper
 
 1. `tools/<name>/Dockerfile` installs it, following its own README.
