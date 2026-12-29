@@ -101,6 +101,8 @@ Results depend on the day and the connection: read the logs before calling a too
 
 If every verdict stays the same, `update` publishes the new results, the version and the page by itself. If one changes, it publishes nothing for that tool: it tests the old version again to find out whether the tool or the site changed, and keeps the results in `pending/` for you to approve. Delete the file there to refuse them.
 
+It then removes the images we no longer test from the project's own VM. Your other Docker images are never touched.
+
 ## Add a scraper
 
 1. `tools/<name>/Dockerfile` installs it, following its own README.
