@@ -18,6 +18,7 @@ var walls = []struct {
 	{regexp.MustCompile(`amazon\.com/error/500`), "The site sent it to an error page instead of the product."},
 	{regexp.MustCompile(`namedItem\("solution"\)`), "The site sent a JavaScript puzzle, which takes a browser to solve."},
 	{regexp.MustCompile(`"ok": true.*"text": null`), "The tool reported success, but the text it returned was empty."},
+	{regexp.MustCompile(`Fetched \([45]\d\d\)`), "The site answered with an error instead of the page."}, // scrapling saves that page and calls it a success
 }
 
 // wall names what stood in the way, or "" when it is a refusal we don't know yet.

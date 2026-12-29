@@ -75,7 +75,7 @@ footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
 .bench :is(.doors,.answer,.address,#rigKanji){animation:rise .7s cubic-bezier(.16,1,.3,1) .35s backwards;transition:opacity .22s} .bench .address{animation-delay:.5s} .bench.out :is(.doors,.answer,.address,#rigKanji,.shut){opacity:0}
 .address small{display:block;margin-top:10px;font-size:13px;color:var(--muted)} .address a{color:var(--text);text-underline-offset:3px}
 .bench{--ground:#dde6e2;--well:#cdd9d4;--line:#b7c6c0;--wire:#7d9690;--text:#10201d;--muted:#48605b;--hot:#10201d;--mark:#9fc29a;--pass:#008556;--flaky:#b85000;--fail:#e02412;--login:#1b5cff;--blocked:#c4169c} #open{border-color:var(--coat)} /* Served on your own computer, the bench runs the scraper: the text it prints has its place from the start. */
-.address small button{min-height:0;padding:0;border:0;background:none;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer} .address #output{height:clamp(120px,20vh,280px)} #output:empty::before{content:attr(data-empty);color:var(--muted)} .running .door{cursor:default}
+.address small button{min-height:0;padding:0;border:0;background:none;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer} .address #output{height:clamp(120px,20vh,280px)} #output:empty::before{content:attr(data-empty);color:var(--muted)} .running .door{cursor:default} .chain{display:flex;margin-bottom:4px;align-items:center;gap:8px;order:1;color:var(--text);cursor:pointer} .chain[hidden]{display:none} .chain input{width:16px;height:16px;margin:0;accent-color:var(--hot)} .running .chain{opacity:.5;cursor:default} .bench .answer button{margin-top:16px;padding:8px 14px;border:1px solid var(--hot)}
 /* What the visitor chooses and does is printed like a terminal: pale green on ink. The plates are shadows, so they push nothing. */
 .bench h2{color:var(--hot);font-weight:400} .bench .door[aria-pressed=true]{color:var(--hot)} .bench .door[aria-pressed=true] span{background:var(--hot);box-shadow:0 0 0 4px var(--hot);color:var(--mark);-webkit-text-stroke:.4px} .bench .line input:focus{border-color:var(--hot)} .bench .line button{border-color:var(--hot);background:var(--hot);color:var(--mark);font-weight:500} .bench .line button:hover{background:var(--mark);color:var(--hot)} .bench ::selection{background:var(--hot);color:var(--mark)}
 @media(min-width:1081px){.top{position:relative;padding-bottom:10px} .brand{position:absolute;left:32px;top:20px} .stage{margin-top:18px}} /* the name shares the line of the title */
@@ -550,15 +550,16 @@ function tell() {
   row('Attempts', `${ok} of ${all.length} brought the data back`); row('Time', secs(median(all))); row('Tested', day(tool.results[s.id].date)); if (walls.length) row('In the way', walls.join(' ')); // last, as only some have it
   sign(KANJI[v], v); say(v, MARK[ok === all.length ? 'pass' : ok ? 'partial' : 'missing'], LABEL[v], dl);
 }
+function named() { $('benchTitle').textContent = tool.name; $('benchInfo').textContent = `${tool.version}, ${stars(tool.stars)} stars`; $('repo').href = tool.repo; $('repo').textContent = tool.repo.replace('https://', ''); }
 function bench() {
   if (benched !== tool) {
     benched = tool; const topic = searches(tool), list = topic ? SITES : [...SITES, {id: '', name: 'Another site'}];
-    $('benchTitle').textContent = tool.name; $('benchInfo').textContent = `${tool.version}, ${stars(tool.stars)} stars`; $('linkLabel').textContent = topic ? 'A topic to search for' : 'A link to scrape'; $('link').placeholder = topic ? TOPIC : 'https://'; $('link').inputMode = topic ? 'text' : 'url';
+    named(); if (DATA.live) $('chain').parentElement.hidden = topic; $('linkLabel').textContent = topic ? 'A topic to search for' : 'A link to scrape'; $('link').placeholder = topic ? TOPIC : 'https://'; $('link').inputMode = topic ? 'text' : 'url';
     $('doors').replaceChildren(...list.map((s, i) => {
       const li = el('li'), b = el('button', 'door'); b.type = 'button'; b.append(el('span', '', s.name), svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon(s.id)}"/></svg>`)); b.disabled = topic && !tool.commands[s.id];
       b.onclick = () => { if (trip) return; door = i; if (!topic) $('link').value = LINK[s.id] ?? ''; aimed(); if (!s.id) $('link').focus(); still(); }; li.append(b); return li;
     }));
-    door = Math.max(0, SITES.findIndex(s => tool.commands[s.id] && s.id !== 'control')); $('link').value = topic ? TOPIC : LINK[SITES[door].id]; $('repo').href = tool.repo; $('repo').textContent = tool.repo.replace('https://', ''); told = ''; aimed();
+    door = Math.max(0, SITES.findIndex(s => tool.commands[s.id] && s.id !== 'control')); $('link').value = topic ? TOPIC : LINK[SITES[door].id]; told = ''; aimed();
   }
   hover = -1; lab = {at: calm ? 0 : performance.now(), out: 0}; $('bench').classList.remove('out'); $('bench').showModal(); $('bench').scrollTop = 0; if (!narrow()) $('link').focus(); layout(); still();
 }
@@ -567,7 +568,7 @@ $('link').oninput = () => { const to = address(); if (!searches(tool)) door = to
 $('ask').onsubmit = e => {
   e.preventDefault(); if (trip) { trip.abort(); return; }
   const to = address(); if (!to) { $('linkError').textContent = searches(tool) ? 'Type a topic first.' : 'This is not a public web address.'; $('link').setAttribute('aria-invalid', true); $('link').focus(); return; }
-  copied = performance.now(); if (DATA.live) launch(to); else copy($('send'));
+  copied = performance.now(); if (DATA.live) launch(to, DATA.live && !searches(tool) && $('chain').checked ? [] : null); else copy($('send'));
 };
 function copy(button) {
   const done = () => button.textContent = 'Copied', byHand = () => { getSelection().selectAllChildren($('cmd')); if (document.execCommand('copy')) done(); else button.textContent = 'Press ⌘C'; };
@@ -576,33 +577,38 @@ function copy(button) {
 /* Only when `does-it-scrape serve` gives the page: the button runs the scraper on this computer. */
 if (DATA.live) {
   const out = el('pre'), again = el('button', '', 'Copy command'); out.id = 'output'; out.tabIndex = 0; out.dataset.empty = 'What the scraper brings back is shown here.'; out.setAttribute('role', 'region'); out.setAttribute('aria-label', 'What the scraper brought back');
+  const all = el('label', 'chain'), box = el('input'); box.type = 'checkbox'; box.id = 'chain'; all.append(box, 'If one fails, try the next, strongest first'); $('linkLabel').after(all);
   again.type = 'button'; again.onclick = () => copy(again); $('cmd').after(out); $('hint').replaceChildren('Runs once in the sandbox and saves nothing. Public links only: some scrapers send them to an outside service. ', again, ' or see ', $('repo'));
 }
 const STEP = {starting: ['Starting the sandbox', 'It sleeps between two uses. This can take a minute.'], installing: ['Installing the scraper', 'Only the first time. This can take a few minutes.'], running: ['Scraping', 'Most pages take a few seconds, the hard ones up to a few minutes.']};
-async function launch(to) {
-  const mine = trip = new AbortController(), t = tool, started = performance.now(), clock = el('span'); told = ''; // so that choosing a site afterwards shows our own test again
+/* tried is null for the chosen scraper alone. For a chain it holds the names the server must skip; the server picks the order. */
+async function launch(to, tried) {
+  const mine = trip = new AbortController(), t = tool, lost = [], started = performance.now(), clock = el('span'); told = ''; // so that choosing a site afterwards shows our own test again
   clock.setAttribute('aria-hidden', true); const tick = setInterval(() => clock.textContent = ` ${Math.round((performance.now() - started) / 1000)} s`, 1000);
-  const step = s => { const [title, text] = STEP[s], p = el('p', '', text); p.append(clock); sign('解析中', 'none'); say('', MARK.timeout, title, p); still(); };
+  const step = s => { const [title, text] = STEP[s], p = el('p', '', text); if (tried) p.append(...lost.length ? [el('br'), `Already failed: ${lost.join(', ')}.`] : []); p.append(clock); sign('解析中', 'none'); say('', MARK.timeout, title, p); still(); };
+  const swap = name => { if (name === tool.name) return; choose(TOOLS.find(x => x.name === name)); benched = tool; named(); const at = quote(to); $('cmd').replaceChildren(...command().split(at).flatMap((part, i) => i ? [el('b', '', at), part] : [part])); };
   const end = (v, mark, title, ...rest) => { job = {at: started, v, done: performance.now()}; sign(KANJI[v], v); say(v, mark, title, ...rest); };
-  job = {at: started, v: 'none', done: Infinity}; $('output').textContent = ''; $('send').textContent = 'Stop'; $('link').readOnly = true; $('bench').classList.add('running'); step('starting');
+  job = {at: started, v: 'none', done: Infinity}; $('output').textContent = ''; $('send').textContent = 'Stop'; $('link').readOnly = true; if (!searches(t)) $('chain').disabled = true; $('bench').classList.add('running'); step('starting');
   try {
-    const res = await fetch('/try', {method: 'POST', signal: mine.signal, body: JSON.stringify({tool: t.name, input: to, site: SITES[door]?.id ?? ''})});
+    const res = await fetch('/try', {method: 'POST', signal: mine.signal, body: JSON.stringify({tool: t.name, input: to, site: SITES[door]?.id ?? '', chain: !!tried, tried})});
     if (!res.ok) throw new Error(await res.text());
     let rest = '', last = null; const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
-    for (let part; !(part = await reader.read()).done;) { const lines = (rest + part.value).split('\n'); rest = lines.pop(); for (const line of lines) { last = JSON.parse(line); if (last.step) step(last.step); } }
+    for (let part; !(part = await reader.read()).done;) { const lines = (rest + part.value).split('\n'); rest = lines.pop(); for (const line of lines) { last = JSON.parse(line); if (last.failed) { lost.push(last.tool); $('output').textContent += `${last.tool}: ${last.failed}\n`; } if (last.step) { if (tried) swap(last.tool); step(last.step); } } }
+    if (last?.none) { end('fail', MARK.missing, tried.length ? 'None of the others got it' : 'None of them got it', el('p', '', 'Each one failed for the reason written below.')); return; }
     if (last?.error) throw new Error(last.error);
     if (!last?.trial) throw new Error('The local server stopped before the end.');
     const got = last.trial, bad = ['error', 'timeout'].includes(got.outcome), dl = el('dl'), row = (k, v) => dl.append(el('dt', '', k), el('dd', '', v));
-    row('Time', secs(got.seconds)); row('Size', weight(got.bytes)); if (got.wall) row('In the way', got.wall);
+    row('Time', secs(got.seconds)); row('Size', weight(got.bytes)); if (got.wall) row('In the way', got.wall); if (lost.length) row('Failed first', lost.join(', '));
     $('output').textContent = got.text.trim(); $('output').scrollTop = 0;
     // Without known facts there is no verdict, so no colour either: only a scraper that stopped is a failure.
     const v = bad ? 'fail' : !got.judged ? 'none' : {pass: 'pass', partial: 'flaky', missing: got.wall ? 'blocked' : 'fail'}[got.outcome] ?? 'none';
     end(v, MARK[got.outcome === 'unchecked' || !got.judged && !bad ? 'partial' : got.outcome], {pass: 'It worked', partial: 'Part of the data', missing: 'Data missing', error: 'The scraper failed', timeout: 'Timed out', unchecked: 'Not confirmed'}[!got.judged && !bad ? 'unchecked' : got.outcome], el('p', '', last.says), dl);
     if (!got.judged && !bad) $('answer').querySelector('h3 span').textContent = 'Read it and judge';
+    if (tried && last.left) { const next = el('button', '', 'Not good? Try the next'); next.type = 'button'; next.onclick = () => launch(to, [...tried, ...lost, got.tool]); $('answer').append(next); }
   } catch (e) {
     if (mine.signal.aborted) { job = null; aimed(); } else end('none', MARK.error, 'It could not run', el('p', '', e instanceof TypeError ? 'The local server does not answer. Is it still running?' : e.message[0].toUpperCase() + e.message.slice(1)));
   } finally {
-    clearInterval(tick); trip = null; $('send').textContent = ACTION; $('link').readOnly = false; $('bench').classList.remove('running'); still();
+    clearInterval(tick); trip = null; $('send').textContent = ACTION; $('link').readOnly = $('chain').disabled = false; $('bench').classList.remove('running'); still();
   }
 }
 $('ball').onclick = $('open').onclick = bench; $('leave').onclick = unbench; $('bench').addEventListener('cancel', e => { e.preventDefault(); unbench(); });

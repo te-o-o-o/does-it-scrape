@@ -241,7 +241,17 @@ func tryCommand(args []string) error {
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
-	t, err := runTrial(ctx, args[0], args[1], *site, func(s string) { fmt.Fprintln(os.Stderr, s+"...") })
+	step := func(tool, s string) { fmt.Fprintf(os.Stderr, "%s: %s...\n", tool, s) }
+	var t trial
+	var err error
+	if args[0] == "all" {
+		var tools []string
+		if tools, err = line(args[1], nil); err == nil {
+			t, _, err = chain(ctx, runTrial, tools, args[1], step, func(tool, why string) { fmt.Fprintf(os.Stderr, "%s failed: %s\n", tool, why) })
+		}
+	} else {
+		t, err = runTrial(ctx, args[0], args[1], *site, func(s string) { step(args[0], s) })
+	}
 	if err != nil {
 		return err
 	}

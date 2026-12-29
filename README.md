@@ -122,9 +122,12 @@ Or without the page:
 ```sh
 ./does-it-scrape try scrapling https://example.com           # any public page
 ./does-it-scrape try last30days "web scraping" -site github  # this one searches a topic
+./does-it-scrape try all https://example.com                 # one after the other, until one gets the page
 ```
 
 One attempt, in the same sandbox, with the command we use for that site. You get everything the scraper printed, the time, the size, and what stood in the way when we recognise it. There is no verdict: we don't know your page, so you are the judge. Nothing is saved.
+
+`try all`, or the box **If one fails, try the next** on the page, starts with the scrapers that work on that site in our tests, then goes by how many sites each one works on. It moves on after an error, a timeout, an empty answer or a refusal we recognise. A refusal we have never met looks like a success, so the page also has a button to try the next one.
 
 Use public links only: some scrapers send them to an outside service, like agent-reach with Jina Reader.
 
