@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400&text=%E6%96%BD%E9%8C%A0%E8%A7%A3%E4%B8%8D%E5%AE%89%E5%AE%9A%E8%A6%81%E8%AA%8D%E8%A8%BC%E6%8B%92%E5%90%A6%E6%9C%AA%E6%A4%9C&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400&text=%E6%96%BD%E9%8C%A0%E8%A7%A3%E4%B8%8D%E5%AE%89%E5%AE%9A%E8%A6%81%E8%AA%8D%E8%A8%BC%E6%8B%92%E5%90%A6%E6%9C%AA%E6%A4%9C%E5%BE%85%E6%A9%9F%E6%8E%A5%E7%B6%9A%E5%8F%97%E4%BF%A1&display=swap" rel="stylesheet">
 <style>
-:root{--ground:#0a1113;--well:#0f191c;--line:#1d2b2d;--wire:#4b6866;--text:#e8f1ee;--muted:#8ba3a0;--pass:#7fe3c6;--flaky:#eebb6a;--fail:#ff6f60;--login:#93bcf7;--blocked:#d6a3cb;--font:Saira,sans-serif}
+:root{--ground:#0a1113;--well:#0f191c;--line:#1d2b2d;--wire:#4b6866;--text:#e8f1ee;--muted:#8ba3a0;--pass:#7fe3c6;--flaky:#eebb6a;--fail:#ff6f60;--login:#93bcf7;--blocked:#d6a3cb;--coat:#dde6e2;--font:Saira,sans-serif}
 *{box-sizing:border-box}
 html{background:var(--ground);scrollbar-color:var(--line) var(--ground)}
 body{margin:0;overflow-x:clip;background:var(--ground);color:var(--text);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
@@ -45,13 +45,13 @@ h2{font-size:18px;line-height:1.3;font-weight:500;margin-bottom:16px}
 .notes{margin-top:52px;padding-top:36px;border-top:1px solid var(--line)} .how{columns:2;column-gap:56px} .how li{break-inside:avoid}
 /* The dive: no box. The bubble itself comes forward, and what it knows is laid out around it. */
 html:has(dialog[open]){overflow:hidden}
-.dive{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--text);overflow:hidden auto;overscroll-behavior:contain} .dive::backdrop{background:none} #deep{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.dive{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--text);overflow:hidden auto;overscroll-behavior:contain} .dive::backdrop{background:none} #deep,#rig{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .around{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) min(32vw,46vh,400px) minmax(0,1fr);gap:0 clamp(40px,7vw,120px);align-items:center;max-width:1320px;margin:auto;padding:64px 32px} .orb{position:relative;aspect-ratio:1}
 .about{justify-self:end;width:min(100%,330px)} .about h2{font-size:30px;font-weight:300;font-stretch:112%;line-height:1.2;margin-bottom:4px} .about>p{color:var(--v);font-size:17px;margin-bottom:22px} .about dl{grid-template-columns:1fr;gap:2px} .about dt{font-size:13px} .about dd{margin-bottom:12px;color:var(--text)} .facts li{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:start;padding:2px 0} .facts svg{width:16px;height:16px;margin-top:3px;fill:none;stroke:var(--v);stroke-width:1.8} .facts small{color:var(--muted);font-size:13px;line-height:23px;font-variant-numeric:tabular-nums}
 .shots{display:grid;gap:22px;width:min(100%,300px)} .shots li{display:grid;grid-template-columns:24px 1fr;gap:0 14px;align-items:center} .shots svg{width:24px;height:24px;fill:none;stroke:var(--v);stroke-width:1.2;grid-row:span 2} .shots b{font-weight:400;color:var(--v);line-height:1.35} .shots small{color:var(--muted);font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums}
 .about,.shots li,.shut,#kanji{animation:rise .7s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(.35s + var(--i,0)*.09s)} @keyframes rise{from{opacity:0;translate:0 8px}} .dive :is(.about,.shots,.shut,#kanji){transition:opacity .22s} .dive.out :is(.about,.shots,.shut,#kanji){opacity:0} .calm .dive *{animation:none!important}
 .shut{position:fixed;z-index:1;top:22px;right:26px;width:44px;height:44px;display:grid;place-items:center;color:var(--muted);transition:color .3s,opacity .22s} .shut:hover{color:var(--text)} .shut svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.2;transition:rotate .5s cubic-bezier(.16,1,.3,1)} .shut:hover svg{rotate:90deg}
-#evTitle,#evVerdict{position:relative} .mask{position:absolute;inset:0;overflow:hidden} #kanji{position:absolute;top:0;left:-6px;writing-mode:vertical-rl;font:400 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;letter-spacing:.35em;color:var(--v,var(--muted));transition:color .8s}
+#evTitle,#evVerdict{position:relative} .mask{position:absolute;inset:0;overflow:hidden} #kanji,#rigKanji{position:absolute;top:0;left:-6px;writing-mode:vertical-rl;font:400 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;letter-spacing:.35em;color:var(--v,var(--muted));transition:color .8s}
 .how li{padding:8px 0;border-bottom:1px solid var(--line)} td small{font-size:13px;color:var(--muted);margin-left:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin-bottom:12px} dt{color:var(--muted)} dd{overflow-wrap:anywhere;color:var(--v)}
 pre{margin:16px 0 0;padding:11px 13px;background:var(--well);font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -59,9 +59,22 @@ pre{margin:16px 0 0;padding:11px 13px;background:var(--well);font:12.5px/1.6 ui-
 table{border-collapse:collapse;width:100%} th,td{text-align:left;font-weight:400;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap} thead th{color:var(--muted)} td{color:var(--v)} th svg{width:14px;height:14px;fill:var(--muted);margin-right:11px;vertical-align:-2px}
 footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
 .calm *{transition:none!important}
+/* The bench: the scraper itself comes forward. Doors on its left, the link below, the answer on its right. */
+.ball{position:absolute;border-radius:50%;translate:-50% -50%} #rigKanji{font-size:16px;left:-8px} .bench .around{grid-template-rows:auto auto;align-content:center;row-gap:34px;padding-block:44px}
+.doors{justify-self:end;text-align:right} .doors h2{font-size:30px;font-weight:300;font-stretch:112%;line-height:1.2;margin-bottom:4px} .doors>p{color:var(--muted);margin-bottom:16px}
+.door{display:flex;align-items:center;justify-content:flex-end;gap:12px;width:100%;min-height:36px;color:var(--muted);transition:color .3s} .door svg{width:16px;height:16px;fill:currentColor} .door:hover,.door[aria-pressed=true]{color:var(--text)} .door:disabled{opacity:.4;cursor:default;color:var(--muted)}
+/* Every block has a fixed place, sized for our longest command: choosing a site must not move anything. */
+.answer{align-self:start;margin-top:84px;width:min(100%,330px)} .answer h3{display:grid;grid-template-columns:24px 1fr;gap:14px;margin:0 0 18px;font-size:20px;line-height:24px;font-weight:500;color:var(--v,var(--text))} .answer h3:is(.pass,.flaky,.fail,.login,.blocked) path{stroke-width:1.4} .answer h3 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.2} .answer>:not(h3){margin-left:38px} .answer>p{color:var(--muted)} .answer dl{grid-template-columns:78px 1fr;gap:4px 14px;margin:14px 0 0;color:var(--text)} .answer dd{color:var(--text);font-variant-numeric:tabular-nums}
+.address{grid-column:1/-1;justify-self:center;width:min(100%,680px)} .label{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)} .line{display:flex;align-items:stretch;gap:14px} .line input{flex:1;min-width:0;height:46px;padding:0;border:0;border-bottom:1px solid var(--wire);border-radius:0;background:none;color:var(--text);font:400 17px var(--font);outline:0;transition:border-color .3s} .line input:focus{border-color:var(--text)} .line input[aria-invalid=true]{border-color:var(--fail)} .line input::placeholder{color:var(--muted)}
+.line button{width:146px;text-align:center;padding:0;border:1px solid var(--wire);transition:border-color .3s,background .3s} .line button:hover{border-color:var(--text);background:var(--well)} #linkError{color:#b3271a} .address pre{height:82px;overflow:auto;margin-top:14px} #cmd b{font-weight:600;color:var(--mark);background:var(--hot);box-shadow:0 0 0 2px var(--hot);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.bench :is(.doors,.answer,.address,#rigKanji){animation:rise .7s cubic-bezier(.16,1,.3,1) .35s backwards;transition:opacity .22s} .bench .address{animation-delay:.5s} .bench.out :is(.doors,.answer,.address,#rigKanji,.shut){opacity:0}
+.address small{display:block;margin-top:10px;font-size:13px;color:var(--muted)} .address a{color:var(--text);text-underline-offset:3px}
+.bench{--ground:#dde6e2;--well:#cdd9d4;--line:#b7c6c0;--wire:#7d9690;--text:#10201d;--muted:#48605b;--hot:#10201d;--mark:#9fc29a;--pass:#008556;--flaky:#b85000;--fail:#e02412;--login:#1b5cff;--blocked:#c4169c} #open{border-color:var(--coat)} /* What the visitor chooses and does is printed like a terminal: pale green on ink. The plates are shadows, so they push nothing. */
+.bench h2{color:var(--hot);font-weight:400} .bench .door[aria-pressed=true]{color:var(--hot)} .bench .door[aria-pressed=true] span{background:var(--hot);box-shadow:0 0 0 4px var(--hot);color:var(--mark);-webkit-text-stroke:.4px} .bench .line input:focus{border-color:var(--hot)} .bench .line button{border-color:var(--hot);background:var(--hot);color:var(--mark);font-weight:500} .bench .line button:hover{background:var(--mark);color:var(--hot)} .bench ::selection{background:var(--hot);color:var(--mark)}
 @media(max-width:1080px){.around{gap:0 44px}}
 @media(max-width:820px){.wrap{padding-inline:16px} .top{text-align:left;justify-items:start} .tools{justify-content:flex-start;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:14px 16px 6px;max-width:100vw} .pick{width:auto;flex:1 0 98px} .pick b{white-space:nowrap} .score{width:88%} .tool{position:static;margin:0;width:auto;text-align:left;padding:18px 0 14px 78px} .sites{margin-left:44px} .site .tag{justify-content:flex-start} .site.site{gap:10px;transform:none!important;position:relative;left:auto!important;top:auto!important;width:100%;flex-direction:row;text-align:left} .site .tag.tag{flex-direction:row} .site .tag.tag path{transform-origin:2.5px 6px} tbody th{white-space:nowrap!important} th svg{margin-right:7px!important}
 .result{justify-content:flex-start} #summary{width:100%} .how{columns:1} .around{grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:56px 24px 40px} .orb{width:190px;justify-self:center;order:-1} .about{display:contents} .about h2{margin:0} .about>p{margin:-24px 0 0} #evidence{order:1} .shots{order:2;width:auto;gap:16px} .shut{top:10px;right:10px} th,td{padding-right:8px;white-space:normal;font-size:14px}}
+@media(max-width:820px){#rigKanji{font-size:15px;left:-18px} .bench .around{row-gap:22px;padding:56px 24px 40px;grid-template-rows:none} .doors{order:0;justify-self:stretch;text-align:left} .doors ul{display:flex;flex-wrap:wrap;gap:4px 18px} .door{width:auto;min-height:44px;flex-direction:row-reverse} .address{order:1} .address pre{height:142px} .answer{order:2;width:auto;margin:0;min-height:210px} .line input{font-size:16px}}
 </style>
 </head>
 <body>
@@ -69,9 +82,9 @@ footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
 <p class="lead">We install the scrapers GitHub is excited about, point them at the sites they promise, and show what comes back.</p></header>
 <main class="wrap">
   <div class="tools" id="tools" role="group" aria-label="Choose a scraper"></div>
-  <section class="stage" id="stage" aria-label="Test run"><canvas id="fx" aria-hidden="true"></canvas><div class="tool" id="tool"></div>
+  <section class="stage" id="stage" aria-label="Test run"><canvas id="fx" aria-hidden="true"></canvas><button class="ball" id="ball" tabindex="-1" aria-hidden="true"></button><div class="tool" id="tool"></div>
     <div class="sites" id="sites" role="group" aria-label="Choose a site to see the evidence"></div></section>
-  <div class="result"><p id="summary" aria-live="polite"></p><button id="replay">Replay the test</button><button id="motion"><i></i>Motion</button></div>
+  <div class="result"><p id="summary" aria-live="polite"></p><button id="replay">Replay the test</button><button id="open" aria-haspopup="dialog">Try your own link</button><button id="motion"><i></i>Motion</button></div>
   <section class="notes"><h2>Good to know</h2><ul class="how" id="how"></ul></section>
   <section class="trend"><h2>Side by side</h2><p>Time is the median of the attempts.</p><div class="scroll"><table id="history"></table></div></section>
   <section class="trend thanks"><h2>Thanks</h2><p>Scraping is a very complex field: sites change all the time and defend themselves. This page gives an overall picture of the open-source scrapers people use today. Thank you to each of them, and to everyone who maintains them. <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.3 2.5 8.6A5 5 0 0 1 12 6.5a5 5 0 0 1 9.5 2.1c0 3.7-3 7-9.5 11.9z"/></svg></p><ul class="how" id="thanks"></ul></section>
@@ -80,6 +93,12 @@ footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
 <dialog class="dive" id="dive" aria-labelledby="evTitle"><canvas id="deep" aria-hidden="true"></canvas>
   <button class="shut" id="shut" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
   <div class="around"><section class="about"><h2 id="evTitle"></h2><p id="evVerdict"></p><div id="evidence"></div></section><div class="orb" id="orb"><span id="kanji" lang="ja" aria-hidden="true"></span></div><ol class="shots" id="attempts"></ol></div>
+</dialog>
+<dialog class="dive bench" id="bench" aria-labelledby="benchTitle"><canvas id="rig" aria-hidden="true"></canvas>
+  <button class="shut" id="leave" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
+  <form class="around" id="ask" novalidate><section class="doors"><h2 id="benchTitle"></h2><p id="benchInfo"></p><ul id="doors"></ul></section>
+    <div class="orb" id="rigOrb"><span id="rigKanji" lang="ja" aria-hidden="true"></span></div><section class="answer" id="answer" aria-live="polite"></section>
+    <div class="address"><div class="label"><label for="link" id="linkLabel"></label><p id="linkError" role="alert"></p></div><div class="line"><input id="link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="linkError"><button id="send">Copy command</button></div><pre id="cmd"></pre><small>Install the scraper first: <a id="repo"></a></small></div></form>
 </dialog>
 <script>
 // Site logos: Simple Icons (CC0). They belong to their owners and only say which site was tested.
@@ -99,7 +118,7 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const svg = html => { const t = document.createElement('template'); t.innerHTML = html; return t.content; };
 const padlock = () => svg('<svg viewBox="0 0 11 14" aria-hidden="true"><path d="M2.5 7V4a3 3 0 0 1 6 0v3"/><rect y="6.5" width="11" height="7.5" rx="1"/></svg>');
-const C = {}; for (const k of ['ground','wire','text','muted','pass','flaky','fail','login','blocked']) C[k] = getComputedStyle(document.documentElement).getPropertyValue('--' + k).trim();
+const C = {}; for (const k of ['ground','wire','text','muted','pass','flaky','fail','login','blocked','coat']) C[k] = getComputedStyle(document.documentElement).getPropertyValue('--' + k).trim();
 C.none = C.muted;
 const PATH = Object.fromEntries(SITES.map(s => [s.id, new Path2D(icon(s.id))]));
 
@@ -226,6 +245,8 @@ function layout() {
   spots = [...$('sites').children].map((b, i) => { if (!slim) return {b, r: R, hx: plan[i][0], hy: plan[i][1]}; const q = b.querySelector('.lock').getBoundingClientRect(); return {b, r: R, hx: q.left - o.left + q.width / 2, hy: q.top - o.top + q.height / 2}; });
   drift(calm ? 3 : performance.now() / 1000);
   const wide = innerWidth, cv = $('fx'); cv.width = Math.round(wide * d); cv.height = Math.round(size[1] * d); main.setTransform(d, 0, 0, d, (wide - size[0]) / 2 * d, 0);
+  $('ball').style.cssText = `left:${heart.x}px;top:${heart.y}px;width:${heart.r * 2.6}px;height:${heart.r * 2.6}px`;
+  if (lab) { const m = $('rig'); m.width = m.clientWidth * d; m.height = m.clientHeight * d; rig.setTransform(d, 0, 0, d, 0, 0); }
   if (deep) { const m = $('deep'); m.width = m.clientWidth * d; m.height = m.clientHeight * d; front.setTransform(d, 0, 0, d, 0, 0); }
 }
 
@@ -427,13 +448,110 @@ function draw(now) {
     if (deep?.i !== i) { lock(now, i, p.x, p.y, p.r, p.turn, 0); specks(now, i, p.x, p.y, p.r); }
   });
   // The scraper: a mesh that breathes inside a graduated dial. The arc on the dial is the progress of the run.
-  const spin = tumble(now), r = h.r * (.95 + B * .07 - kick * .035 - (spin ? spin.w * .08 : 0)), skin = CORE.map((p, j) => { const w = r * (1 + Math.sin(p[0] * 3 + T * .8) * Math.sin(p[1] * 4 - T * .6) * .03 + hurt * Math.sin(j * 7) * .035); let q = [p[0] * w, p[1] * w, p[2] * w]; if (spin) { const c = Math.cos(spin.z), d = Math.sin(spin.z); q = turn([q[0] * c - q[1] * d, q[0] * d + q[1] * c, q[2]], spin.x, spin.y); } return turn(q, .35 + lean[1] * .35, T * .09 + lean[0] * .45); });
-  core(now, skin, hurt > .3 ? C.fail : C.text, h, slim ? .8 : 1); disc(h.x, h.y, 1.8 + B * 1.2 + kick * 1.2, C.text);
+  const spin = tumble(now), r = h.r * (.95 + B * .07 - kick * .035 - (spin ? spin.w * .08 : 0)), skinOf = r => CORE.map((p, j) => { const w = r * (1 + Math.sin(p[0] * 3 + T * .8) * Math.sin(p[1] * 4 - T * .6) * .03 + hurt * Math.sin(j * 7) * .035); let q = [p[0] * w, p[1] * w, p[2] * w]; if (spin) { const c = Math.cos(spin.z), d = Math.sin(spin.z); q = turn([q[0] * c - q[1] * d, q[0] * d + q[1] * c, q[2]], spin.x, spin.y); } return turn(q, .35 + lean[1] * .35, T * .09 + lean[0] * .45); });
+  if (!lab) { core(now, skinOf(r), hurt > .3 ? C.fail : C.coat, h, slim ? .8 : 1); disc(h.x, h.y, 1.8 + B * 1.2 + kick * 1.2, C.coat); }
   const q = h.r + 12, done = shots.filter(k => k.hit).length / shots.length, marks = slim ? 60 : 120;
-  for (let j = 0; j < marks; j++) { const a = j / marks * TAU - Math.PI / 2, on = j / marks < done && done < 1 || done === 1, z = j % 5 ? 2 : 4; stroke([[h.x + Math.cos(a) * q, h.y + Math.sin(a) * q], [h.x + Math.cos(a) * (q + z), h.y + Math.sin(a) * (q + z)]], on ? C.text : C.wire, .8, on ? .75 : .45); }
+  for (let j = 0; j < marks; j++) { const a = j / marks * TAU - Math.PI / 2, on = j / marks < done && done < 1 || done === 1, z = j % 5 ? 2 : 4; stroke([[h.x + Math.cos(a) * q, h.y + Math.sin(a) * q], [h.x + Math.cos(a) * (q + z), h.y + Math.sin(a) * (q + z)]], on ? C.coat : C.wire, .8, on ? .75 : .45); }
   for (const f of shots) { if (f.hit || now < f.start) continue; const P = paths[f.i], l = life(state[f.i]), t = Math.min((now - f.start) / TRAVEL, f.code === 'timeout' ? LOST_AT : 1), e = t * t * (3 - 2 * t); let prev = null;
     for (let j = 0; j < 12; j++) { const z = Math.max(0, e - j * .014), [u, v] = at(P, z), c = [u, v + sway(z, f.i, l)]; if (prev) stroke([prev, c], C.text, 1.1 * (1 - j / 13), .9 - j / 14); else disc(...c, 1.2, C.text); prev = c; } }
-  if (deep) plunge(now, T);
+  if (deep) plunge(now, T); if (lab) work(now, T, skinOf);
+}
+
+/* ---- The bench: send one scraper to any link. ---- */
+const rig = $('rig').getContext('2d'), HTTP = /'?https?:\/\/[^\s']+'?/;
+const LINK = Object.fromEntries(SITES.map(s => [s.id, TOOLS.flatMap(t => t.commands[s.id] ?? []).map(c => c.match(HTTP)?.[0].replaceAll("'", '')).find(Boolean)]));
+const HOST = {youtube: /(^|\.)(youtube\.com|youtu\.be)$/, x: /(^|\.)(x|twitter)\.com$/, amazon: /(^|\.)amazon\.[a-z.]+$/}, TOPIC = 'Claude Code';
+const searches = t => !Object.values(t.commands).flat().some(c => HTTP.test(c)); // it takes a topic, never a link
+const quote = w => /[^\w@%+=:,./-]/.test(w) ? `'${w.replaceAll("'", `'\\''`)}'` : w;
+let lab = null, job = null, door = 0, benched = null, told = '', copied = -1e9;
+// The bench has its own colours, so it never looks like a site's close-up. The canvas borrows them while it draws the bench.
+const blend = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, '0')).join('');
+const KEYS = ['ground', 'wire', 'text', 'muted', 'pass', 'flaky', 'fail', 'login', 'blocked', 'hot'], skinned = {};
+for (const k of KEYS) skinned[k] = getComputedStyle($('bench')).getPropertyValue('--' + k).trim(); skinned.none = skinned.muted;
+function address() {
+  const v = $('link').value.trim(); if (!v || searches(tool)) return v || null;
+  try { const u = new URL(/^[a-z]+:\/\//i.test(v) ? v : 'https://' + v); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : null; } catch { return null; }
+}
+function whose(link) { const h = new URL(link).hostname, i = SITES.findIndex(s => HOST[s.id]?.test(h) || LINK[s.id] && new URL(LINK[s.id]).hostname.replace('www.', '') === h.replace('www.', '')); return i < 0 ? SITES.length : i; }
+function command() {
+  const to = address(), id = SITES[door]?.id, all = tool.commands; if (!to) return '';
+  if (searches(tool)) return all[id][0].replace(`'${TOPIC}'`, () => quote(to)).replace(' skill/', ` ${tool.repo.split('/').pop()}/`); // our container renames the folder a visitor would clone
+  const mine = (all[id] ?? []).filter(c => HTTP.test(c)), any = all.control ?? Object.values(all).find(cs => HTTP.test(cs[0]));
+  return (mine.length ? mine : any.slice(0, 1)).map(c => c.replace(HTTP, () => quote(to))).join('\n');
+}
+const still = () => { if (calm) draw(STILL); };
+function aimed() { [...$('doors').children].forEach((li, i) => li.firstChild.setAttribute('aria-pressed', i === door)); const to = address() && quote(address()); $('cmd').replaceChildren(...command().split(to).flatMap((part, i) => i ? [el('b', '', to), part] : [part])); $('linkError').textContent = ''; $('link').removeAttribute('aria-invalid'); $('send').textContent = 'Copy command'; tell(); }
+const sign = (k, v) => { $('rigKanji').textContent = k; $('rigKanji').className = v; };
+function say(v, mark, title, ...rest) { const h = el('h3', v); h.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="${mark}"/></svg>`), el('span', '', title)); $('answer').replaceChildren(h, ...rest); }
+/* What our own tests say about this link: a verdict for the page we test, never for another one. */
+function tell() {
+  const s = SITES[door], to = address(), ours = s && to === (searches(tool) ? TOPIC : LINK[s.id]), v = s ? verdict(tool, s) : 'none', key = [tool.name, door, !!to, ours].join(); if (key === told) return; told = key;
+  if (!to) { job = null; sign('待機', 'none'); say('none', '', searches(tool) ? 'Type a topic' : 'Paste a link', el('p', '', searches(tool) ? 'This scraper searches a topic. Choose where it should look.' : 'Any public page will do.')); return; }
+  job = {at: performance.now(), v: ours ? v : 'none'}; job.done = job.at + (calm ? 0 : 700);
+  if (!ours || v === 'none') { sign('未検証', 'none'); say('', '', searches(tool) ? 'We have not tested this topic' : 'We have not tested this page', el('p', '', s && v !== 'none' ? `Our own test on ${s.name}: ${LABEL[v].toLowerCase()}. Run the command to see what happens here.` : 'Run the command to see what comes back.')); return; }
+  const all = tries(tool, s), ok = all.filter(t => t.outcome === 'pass').length, walls = [...new Set(all.map(t => t.wall).filter(Boolean))], dl = el('dl'), row = (k, v) => dl.append(el('dt', '', k), el('dd', '', v));
+  row('Attempts', `${ok} of ${all.length} brought the data back`); row('Time', secs(median(all))); row('Tested', day(tool.results[s.id].date)); if (walls.length) row('In the way', walls.join(' ')); // last, as only some have it
+  sign(KANJI[v], v); say(v, MARK[ok === all.length ? 'pass' : ok ? 'partial' : 'missing'], LABEL[v], dl);
+}
+function bench() {
+  if (benched !== tool) {
+    benched = tool; const topic = searches(tool), list = topic ? SITES : [...SITES, {id: '', name: 'Another site'}];
+    $('benchTitle').textContent = tool.name; $('benchInfo').textContent = `${tool.version}, ${stars(tool.stars)} stars`; $('linkLabel').textContent = topic ? 'A topic to search for' : 'A link to scrape'; $('link').placeholder = topic ? TOPIC : 'https://'; $('link').inputMode = topic ? 'text' : 'url';
+    $('doors').replaceChildren(...list.map((s, i) => {
+      const li = el('li'), b = el('button', 'door'); b.type = 'button'; b.append(el('span', '', s.name), svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon(s.id)}"/></svg>`)); b.disabled = topic && !tool.commands[s.id];
+      b.onclick = () => { door = i; if (!topic) $('link').value = LINK[s.id] ?? ''; aimed(); if (!s.id) $('link').focus(); still(); }; li.append(b); return li;
+    }));
+    door = Math.max(0, SITES.findIndex(s => tool.commands[s.id] && s.id !== 'control')); $('link').value = topic ? TOPIC : LINK[SITES[door].id]; $('repo').href = tool.repo; $('repo').textContent = tool.repo.replace('https://', ''); told = ''; aimed();
+  }
+  hover = -1; lab = {at: calm ? 0 : performance.now(), out: 0}; $('bench').classList.remove('out'); $('bench').showModal(); $('bench').scrollTop = 0; if (!narrow()) $('link').focus(); layout(); still();
+}
+function unbench() { if (!lab || lab.out) return; if (calm) { $('bench').close(); return; } lab.out = performance.now(); $('bench').classList.add('out'); }
+$('link').oninput = () => { const to = address(); if (!searches(tool)) door = to ? whose(to) : SITES.length; aimed(); still(); };
+$('ask').onsubmit = e => {
+  e.preventDefault();
+  const to = address(); if (!to) { $('linkError').textContent = searches(tool) ? 'Type a topic first.' : 'This is not a public web address.'; $('link').setAttribute('aria-invalid', true); $('link').focus(); return; }
+  copied = performance.now(); const done = () => $('send').textContent = 'Copied', byHand = () => { getSelection().selectAllChildren($('cmd')); if (document.execCommand('copy')) done(); else $('send').textContent = 'Press ⌘C'; };
+  if (navigator.clipboard) navigator.clipboard.writeText($('cmd').textContent).then(done, byHand); else byHand();
+};
+$('ball').onclick = $('open').onclick = bench; $('leave').onclick = unbench; $('bench').addEventListener('cancel', e => { e.preventDefault(); unbench(); });
+$('bench').addEventListener('close', () => { lab = null; $('open').focus({preventScroll: true}); still(); });
+$('bench').addEventListener('pointermove', e => aim = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]);
+const curve = (s, e) => { const d = (e[0] - s[0]) * .5; return measure(Array.from({length: 31}, (_, j) => { const t = j / 30, u = 1 - t; return [u*u*u*s[0] + 3*u*u*t*(s[0] + d) + 3*u*t*t*(e[0] - d) + t*t*t*e[0], (u*u*u + 3*u*u*t) * s[1] + (3*u*t*t + t*t*t) * e[1]]; })); };
+// The ball types the scraper and its version once each time it opens, then only the cursor blinks.
+function nameplate(now, X, Y, R, k, there) {
+  if (k < .3) { disc(X, Y, 2 + B * 1.2, blend(C.coat, C.hot, k)); return; }
+  const small = R < 110, lines = small ? ['> ' + tool.name, '  ' + tool.version] : [`> ${tool.name} ${tool.version}`], n = Math.max(...lines.map(l => l.length)) + 1, size = Math.min(R * .17, R * 1.62 / (n * .602)), all = lines.join('').length, typed = calm ? all : Math.max(0, Math.min(all, Math.floor((now - lab.at - 700) / 60)));
+  cx.save(); cx.globalAlpha = there; cx.font = `600 ${size}px ui-monospace, Menlo, Consolas, monospace`; cx.textBaseline = 'middle'; cx.lineJoin = 'round'; const cw = cx.measureText('0').width, x = X - n * cw / 2; let left = typed;
+  lines.forEach((line, i) => {
+    const part = line.slice(0, Math.max(0, left)), y = Y + (i - (lines.length - 1) / 2) * size * 1.5, here = left >= 0 && (left < line.length || i === lines.length - 1); left -= line.length; if (!part && !here) return;
+    cx.strokeStyle = C.ground; cx.lineWidth = size * .8; cx.strokeText(part, x, y); cx.fillStyle = C.hot; cx.fillText(part, x, y); // the pale outline keeps the wires off the letters
+    if (here && (calm || typed < all || now % 1060 < 530)) cx.fillRect(x + (part.length + .15) * cw, y - size * .58, cw * .7, size * 1.1);
+  });
+  cx.restore();
+}
+function work(now, T, skinOf) { const page = {...C}; Object.assign(C, skinned); try { stage(now, T, skinOf); } finally { Object.assign(C, page); cx = main; } }
+function stage(now, T, skinOf) {
+  const o = $('stage').getBoundingClientRect(), c = $('rigOrb').getBoundingClientRect(), q = lab.out ? Math.min(1, (now - lab.out) / 620) : 0; if (q >= 1) { $('bench').close(); return; }
+  const k = calm ? 1 : lab.out ? 1 - (q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2) : ease(now, lab.at, 1100), there = lab.out ? Math.max(0, 1 - q * 3) : 1, over = job && (calm || now >= job.done), busy = job && !over, ended = over ? now - job.done : -1, bad = over && ['fail', 'blocked', 'login'].includes(job.v), hue = over && job.v !== 'none' ? C[job.v] : C.hot;
+  const jolt = bad && !calm ? fade(now, job.done, 140) : 0, X = mix(o.left + heart.x, c.left + c.width / 2, k) - jolt * 4, Y = mix(o.top + heart.y, c.top + c.height / 2, k), R = mix(heart.r, c.width * .4, k), grown = calm ? 1 : ease(now, lab.at + 420, 1300);
+  cx = rig; cx.clearRect(0, 0, innerWidth, innerHeight); cx.globalAlpha = k; cx.fillStyle = C.ground; cx.fillRect(0, 0, innerWidth, innerHeight); cx.globalAlpha = 1;
+  const dial = R + mix(12, 16, k), rim = (a, r = dial + 9) => [X + Math.cos(a) * r, Y + Math.sin(a) * r], cutIt = (P, a) => { const part = (f, g) => Array.from({length: 20}, (_, j) => at(P, mix(f, g, j / 19))); stroke(part(0, .46), hue, 1, a); stroke(part(.56, 1), hue, .9, a * .7, [2, 5]); const p = at(P, .46); disc(...p, 1.8, hue, a); if (!calm) spark(...p, ended, 2); };
+  if (!narrow()) {
+    const doors = [...$('doors').querySelectorAll('.door')], reach = grown * there;
+    doors.forEach((b, i) => { if (b.disabled) return; const m = b.lastElementChild.getBoundingClientRect(), g = Math.PI - (i - (doors.length - 1) / 2) * .13, P = curve(rim(g), [m.right + 10, m.top + m.height / 2]), on = i === door, part = Array.from({length: 25}, (_, j) => at(P, reach * j / 24)); if (reach < .02) return;
+      if (on && bad) cutIt(P, there); else stroke(part, on ? hue : C.wire, on ? 1 : .6, (on ? 1 : .4) * there);
+      if (on && !calm && busy) { const f = (now - job.at) / 900 % 2, z = f < 1 ? f : 2 - f; for (let j = 0; j < 8; j++) disc(...at(P, Math.max(0, Math.min(1, z + (f < 1 ? -j : j) * .014))), 1.6 - j * .13, C.hot, .9 - j * .1); } // out to the door and back
+      if (on && !calm && over && !bad) for (let j = 0; j < 3; j++) { const f = (T * .22 + j / 3) % 1; disc(...at(P, 1 - f), 1.2, C.text, Math.min(1, f * 6, (1 - f) * 5) * .85 * there); }
+    });
+    const m = $('answer').querySelector('h3 svg').getBoundingClientRect(), P = curve(rim(0), [m.left - 8, m.top + m.height / 2]), got = over ? calm ? 1 : ease(now, job.done, 900) : 0;
+    stroke(P.pts, C.wire, .6, .5 * reach, [2, 5]);
+    if (got && !bad && job.v !== 'none') { stroke(Array.from({length: 25}, (_, j) => at(P, got * j / 24)), hue, 1, there); if (!calm) for (let j = 0; j < 3; j++) { const f = (T * .22 + j / 3) % 1; disc(...at(P, f), 1.2, C.text, Math.min(1, f * 6, (1 - f) * 5) * .85 * there * got); } }
+    const l = $('linkLabel').getBoundingClientRect(), a = rim(Math.PI / 2), b = [X, l.top - 6]; stroke([a, [X, mix(a[1], b[1], reach)]], C.wire, .6, .7 * there);
+    if (!calm) { const f = (now - copied) / 420; if (f < 1) disc(X, mix(b[1], a[1], f), 2.5, C.hot); } // the link goes up to the scraper
+  }
+  const skin = blend(C.coat, C.hot, k), r = R * (.95 + B * .05 - jolt * .04); core(now, skinOf(r), jolt > .15 ? C.fail : skin, {x: X, y: Y, r: R}, mix(1, 1.7, k)); nameplate(now, X, Y, R, k, there);
+  for (let j = 0; j < 120; j++) { const a = j / 120 * TAU - Math.PI / 2, z = j % 5 ? 2 : 5, run = busy && !calm ? 1 - ((T * .45 - j / 120) % 1 + 1) % 1 * 2.2 : 0, on = over ? 1 : Math.max(0, run); stroke([rim(a, dial), rim(a, dial + z)], on > .02 ? hue : C.wire, mix(.9, 1, on), mix(.45, 1, on)); }
+  cx = main;
 }
 
 let raf = 0, seen = true;
