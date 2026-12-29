@@ -23,6 +23,8 @@ Thank you to each of them, and to everyone who maintains them:
 - [last30days](https://github.com/mvanhorn/last30days-skill)
 - [scrapling](https://github.com/D4Vinci/Scrapling)
 
+This product includes software developed by UncleCode (https://x.com/unclecode) as part of the Crawl4AI project (https://github.com/unclecode/crawl4ai).
+
 ## Features
 
 - **Facts, not status codes.** A test passes only if the output contains facts we know are on the page. A captcha served with a 200 is a failure.
