@@ -18,7 +18,7 @@
   <img src="docs/scraper.png" width="49.8%" alt="The view of one scraper, agent-reach: a list of sites on the left, the result for GitHub on the right, and below it a link to scrape with the command to copy.">
 </p>
 
-<p align="center"><img src="docs/preview.webp" width="880" alt="crawl4ai is tested on eight sites drawn as small spheres. Seven unlock. A click on YouTube brings its sphere forward with what came back in five attempts, then the Cloudflare demo shows what blocked it."></p>
+https://github.com/user-attachments/assets/b7555497-07a9-4207-b99b-ebb80202d7bc
 
 ## Thanks
 
