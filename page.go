@@ -26,9 +26,10 @@ type pageSite struct {
 }
 
 type pageTool struct {
-	Name    string `json:"name"`
-	Repo    string `json:"repo"`
-	Version string `json:"version"`
+	Name    string   `json:"name"`
+	Repo    string   `json:"repo"`
+	Version string   `json:"version"`
+	Unnamed []string `json:"unnamed"` // sites its README never names
 	card
 	Commands map[string][]string `json:"commands"` // site -> what we ran
 	Results  map[string]result   `json:"results"`  // site -> its series; a site without one was not tested
@@ -111,7 +112,7 @@ func loadPage() (pageData, error) {
 		if err := readJSON(path, &rec); err != nil {
 			return data, err
 		}
-		t := pageTool{Name: filepath.Base(filepath.Dir(path)), Repo: rec.Repo, Version: rec.Version, Commands: map[string][]string{}, Results: map[string]result{}}
+		t := pageTool{Name: filepath.Base(filepath.Dir(path)), Repo: rec.Repo, Version: rec.Version, Unnamed: rec.Unnamed, Commands: map[string][]string{}, Results: map[string]result{}}
 		if err := readJSON(filepath.Join("web", "cards", t.Name+".json"), &t.card); err != nil {
 			return data, err
 		}
