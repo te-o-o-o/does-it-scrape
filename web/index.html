@@ -74,7 +74,9 @@ footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
 .line button{width:146px;text-align:center;padding:0;border:1px solid var(--wire);transition:border-color .3s,background .3s} .line button:hover{border-color:var(--text);background:var(--well)} #linkError{color:#b3271a} .address pre{height:82px;overflow:auto;margin-top:14px} #cmd b{font-weight:600;color:var(--mark);background:var(--hot);box-shadow:0 0 0 2px var(--hot);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .bench :is(.doors,.answer,.address,#rigKanji){animation:rise .7s cubic-bezier(.16,1,.3,1) .35s backwards;transition:opacity .22s} .bench .address{animation-delay:.5s} .bench.out :is(.doors,.answer,.address,#rigKanji,.shut){opacity:0}
 .address small{display:block;margin-top:10px;font-size:13px;color:var(--muted)} .address a{color:var(--text);text-underline-offset:3px}
-.bench{--ground:#dde6e2;--well:#cdd9d4;--line:#b7c6c0;--wire:#7d9690;--text:#10201d;--muted:#48605b;--hot:#10201d;--mark:#9fc29a;--pass:#008556;--flaky:#b85000;--fail:#e02412;--login:#1b5cff;--blocked:#c4169c} #open{border-color:var(--coat)} /* What the visitor chooses and does is printed like a terminal: pale green on ink. The plates are shadows, so they push nothing. */
+.bench{--ground:#dde6e2;--well:#cdd9d4;--line:#b7c6c0;--wire:#7d9690;--text:#10201d;--muted:#48605b;--hot:#10201d;--mark:#9fc29a;--pass:#008556;--flaky:#b85000;--fail:#e02412;--login:#1b5cff;--blocked:#c4169c} #open{border-color:var(--coat)} /* Served on your own computer, the bench runs the scraper: the text it prints has its place from the start. */
+.address small button{min-height:0;padding:0;border:0;background:none;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer} .address #output{height:clamp(120px,20vh,280px)} #output:empty::before{content:attr(data-empty);color:var(--muted)} .running .door{cursor:default}
+/* What the visitor chooses and does is printed like a terminal: pale green on ink. The plates are shadows, so they push nothing. */
 .bench h2{color:var(--hot);font-weight:400} .bench .door[aria-pressed=true]{color:var(--hot)} .bench .door[aria-pressed=true] span{background:var(--hot);box-shadow:0 0 0 4px var(--hot);color:var(--mark);-webkit-text-stroke:.4px} .bench .line input:focus{border-color:var(--hot)} .bench .line button{border-color:var(--hot);background:var(--hot);color:var(--mark);font-weight:500} .bench .line button:hover{background:var(--mark);color:var(--hot)} .bench ::selection{background:var(--hot);color:var(--mark)}
 @media(min-width:1081px){.top{position:relative;padding-bottom:10px} .brand{position:absolute;left:32px;top:20px} .stage{margin-top:18px}} /* the name shares the line of the title */
 @media(max-width:1080px){.around{gap:0 44px}}
@@ -104,7 +106,7 @@ footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
   <button class="shut" id="leave" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
   <form class="around" id="ask" novalidate><section class="doors"><h2 id="benchTitle"></h2><p id="benchInfo"></p><ul id="doors"></ul></section>
     <div class="orb" id="rigOrb"><span id="rigKanji" lang="ja" aria-hidden="true"></span></div><section class="answer" id="answer" aria-live="polite"></section>
-    <div class="address"><div class="label"><label for="link" id="linkLabel"></label><p id="linkError" role="alert"></p></div><div class="line"><input id="link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="linkError"><button id="send">Copy command</button></div><pre id="cmd"></pre><small>Install the scraper first: <a id="repo"></a></small></div></form>
+    <div class="address"><div class="label"><label for="link" id="linkLabel"></label><p id="linkError" role="alert"></p></div><div class="line"><input id="link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="linkError"><button id="send">Copy command</button></div><pre id="cmd"></pre><small id="hint">Install the scraper first: <a id="repo"></a></small></div></form>
 </dialog>
 <script>
 // Site logos: Simple Icons (CC0). They belong to their owners and only say which site was tested.
@@ -517,7 +519,8 @@ const LINK = Object.fromEntries(SITES.map(s => [s.id, TOOLS.flatMap(t => t.comma
 const HOST = {youtube: /(^|\.)(youtube\.com|youtu\.be)$/, x: /(^|\.)(x|twitter)\.com$/, amazon: /(^|\.)amazon\.[a-z.]+$/}, TOPIC = 'Claude Code';
 const searches = t => !Object.values(t.commands).flat().some(c => HTTP.test(c)); // it takes a topic, never a link
 const quote = w => /[^\w@%+=:,./-]/.test(w) ? `'${w.replaceAll("'", `'\\''`)}'` : w;
-let lab = null, job = null, door = 0, benched = null, told = '', copied = -1e9;
+const ACTION = DATA.live ? 'Run' : 'Copy command', RUN = DATA.live ? 'Run it' : 'Run the command';
+let lab = null, job = null, trip = null, door = 0, benched = null, told = '', copied = -1e9;
 // The bench has its own colours, so it never looks like a site's close-up. The canvas borrows them while it draws the bench.
 const blend = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, '0')).join('');
 const KEYS = ['ground', 'wire', 'text', 'muted', 'pass', 'flaky', 'fail', 'login', 'blocked', 'hot'], skinned = {};
@@ -534,15 +537,15 @@ function command() {
   return (mine.length ? mine : any.slice(0, 1)).map(c => c.replace(HTTP, () => quote(to))).join('\n');
 }
 const still = () => { if (calm) draw(STILL); };
-function aimed() { [...$('doors').children].forEach((li, i) => li.firstChild.setAttribute('aria-pressed', i === door)); const to = address() && quote(address()); $('cmd').replaceChildren(...command().split(to).flatMap((part, i) => i ? [el('b', '', to), part] : [part])); $('linkError').textContent = ''; $('link').removeAttribute('aria-invalid'); $('send').textContent = 'Copy command'; tell(); }
+function aimed() { [...$('doors').children].forEach((li, i) => li.firstChild.setAttribute('aria-pressed', i === door)); const to = address() && quote(address()); $('cmd').replaceChildren(...command().split(to).flatMap((part, i) => i ? [el('b', '', to), part] : [part])); $('linkError').textContent = ''; $('link').removeAttribute('aria-invalid'); $('send').textContent = ACTION; tell(); }
 const sign = (k, v) => { $('rigKanji').textContent = k; $('rigKanji').className = v; };
 function say(v, mark, title, ...rest) { const h = el('h3', v); h.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="${mark}"/></svg>`), el('span', '', title)); $('answer').replaceChildren(h, ...rest); }
 /* What our own tests say about this link: a verdict for the page we test, never for another one. */
 function tell() {
-  const s = SITES[door], to = address(), ours = s && to === (searches(tool) ? TOPIC : LINK[s.id]), v = s ? verdict(tool, s) : 'none', key = [tool.name, door, !!to, ours].join(); if (key === told) return; told = key;
+  const s = SITES[door], to = address(), ours = s && to === (searches(tool) ? TOPIC : LINK[s.id]), v = s ? verdict(tool, s) : 'none', key = [tool.name, door, !!to, ours].join(); if (key === told) return; told = key; if (DATA.live) $('output').textContent = '';
   if (!to) { job = null; sign('待機', 'none'); say('none', '', searches(tool) ? 'Type a topic' : 'Paste a link', el('p', '', searches(tool) ? 'This scraper searches a topic. Choose where it should look.' : 'Any public page will do.')); return; }
   job = {at: performance.now(), v: ours ? v : 'none'}; job.done = job.at + (calm ? 0 : 700);
-  if (!ours || v === 'none') { sign('未検証', 'none'); say('', '', searches(tool) ? 'We have not tested this topic' : 'We have not tested this page', el('p', '', s && v !== 'none' ? `Our own test on ${s.name}: ${LABEL[v].toLowerCase()}. Run the command to see what happens here.` : 'Run the command to see what comes back.')); return; }
+  if (!ours || v === 'none') { sign('未検証', 'none'); say('', '', searches(tool) ? 'We have not tested this topic' : 'We have not tested this page', el('p', '', s && v !== 'none' ? `Our own test on ${s.name}: ${LABEL[v].toLowerCase()}. ${RUN} to see what happens here.` : RUN + ' to see what comes back.')); return; }
   const all = tries(tool, s), ok = all.filter(t => t.outcome === 'pass').length, walls = [...new Set(all.map(t => t.wall).filter(Boolean))], dl = el('dl'), row = (k, v) => dl.append(el('dt', '', k), el('dd', '', v));
   row('Attempts', `${ok} of ${all.length} brought the data back`); row('Time', secs(median(all))); row('Tested', day(tool.results[s.id].date)); if (walls.length) row('In the way', walls.join(' ')); // last, as only some have it
   sign(KANJI[v], v); say(v, MARK[ok === all.length ? 'pass' : ok ? 'partial' : 'missing'], LABEL[v], dl);
@@ -553,7 +556,7 @@ function bench() {
     $('benchTitle').textContent = tool.name; $('benchInfo').textContent = `${tool.version}, ${stars(tool.stars)} stars`; $('linkLabel').textContent = topic ? 'A topic to search for' : 'A link to scrape'; $('link').placeholder = topic ? TOPIC : 'https://'; $('link').inputMode = topic ? 'text' : 'url';
     $('doors').replaceChildren(...list.map((s, i) => {
       const li = el('li'), b = el('button', 'door'); b.type = 'button'; b.append(el('span', '', s.name), svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon(s.id)}"/></svg>`)); b.disabled = topic && !tool.commands[s.id];
-      b.onclick = () => { door = i; if (!topic) $('link').value = LINK[s.id] ?? ''; aimed(); if (!s.id) $('link').focus(); still(); }; li.append(b); return li;
+      b.onclick = () => { if (trip) return; door = i; if (!topic) $('link').value = LINK[s.id] ?? ''; aimed(); if (!s.id) $('link').focus(); still(); }; li.append(b); return li;
     }));
     door = Math.max(0, SITES.findIndex(s => tool.commands[s.id] && s.id !== 'control')); $('link').value = topic ? TOPIC : LINK[SITES[door].id]; $('repo').href = tool.repo; $('repo').textContent = tool.repo.replace('https://', ''); told = ''; aimed();
   }
@@ -562,16 +565,51 @@ function bench() {
 function unbench() { if (!lab || lab.out) return; if (calm) { $('bench').close(); return; } lab.out = performance.now(); $('bench').classList.add('out'); }
 $('link').oninput = () => { const to = address(); if (!searches(tool)) door = to ? whose(to) : SITES.length; aimed(); still(); };
 $('ask').onsubmit = e => {
-  e.preventDefault();
+  e.preventDefault(); if (trip) { trip.abort(); return; }
   const to = address(); if (!to) { $('linkError').textContent = searches(tool) ? 'Type a topic first.' : 'This is not a public web address.'; $('link').setAttribute('aria-invalid', true); $('link').focus(); return; }
-  copied = performance.now(); const done = () => $('send').textContent = 'Copied', byHand = () => { getSelection().selectAllChildren($('cmd')); if (document.execCommand('copy')) done(); else $('send').textContent = 'Press ⌘C'; };
-  if (navigator.clipboard) navigator.clipboard.writeText($('cmd').textContent).then(done, byHand); else byHand();
+  copied = performance.now(); if (DATA.live) launch(to); else copy($('send'));
 };
+function copy(button) {
+  const done = () => button.textContent = 'Copied', byHand = () => { getSelection().selectAllChildren($('cmd')); if (document.execCommand('copy')) done(); else button.textContent = 'Press ⌘C'; };
+  if (navigator.clipboard) navigator.clipboard.writeText($('cmd').textContent).then(done, byHand); else byHand();
+}
+/* Only when `does-it-scrape serve` gives the page: the button runs the scraper on this computer. */
+if (DATA.live) {
+  const out = el('pre'), again = el('button', '', 'Copy command'); out.id = 'output'; out.tabIndex = 0; out.dataset.empty = 'What the scraper brings back is shown here.'; out.setAttribute('role', 'region'); out.setAttribute('aria-label', 'What the scraper brought back');
+  again.type = 'button'; again.onclick = () => copy(again); $('cmd').after(out); $('hint').replaceChildren('Runs once in the sandbox and saves nothing. Public links only: some scrapers send them to an outside service. ', again, ' or see ', $('repo'));
+}
+const STEP = {starting: ['Starting the sandbox', 'It sleeps between two uses. This can take a minute.'], installing: ['Installing the scraper', 'Only the first time. This can take a few minutes.'], running: ['Scraping', 'Most pages take a few seconds, the hard ones up to a few minutes.']};
+async function launch(to) {
+  const mine = trip = new AbortController(), t = tool, started = performance.now(), clock = el('span'); told = ''; // so that choosing a site afterwards shows our own test again
+  clock.setAttribute('aria-hidden', true); const tick = setInterval(() => clock.textContent = ` ${Math.round((performance.now() - started) / 1000)} s`, 1000);
+  const step = s => { const [title, text] = STEP[s], p = el('p', '', text); p.append(clock); sign('解析中', 'none'); say('', MARK.timeout, title, p); still(); };
+  const end = (v, mark, title, ...rest) => { job = {at: started, v, done: performance.now()}; sign(KANJI[v], v); say(v, mark, title, ...rest); };
+  job = {at: started, v: 'none', done: Infinity}; $('output').textContent = ''; $('send').textContent = 'Stop'; $('link').readOnly = true; $('bench').classList.add('running'); step('starting');
+  try {
+    const res = await fetch('/try', {method: 'POST', signal: mine.signal, body: JSON.stringify({tool: t.name, input: to, site: SITES[door]?.id ?? ''})});
+    if (!res.ok) throw new Error(await res.text());
+    let rest = '', last = null; const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+    for (let part; !(part = await reader.read()).done;) { const lines = (rest + part.value).split('\n'); rest = lines.pop(); for (const line of lines) { last = JSON.parse(line); if (last.step) step(last.step); } }
+    if (last?.error) throw new Error(last.error);
+    if (!last?.trial) throw new Error('The local server stopped before the end.');
+    const got = last.trial, bad = ['error', 'timeout'].includes(got.outcome), dl = el('dl'), row = (k, v) => dl.append(el('dt', '', k), el('dd', '', v));
+    row('Time', secs(got.seconds)); row('Size', weight(got.bytes)); if (got.wall) row('In the way', got.wall);
+    $('output').textContent = got.text.trim(); $('output').scrollTop = 0;
+    // Without known facts there is no verdict, so no colour either: only a scraper that stopped is a failure.
+    const v = bad ? 'fail' : !got.judged ? 'none' : {pass: 'pass', partial: 'flaky', missing: got.wall ? 'blocked' : 'fail'}[got.outcome] ?? 'none';
+    end(v, MARK[got.outcome === 'unchecked' || !got.judged && !bad ? 'partial' : got.outcome], {pass: 'It worked', partial: 'Part of the data', missing: 'Data missing', error: 'The scraper failed', timeout: 'Timed out', unchecked: 'Not confirmed'}[!got.judged && !bad ? 'unchecked' : got.outcome], el('p', '', last.says), dl);
+    if (!got.judged && !bad) $('answer').querySelector('h3 span').textContent = 'Read it and judge';
+  } catch (e) {
+    if (mine.signal.aborted) { job = null; aimed(); } else end('none', MARK.error, 'It could not run', el('p', '', e instanceof TypeError ? 'The local server does not answer. Is it still running?' : e.message[0].toUpperCase() + e.message.slice(1)));
+  } finally {
+    clearInterval(tick); trip = null; $('send').textContent = ACTION; $('link').readOnly = false; $('bench').classList.remove('running'); still();
+  }
+}
 $('ball').onclick = $('open').onclick = bench; $('leave').onclick = unbench; $('bench').addEventListener('cancel', e => { e.preventDefault(); unbench(); });
 // A click outside the content closes it, like the sites. The press must start outside too: selecting the link can end there.
 const outside = e => !e.target.closest('.doors,.orb,.answer,.address,.shut'); let pressed = false;
 $('bench').addEventListener('pointerdown', e => pressed = outside(e)); $('bench').addEventListener('click', e => { if (pressed && outside(e)) unbench(); });
-$('bench').addEventListener('close', () => { lab = null; $('open').focus({preventScroll: true}); still(); });
+$('bench').addEventListener('close', () => { trip?.abort(); lab = null; $('open').focus({preventScroll: true}); still(); });
 $('bench').addEventListener('pointermove', e => aim = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]);
 const curve = (s, e) => { const d = (e[0] - s[0]) * .5; return measure(Array.from({length: 31}, (_, j) => { const t = j / 30, u = 1 - t; return [u*u*u*s[0] + 3*u*u*t*(s[0] + d) + 3*u*t*t*(e[0] - d) + t*t*t*e[0], (u*u*u + 3*u*u*t) * s[1] + (3*u*t*t + t*t*t) * e[1]]; })); };
 // The ball types the scraper and its version once each time it opens, then only the cursor blinks.
@@ -589,7 +627,7 @@ function nameplate(now, X, Y, R, k, there) {
 function work(now, T, skinOf) { const page = {...C}; Object.assign(C, skinned); try { stage(now, T, skinOf); } finally { Object.assign(C, page); cx = main; } }
 function stage(now, T, skinOf) {
   const o = $('stage').getBoundingClientRect(), c = $('rigOrb').getBoundingClientRect(), q = lab.out ? Math.min(1, (now - lab.out) / 620) : 0; if (q >= 1) { $('bench').close(); return; }
-  const k = calm ? 1 : lab.out ? 1 - (q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2) : ease(now, lab.at, 1100), there = lab.out ? Math.max(0, 1 - q * 3) : 1, over = job && (calm || now >= job.done), busy = job && !over, ended = over ? now - job.done : -1, bad = over && ['fail', 'blocked', 'login'].includes(job.v), hue = over && job.v !== 'none' ? C[job.v] : C.hot;
+  const k = calm ? 1 : lab.out ? 1 - (q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2) : ease(now, lab.at, 1100), there = lab.out ? Math.max(0, 1 - q * 3) : 1, over = job && job.done < Infinity && (calm || now >= job.done), busy = job && !over, ended = over ? now - job.done : -1, bad = over && ['fail', 'blocked', 'login'].includes(job.v), hue = over && job.v !== 'none' ? C[job.v] : C.hot;
   const jolt = bad && !calm ? fade(now, job.done, 140) : 0, X = mix(o.left + heart.x, c.left + c.width / 2, k) - jolt * 4, Y = mix(o.top + heart.y, c.top + c.height / 2, k), R = mix(heart.r, c.width * .4, k), grown = calm ? 1 : ease(now, lab.at + 420, 1300);
   cx = rig; cx.clearRect(0, 0, innerWidth, innerHeight); cx.globalAlpha = k; cx.fillStyle = C.ground; cx.fillRect(0, 0, innerWidth, innerHeight); cx.globalAlpha = 1;
   const dial = R + mix(12, 16, k), rim = (a, r = dial + 9) => [X + Math.cos(a) * r, Y + Math.sin(a) * r], cutIt = (P, a) => { const part = (f, g) => Array.from({length: 20}, (_, j) => at(P, mix(f, g, j / 19))); stroke(part(0, .46), hue, 1, a); stroke(part(.56, 1), hue, .9, a * .7, [2, 5]); const p = at(P, .46); disc(...p, 1.8, hue, a); if (!calm) spark(...p, ended, 2); };
