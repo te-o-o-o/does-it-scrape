@@ -112,6 +112,14 @@ Results depend on the day and the connection: read the logs before calling a too
 ## Try your own link
 
 ```sh
+./does-it-scrape serve    # then open http://127.0.0.1:4173
+```
+
+Same page, but **Try your own link** has a **Run** button: it sends the scraper for real, on your computer, and shows what it brings back. The public page can only give you the command to copy.
+
+Or without the page:
+
+```sh
 ./does-it-scrape try scrapling https://example.com           # any public page
 ./does-it-scrape try last30days "web scraping" -site github  # this one searches a topic
 ```

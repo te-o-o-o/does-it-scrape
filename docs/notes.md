@@ -23,7 +23,7 @@ Verified on macOS (Apple silicon) only.
 - **Amazon answers plain curl from time to time**: 2/5, 1/5, then 0/5 within minutes on 2026-12-29. A verdict that moves there is not always news.
 - **`try` and the tests share the same code and commands.** A site without a command of its own gets the one for the control page.
 - **An address can be public and still point to the local network** (`192.168.1.1.nip.io`). Checking the link is only for a clear message, the firewall of the VM does the work. Checked on 2026-12-29 with the router and the VM's host: no answer, after 2 min 16 s.
-- **`serve` runs scrapers from the page, on 127.0.0.1 only.** Any site open in the browser can post to that port, so a request must carry our own `Origin`. One scraper at a time; closing the request removes its container.
+- **`serve` runs scrapers from the page, on 127.0.0.1 only.** Any site open in the browser can post to that port, so a request must carry our own `Origin`. One scraper at a time; closing the request removes its container. In the page, Stop and closing the window do just that.
 
 ## Results format
 
