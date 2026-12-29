@@ -2,7 +2,6 @@ package main
 
 import (
 	"bytes"
-	"slices"
 	"testing"
 )
 
@@ -32,8 +31,8 @@ func TestLoadPage(t *testing.T) {
 			if tool.How[id] == "" && tool.How["*"] == "" {
 				t.Errorf("%s on %s: the card does not say how it gets the page", tool.Name, id)
 			}
-			if r.Verdict != "works" && !slices.ContainsFunc(r.Attempts, func(a attempt) bool { return a.Wall != "" }) {
-				t.Errorf("%s on %s: read the logs and name what stood in the way in wall.go", tool.Name, id)
+			if why := unready(r); why != "" {
+				t.Errorf("%s on %s: %s", tool.Name, id, why)
 			}
 			if !known[r.Verdict] || len(r.Attempts) < minAttempts || r.Site != id || r.Tool != tool.Name {
 				t.Errorf("%s on %s: unusable result %+v", tool.Name, id, r)
