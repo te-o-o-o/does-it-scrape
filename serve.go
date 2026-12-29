@@ -72,7 +72,11 @@ func handler(stopped context.Context, running *sync.WaitGroup, run runner) http.
 			http.Error(w, "only the page served here can run a scraper", http.StatusForbidden)
 			return
 		}
-		var in struct{ Tool, Input, Site string }
+		var in struct {
+			Tool, Input, Site string
+			Chain             bool
+			Tried             []string // the chain goes on after these
+		}
 		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 10_000)).Decode(&in); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
@@ -89,13 +93,29 @@ func handler(stopped context.Context, running *sync.WaitGroup, run runner) http.
 		defer cancel()
 		defer context.AfterFunc(stopped, cancel)()
 
-		// One JSON object per line: {"step":...} while it works, then {"trial":...} or {"error":...}.
+		// One JSON object per line: {"step":...} while it works, {"failed":...} when a
+		// chain goes on, then {"trial":...}, {"none":true} or {"error":...}.
 		w.Header().Set("Content-Type", "application/x-ndjson")
 		send := func(v any) {
 			_ = json.NewEncoder(w).Encode(v)
 			_ = http.NewResponseController(w).Flush()
 		}
-		t, err := run(ctx, in.Tool, in.Input, in.Site, func(s string) { send(map[string]string{"step": s}) })
+		var t trial
+		var left []string
+		var err error
+		if in.Chain {
+			if left, err = line(in.Input, in.Tried); err == nil {
+				t, left, err = chain(ctx, run, left, in.Input,
+					func(tool, s string) { send(map[string]string{"tool": tool, "step": s}) },
+					func(tool, why string) { send(map[string]string{"tool": tool, "failed": why}) })
+			}
+		} else {
+			t, err = run(ctx, in.Tool, in.Input, in.Site, func(s string) { send(map[string]string{"tool": in.Tool, "step": s}) })
+		}
+		if errors.Is(err, errNoneLeft) {
+			send(map[string]bool{"none": true})
+			return
+		}
 		if err != nil {
 			send(map[string]string{"error": err.Error()})
 			return
@@ -103,7 +123,7 @@ func handler(stopped context.Context, running *sync.WaitGroup, run runner) http.
 		if text := []rune(t.Text); len(text) > maxShown {
 			t.Text = string(text[:maxShown]) + "\n\n[cut here, the full text is longer]"
 		}
-		send(map[string]any{"trial": t, "says": t.says()})
+		send(map[string]any{"trial": t, "says": t.says(), "left": len(left)})
 	})
 	return mux
 }

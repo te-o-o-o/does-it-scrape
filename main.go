@@ -3,6 +3,7 @@
 //
 //	does-it-scrape run <tool> [-site youtube] [-n 5]
 //	does-it-scrape try <tool> <url>  send a scraper to any page, once
+//	does-it-scrape try all <url>     send one after the other until one gets the page
 //	does-it-scrape serve             open the page with scrapers it can really run
 //	does-it-scrape update            test again what is new or older than a week
 //	does-it-scrape approve <tool>    publish the changed verdicts update kept aside
@@ -90,7 +91,7 @@ func run(args []string) error {
 	}
 	approving := len(args) == 2 && args[0] == "approve"
 	if !approving && (len(args) < 2 || args[0] != "run") {
-		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]\n       does-it-scrape try <tool> <url or topic> [-site name]\n       does-it-scrape serve\n       does-it-scrape update\n       does-it-scrape approve <tool>\n       does-it-scrape page")
+		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]\n       does-it-scrape try <tool> <url or topic> [-site name]\n       does-it-scrape try all <url>\n       does-it-scrape serve\n       does-it-scrape update\n       does-it-scrape approve <tool>\n       does-it-scrape page")
 	}
 	tool := args[1]
 	if !toolName.MatchString(tool) {
@@ -218,7 +219,7 @@ func prepare(ctx context.Context, tool, version string, step func(string)) (imag
 		var log bytes.Buffer
 		if err := docker(ctx, &log, "build", "--build-arg", "VERSION="+version, "-t", image, filepath.Join("tools", tool)); err != nil {
 			unlock()
-			return "", nil, fmt.Errorf("install failed, nothing was tested: %w\n%s", err, log.String())
+			return "", nil, fmt.Errorf("%w: %w\n%s", errInstall, err, log.String())
 		}
 	}
 	return image, unlock, nil

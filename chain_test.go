@@ -1,0 +1,74 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"slices"
+	"testing"
+)
+
+func TestStrongest(t *testing.T) {
+	tool := func(name, cmd string, seconds float64, verdicts map[string]string) pageTool {
+		p := pageTool{Name: name, Commands: map[string][]string{}, Results: map[string]result{}}
+		for id, v := range verdicts {
+			p.Commands[id] = []string{cmd}
+			p.Results[id] = result{Verdict: v, Attempts: []attempt{{Seconds: seconds}}}
+		}
+		return p
+	}
+	tools := []pageTool{
+		tool("weak", "weak https://a.b", 1, map[string]string{"x": "blocked", "github": "works"}),
+		tool("slow", "slow https://a.b", 9, map[string]string{"x": "works", "github": "works"}),
+		tool("fast", "fast https://a.b", 2, map[string]string{"x": "works", "github": "works", "reddit": "blocked"}),
+		tool("topic", "topic 'Claude Code'", 1, map[string]string{"x": "works", "github": "works", "reddit": "works"}),
+		tool("reader", "reader https://a.b", 1, map[string]string{"reddit": "works"}),
+	}
+	for site, want := range map[string][]string{
+		"":       {"fast", "slow", "reader", "weak"},
+		"reddit": {"reader", "slow", "weak", "fast"},
+	} {
+		if got := strongest(tools, site); !slices.Equal(got, want) {
+			t.Errorf("%q: got %v, want %v", site, got, want)
+		}
+	}
+}
+
+func TestChain(t *testing.T) {
+	answers := map[string]trial{
+		"crash":   {attempt: attempt{Outcome: "error"}},
+		"captcha": {Text: "prove it", attempt: attempt{Outcome: "pass", Wall: "A captcha."}},
+		"empty":   {Text: " \n", attempt: attempt{Outcome: "pass"}},
+		"partial": {Text: "x", Judged: true, attempt: attempt{Outcome: "partial"}},
+		"good":    {Tool: "good", Text: "data", attempt: attempt{Outcome: "pass"}},
+	}
+	run := func(_ context.Context, tool, _, _ string, _ func(string)) (trial, error) {
+		switch tool {
+		case "install":
+			return trial{}, fmt.Errorf("%w: exit 1", errInstall)
+		case "sandbox":
+			return trial{}, errors.New("no sandbox")
+		}
+		return answers[tool], nil
+	}
+	var failed []string
+	try := func(tools ...string) (trial, []string, error) {
+		failed = nil
+		return chain(context.Background(), run, tools, "https://a.b", func(string, string) {}, func(tool, _ string) { failed = append(failed, tool) })
+	}
+	got, left, err := try("crash", "captcha", "empty", "partial", "install", "good", "spare")
+	if err != nil || got.Tool != "good" || !slices.Equal(left, []string{"spare"}) || len(failed) != 5 {
+		t.Errorf("got %v, left %v, failed %v, %v", got, left, failed, err)
+	}
+	if _, _, err := try("crash", "empty"); !errors.Is(err, errNoneLeft) || len(failed) != 2 {
+		t.Errorf("none works: %v, %v", failed, err)
+	}
+	stopped, stop := context.WithCancel(context.Background())
+	stop()
+	if _, _, err := chain(stopped, run, []string{"install", "good"}, "https://a.b", func(string, string) {}, func(string, string) {}); err == nil {
+		t.Error("a stop during an install must not start the next one")
+	}
+	if _, _, err := try("sandbox", "good"); err == nil || errors.Is(err, errNoneLeft) || len(failed) != 0 {
+		t.Errorf("no sandbox must stop the chain: %v, %v", failed, err)
+	}
+}
