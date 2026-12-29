@@ -54,7 +54,7 @@ func handler(stopped context.Context, running *sync.WaitGroup, run runner) http.
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		data.Live = true
+		data.Live, data.Order = true, allOrders(data.Tools)
 		out, err := fill(tmpl, data)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)

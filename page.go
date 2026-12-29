@@ -35,8 +35,9 @@ type pageTool struct {
 }
 
 type pageData struct {
-	Live    bool       `json:"live"`    // served by "serve": the page can run a scraper
-	Counted string     `json:"counted"` // when the stars were counted
+	Live    bool       `json:"live"`            // served by "serve": the page can run a scraper
+	Order   orders     `json:"order,omitempty"` // with live: who a chain tries, in order
+	Counted string     `json:"counted"`         // when the stars were counted
 	Sites   []pageSite `json:"sites"`
 	Tools   []pageTool `json:"tools"`
 }

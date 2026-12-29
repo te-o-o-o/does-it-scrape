@@ -72,3 +72,18 @@ func TestChain(t *testing.T) {
 		t.Errorf("no sandbox must stop the chain: %v, %v", failed, err)
 	}
 }
+
+// What the page announces must be what the server then does.
+func TestAllOrders(t *testing.T) {
+	data, err := loadPage()
+	if err != nil {
+		t.Fatal(err)
+	}
+	all := allOrders(data.Tools)
+	for site, link := range map[string]string{"": "https://example.com", "reddit": "https://www.reddit.com/r/golang", "x": "https://x.com/jack"} {
+		got, err := line(link, nil)
+		if err != nil || len(got) == 0 || !slices.Equal(got, all[site]) {
+			t.Errorf("%q: the page says %v, the chain does %v (%v)", site, all[site], got, err)
+		}
+	}
+}
