@@ -21,6 +21,9 @@ Verified on macOS (Apple silicon) only.
 - **`update` only tests sites that already have a result.** The first series on a site is run and read by hand, so last30days on Reddit and TikTok stays out.
 - **`update` keeps the old results** when the install fails, an answer cannot be checked or the control page fails: the problem may be ours. A failure with no known reason in `wall.go` waits for a review even if the verdict is the same.
 - **Amazon answers plain curl from time to time**: 2/5, 1/5, then 0/5 within minutes on 2026-12-29. A verdict that moves there is not always news.
+- **The daily run never commits.** It leaves the new results in the folder and reminds you every day until you do.
+- **launchd catches up after sleep, not after a shutdown.** So the job also runs at login. It tests nothing when the results are fresh. With no connection, it waits two minutes, then for the next day.
+- **One failed request is enough to keep the old results** when it hits the control page. Seen once on 2026-12-29 (4 of 5). 72 other requests after three cold starts of the VM all passed, so it was not the VM waking up.
 
 ## Results format
 

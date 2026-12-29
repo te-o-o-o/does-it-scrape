@@ -4,6 +4,8 @@
 //	does-it-scrape run <tool> [-site youtube] [-n 5]
 //	does-it-scrape update            test again what is new or older than a week
 //	does-it-scrape approve <tool>    publish the changed verdicts update kept aside
+//	does-it-scrape daily             update, notify, then stop the VM
+//	does-it-scrape schedule [off]    run daily every day with launchd
 //	does-it-scrape page              write index.html from the results
 package main
 
@@ -79,9 +81,15 @@ func run(args []string) error {
 	if len(args) == 1 && args[0] == "update" {
 		return update()
 	}
+	if len(args) == 1 && args[0] == "daily" {
+		return daily()
+	}
+	if len(args) > 0 && args[0] == "schedule" && (len(args) == 1 || len(args) == 2 && args[1] == "off") {
+		return schedule(len(args) == 1)
+	}
 	approving := len(args) == 2 && args[0] == "approve"
 	if !approving && (len(args) < 2 || args[0] != "run") {
-		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]\n       does-it-scrape update\n       does-it-scrape approve <tool>\n       does-it-scrape page")
+		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]\n       does-it-scrape update\n       does-it-scrape approve <tool>\n       does-it-scrape daily\n       does-it-scrape schedule [off]\n       does-it-scrape page")
 	}
 	tool := args[1]
 	if !toolName.MatchString(tool) {
