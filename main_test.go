@@ -34,6 +34,13 @@ func TestVerdict(t *testing.T) {
 	if got := verdict([]attempt{x, x}, false, true); got != "blocked" {
 		t.Errorf("site never promised: got %s", got)
 	}
+	turned := attempt{Outcome: "missing", Wall: wall("Prove your humanity")}
+	if got := verdict([]attempt{turned, turned}, false, false); got != "blocked" {
+		t.Errorf("refused by the site each time: got %s", got)
+	}
+	if got := verdict([]attempt{turned, x}, false, false); got != "broken" {
+		t.Errorf("failed once for another reason: got %s", got)
+	}
 	if got := verdict([]attempt{{Outcome: "partial"}, x}, false, true); got != "incomplete" {
 		t.Errorf("some facts found: got %s", got)
 	}
