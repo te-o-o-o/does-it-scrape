@@ -50,6 +50,17 @@ func strongest(tools []pageTool, site string) []string {
 	return names
 }
 
+// orders is site -> the scrapers a chain tries there; "" is any site not listed.
+type orders map[string][]string
+
+func allOrders(tools []pageTool) orders {
+	all := orders{"": strongest(tools, "")}
+	for id := range hosts { // the sites line recognises from a link
+		all[id] = strongest(tools, id)
+	}
+	return all
+}
+
 func median(as []attempt) float64 {
 	s := make([]float64, len(as))
 	for i, a := range as {
