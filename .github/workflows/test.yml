@@ -2,6 +2,7 @@ name: test
 
 on:
   push:
+    branches: [main] # a pull request already runs the tests: twice would take two macOS machines, and they are often missing
   pull_request:
 
 permissions:
