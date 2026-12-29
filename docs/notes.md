@@ -36,6 +36,8 @@ Site names are in `sites.json`; the repo and version of each tool in `tools/<too
 
 `does-it-scrape page` writes `index.html` from `web/index.html`, `sites.json`, the recipes and the results. Run it after each series.
 
+Every push to `main` runs the Go tests, then builds the page and publishes it on https://te-o-o-o.github.io/does-it-scrape/. New results show up there once they are pushed.
+
 - Only the version in the recipe is shown, and only series of at least 5 attempts: one try is not enough to call a project broken.
 - `web/cards/<tool>.json` holds the stars, a quote from the README or GitHub description, and notes. The portrait is drawn: it is as complete as the share of sites where the tool works. Update `counted` in `web/cards.json` with the stars.
 - A new site needs its logo in `ICON` (Simple Icons, CC0), or it gets a plain page icon.

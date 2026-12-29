@@ -4,6 +4,8 @@
 
 <p align="center"><sub>Go · zero dependencies · tested on macOS (Apple silicon) · MIT</sub></p>
 
+<p align="center"><a href="https://te-o-o-o.github.io/does-it-scrape/"><b>Open the live page</b></a></p>
+
 <p align="center"><a href="#thanks">Thanks</a> · <a href="#features">Features</a> · <a href="#how-we-test">How we test</a> · <a href="#install">Install</a> · <a href="#run-a-test">Run a test</a> · <a href="#add-a-scraper">Add a scraper</a> · <a href="docs/notes.md">Notes</a></p>
 
 > [!NOTE]
