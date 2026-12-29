@@ -1,0 +1,57 @@
+{
+  "tool": "last30days",
+  "version": "v5.1.2",
+  "site": "tiktok",
+  "date": "2026-12-29T14:55:23Z",
+  "checks": [
+    "search"
+  ],
+  "verdict": "needs-login",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 10.123,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1438,
+      "wall": "Without a key, it found no web search to use and brought back no video."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 8.494,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1438,
+      "wall": "Without a key, it found no web search to use and brought back no video."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 10.608,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1437,
+      "wall": "Without a key, it found no web search to use and brought back no video."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 6.373,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1549,
+      "wall": "Without a key, it found no web search to use and brought back no video."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 9.591,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1438,
+      "wall": "Without a key, it found no web search to use and brought back no video."
+    }
+  ]
+}

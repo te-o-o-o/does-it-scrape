@@ -2,6 +2,9 @@
   "repo": "https://github.com/Panniantong/Agent-Reach",
   "version": "v1.6.3",
   "sites": {
+    "cloudflare": {
+      "page": ["agent-reach", "read", "https://www.scrapingcourse.com/cloudflare-challenge"]
+    },
     "control": {
       "page": ["agent-reach", "read", "https://www.rfc-editor.org/rfc/rfc2324.html"]
     },
@@ -27,5 +30,5 @@
     }
   },
   "login": ["reddit", "x"],
-  "unnamed": ["amazon", "tiktok"]
+  "unnamed": ["amazon", "tiktok", "cloudflare"]
 }

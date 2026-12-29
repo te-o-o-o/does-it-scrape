@@ -1,0 +1,42 @@
+{
+  "tool": "last30days",
+  "version": "v5.1.2",
+  "site": "x",
+  "date": "2026-12-29T14:55:23Z",
+  "checks": [
+    "search"
+  ],
+  "verdict": "needs-login",
+  "attempts": [
+    {
+      "outcome": "error",
+      "seconds": 7.617,
+      "bytes": 414,
+      "wall": "The tool refused to start: it wants an account or a key for this site."
+    },
+    {
+      "outcome": "error",
+      "seconds": 6.186,
+      "bytes": 414,
+      "wall": "The tool refused to start: it wants an account or a key for this site."
+    },
+    {
+      "outcome": "error",
+      "seconds": 5.947,
+      "bytes": 416,
+      "wall": "The tool refused to start: it wants an account or a key for this site."
+    },
+    {
+      "outcome": "error",
+      "seconds": 7.861,
+      "bytes": 417,
+      "wall": "The tool refused to start: it wants an account or a key for this site."
+    },
+    {
+      "outcome": "error",
+      "seconds": 7.279,
+      "bytes": 417,
+      "wall": "The tool refused to start: it wants an account or a key for this site."
+    }
+  ]
+}
