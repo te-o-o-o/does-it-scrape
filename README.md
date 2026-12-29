@@ -1,6 +1,8 @@
-<h1 align="center">does-it-scrape</h1>
+<h1 align="center"><img src="docs/logo.svg" width="56" align="absmiddle" alt=""> does-it-scrape</h1>
 
 <p align="center">Every site has its lock. Find the open-source scraper that has the key.</p>
+
+<p align="center"><a href="https://te-o-o-o.github.io/does-it-scrape/"><img src="docs/title.svg" width="520" alt="A Game Boy title screen: DOES IT SCRAPE? PRESS START. A zombie robot walks towards a locked door, at night, between two graves."></a></p>
 
 <p align="center"><sub>Go · zero dependencies · tested on macOS (Apple silicon) · MIT</sub></p>
 
@@ -20,7 +22,7 @@
 <p align="center">
   <img src="docs/scraper.png" width="48%" alt="The view of one scraper, agent-reach: a list of sites on the left, each logo in the colour of its result, the result for Amazon on the right, and below it a link to scrape with the command to copy.">
   &nbsp;
-  <img src="docs/run.png" width="48%" alt="A real run on the local page: crawl4ai opens this project's GitHub page in 5.2 seconds, the text it brought back is on the right, and the three other scrapers were not needed.">
+  <img src="docs/run.png" width="48%" alt="A real run on the local page: crawl4ai opens this project's GitHub page in 4.5 seconds, the text it brought back is on the right, and the three other scrapers were not needed.">
 </p>
 
 ## Thanks
