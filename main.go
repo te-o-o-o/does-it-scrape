@@ -2,7 +2,9 @@
 // that they bring back the facts we already know are on the page.
 //
 //	does-it-scrape run <tool> [-site youtube] [-n 5]
-//	does-it-scrape page    write index.html from the results
+//	does-it-scrape update            test again what is new or older than a week
+//	does-it-scrape approve <tool>    publish the changed verdicts update kept aside
+//	does-it-scrape page              write index.html from the results
 package main
 
 import (
@@ -60,6 +62,8 @@ const (
 	pause        = 4 * time.Second   // between attempts: we test sites, we don't hammer them
 )
 
+var toolName = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)
+
 func main() {
 	if err := run(os.Args[1:]); err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
@@ -71,12 +75,19 @@ func run(args []string) error {
 	if len(args) == 1 && args[0] == "page" {
 		return page()
 	}
-	if len(args) < 2 || args[0] != "run" {
-		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]\n       does-it-scrape page")
+	if len(args) == 1 && args[0] == "update" {
+		return update()
+	}
+	approving := len(args) == 2 && args[0] == "approve"
+	if !approving && (len(args) < 2 || args[0] != "run") {
+		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]\n       does-it-scrape update\n       does-it-scrape approve <tool>\n       does-it-scrape page")
 	}
 	tool := args[1]
-	if !regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`).MatchString(tool) {
+	if !toolName.MatchString(tool) {
 		return fmt.Errorf("invalid tool name %q", tool)
+	}
+	if approving {
+		return approve(tool)
 	}
 	fs := flag.NewFlagSet("run", flag.ContinueOnError)
 	only := fs.String("site", "", "test this site only")
@@ -88,39 +99,58 @@ func run(args []string) error {
 		return errors.New("-n must be at least 1")
 	}
 
-	var sites map[string]site
 	var rec recipe
-	dir := filepath.Join("tools", tool)
+	if err := readJSON(filepath.Join("tools", tool, "recipe.json"), &rec); err != nil {
+		return err
+	}
+	ids := slices.Sorted(maps.Keys(rec.Sites))
+	if *only != "" {
+		if rec.Sites[*only] == nil {
+			return fmt.Errorf("%s has no recipe for site %q", tool, *only)
+		}
+		ids = []string{*only}
+	}
+	results, err := series(tool, rec, ids, *n)
+	return errors.Join(err, save(results))
+}
+
+func save(results []result) error {
+	var errs []error
+	for _, r := range results {
+		errs = append(errs, writeJSON(filepath.Join("results", r.Tool, r.Version, r.Site+".json"), r))
+	}
+	return errors.Join(errs...)
+}
+
+// series tests a tool n times on each site, at the version in rec. It saves
+// nothing. A site we could not check gives an error and no result.
+func series(tool string, rec recipe, ids []string, n int) ([]result, error) {
+	var sites map[string]site
 	if err := readJSON("sites.json", &sites); err != nil {
-		return err
+		return nil, err
 	}
-	if err := readJSON(filepath.Join(dir, "recipe.json"), &rec); err != nil {
-		return err
-	}
-	if *only != "" && rec.Sites[*only] == nil {
-		return fmt.Errorf("%s has no recipe for site %q", tool, *only)
-	}
+	dir := filepath.Join("tools", tool)
 	for id, cmds := range rec.Sites {
 		if len(cmds) == 0 {
-			return fmt.Errorf("recipe %s: site %s has no command", tool, id)
+			return nil, fmt.Errorf("recipe %s: site %s has no command", tool, id)
 		}
 		for check := range cmds { // a check without facts would pass everything
 			if check != searchCheck && len(sites[id].Checks[check]) == 0 {
-				return fmt.Errorf("sites.json has no facts for %s, check %q", id, check)
+				return nil, fmt.Errorf("sites.json has no facts for %s, check %q", id, check)
 			}
 			if check == searchCheck && searchable[id].url == nil {
-				return fmt.Errorf("search results on %s cannot be confirmed", id)
+				return nil, fmt.Errorf("search results on %s cannot be confirmed", id)
 			}
 		}
 	}
 	if out, err := exec.Command("./sandbox.sh").CombinedOutput(); err != nil {
-		return fmt.Errorf("sandbox: %w\n%s", err, out)
+		return nil, fmt.Errorf("sandbox: %w\n%s", err, out)
 	}
 	image := "dis/" + tool + ":" + rec.Version
 	if docker(context.Background(), nil, "image", "inspect", image) != nil {
 		var log bytes.Buffer
 		if err := docker(context.Background(), &log, "build", "--build-arg", "VERSION="+rec.Version, "-t", image, dir); err != nil {
-			return fmt.Errorf("install failed, nothing was tested: %w\n%s", err, log.String())
+			return nil, fmt.Errorf("install failed, nothing was tested: %w\n%s", err, log.String())
 		}
 	}
 
@@ -128,32 +158,29 @@ func run(args []string) error {
 	var wg sync.WaitGroup
 	var mu sync.Mutex
 	var errs []error
-	for id := range rec.Sites {
-		if *only != "" && id != *only {
-			continue
-		}
+	var results []result
+	for _, id := range ids {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
 			r := result{Tool: tool, Version: rec.Version, Site: id, Date: time.Now().UTC().Format(time.RFC3339),
 				Checks: slices.Sorted(maps.Keys(rec.Sites[id]))}
-			for i := 0; i < *n; i++ {
+			for i := 0; i < n; i++ {
 				if i > 0 {
 					time.Sleep(pause)
 				}
-				r.Attempts = append(r.Attempts, try(image, tool, id, i+1, rec.Sites[id], sites[id].Checks))
+				r.Attempts = append(r.Attempts, try(image, tool+"-"+rec.Version, id, i+1, rec.Sites[id], sites[id].Checks))
 			}
 			r.Verdict = verdict(r.Attempts, slices.Contains(rec.Login, id), slices.Contains(rec.Unnamed, id))
 			if slices.ContainsFunc(r.Attempts, func(a attempt) bool { return a.Outcome == "unchecked" }) {
 				mu.Lock()
 				defer mu.Unlock()
-				errs = append(errs, fmt.Errorf("%s: some attempts could not be checked, nothing was saved", id))
+				errs = append(errs, fmt.Errorf("%s: some attempts could not be checked, so there is no result", id))
 				return
 			}
-			err := writeJSON(filepath.Join("results", tool, rec.Version, id+".json"), r)
 			mu.Lock()
 			defer mu.Unlock()
-			errs = append(errs, err)
+			results = append(results, r)
 			fmt.Printf("%-10s %-12s", id, r.Verdict)
 			for _, a := range r.Attempts {
 				fmt.Printf("  %s %.1fs", a.Outcome, a.Seconds)
@@ -162,10 +189,11 @@ func run(args []string) error {
 		}()
 	}
 	wg.Wait()
-	return errors.Join(errs...)
+	return results, errors.Join(errs...)
 }
 
-// try runs every check of a site once, each in a new container.
+// try runs every check of a site once, each in a new container. tool includes
+// the version, so testing an old one again does not overwrite the new one's logs.
 func try(image, tool, id string, n int, cmds map[string][]string, checks map[string][]string) attempt {
 	a := attempt{Outcome: "pass"}
 	start := time.Now()
