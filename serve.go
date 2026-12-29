@@ -107,7 +107,9 @@ func handler(stopped context.Context, running *sync.WaitGroup, run runner) http.
 			if left, err = line(in.Input, in.Tried); err == nil {
 				t, left, err = chain(ctx, run, left, in.Input,
 					func(tool, s string) { send(map[string]string{"tool": tool, "step": s}) },
-					func(tool, why string) { send(map[string]string{"tool": tool, "failed": why}) })
+					func(tool, why string) {
+						send(map[string]any{"tool": tool, "failed": why, "ran": why != errInstall.Error()})
+					})
 			}
 		} else {
 			t, err = run(ctx, in.Tool, in.Input, in.Site, func(s string) { send(map[string]string{"tool": in.Tool, "step": s}) })
@@ -123,7 +125,7 @@ func handler(stopped context.Context, running *sync.WaitGroup, run runner) http.
 		if text := []rune(t.Text); len(text) > maxShown {
 			t.Text = string(text[:maxShown]) + "\n\n[cut here, the full text is longer]"
 		}
-		send(map[string]any{"trial": t, "says": t.says(), "left": len(left)})
+		send(map[string]any{"trial": t, "says": t.says(), "problem": t.problem(), "left": len(left)})
 	})
 	return mux
 }

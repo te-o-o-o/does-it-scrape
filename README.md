@@ -125,7 +125,7 @@ Or without the page:
 ./does-it-scrape try all https://example.com                 # one after the other, until one gets the page
 ```
 
-One attempt, in the same sandbox, with the command we use for that site. You get everything the scraper printed, the time, the size, and what stood in the way when we recognise it. There is no verdict: we don't know your page, so you are the judge. Nothing is saved.
+One attempt, in the same sandbox, with the command we use for that site. You get everything the scraper printed, the time, the size, and what stood in the way when we recognise it. On the page, the scraper gets **Works** when something came back without any refusal we recognise, and **Blocked** otherwise, with the reason. We don't know your page, so check the text. Nothing is saved: these never change the published results.
 
 `try all`, or the box **If one fails, try the next** on the page, starts with the scrapers that work on that site in our tests, then goes by how many sites each one works on. It moves on after an error, a timeout, an empty answer or a refusal we recognise. A refusal we have never met looks like a success, so the page also has a button to try the next one.
 
