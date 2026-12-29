@@ -92,6 +92,15 @@ The first run starts the VM and builds the image, so it takes a while. Verdicts 
 
 Results depend on the day and the connection: read the logs before calling a tool broken.
 
+## Keep the results fresh
+
+```sh
+./does-it-scrape update          # test again what has a new release or results older than 7 days
+./does-it-scrape approve curl    # publish the changed verdicts, once you have read the logs
+```
+
+If every verdict stays the same, `update` publishes the new results, the version and the page by itself. If one changes, it publishes nothing for that tool: it tests the old version again to find out whether the tool or the site changed, and keeps the results in `pending/` for you to approve. Delete the file there to refuse them.
+
 ## Add a scraper
 
 1. `tools/<name>/Dockerfile` installs it, following its own README.
