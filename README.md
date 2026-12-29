@@ -109,6 +109,17 @@ The first run starts the VM and builds the image, so it takes a while. Verdicts 
 
 Results depend on the day and the connection: read the logs before calling a tool broken.
 
+## Try your own link
+
+```sh
+./does-it-scrape try scrapling https://example.com           # any public page
+./does-it-scrape try last30days "web scraping" -site github  # this one searches a topic
+```
+
+One attempt, in the same sandbox, with the command we use for that site. You get everything the scraper printed, the time, the size, and what stood in the way when we recognise it. There is no verdict: we don't know your page, so you are the judge. Nothing is saved.
+
+Use public links only: some scrapers send them to an outside service, like agent-reach with Jina Reader.
+
 ## Keep the results fresh
 
 ```sh
