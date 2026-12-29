@@ -26,6 +26,10 @@ A page can answer "200 OK" and contain only a captcha. That is why we look for f
 
 If the installation fails, or if we cannot check an answer, we publish nothing.
 
+## When we test again
+
+We test a tool again when it has a new release, or when its results are more than 7 days old. If a verdict changes with a new release, we test the old version again on the same day: if it now gets the same verdict, the site or the connection changed, not the tool. A person reads the logs before a changed verdict is published.
+
 ## How each tool reads pages
 
 - **curl**: one HTTP request, no browser. It is our yardstick: if curl gets the page, the site is easy.

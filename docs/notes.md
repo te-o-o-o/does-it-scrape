@@ -17,6 +17,10 @@ Verified on macOS (Apple silicon) only.
 - **agent-reach on TikTok answers `ok: true` with an empty text.** Two series, 0/5 each. A trial just before did bring back the caption, without the author. The five answers may all come from Jina's cache.
 - **last30days is not tested on X and Amazon**: they need a key, a login or a paid service. Its TikTok search found no web search it could use for free: not published, like Reddit.
 - **The VM disk (20 GB) fills up with old image layers.** `docker image prune -f` after rebuilding.
+- **`update` reads the latest version from the redirect of `/releases/latest`**, not from the API: the 60 anonymous calls an hour are for the tests.
+- **`update` only tests sites that already have a result.** The first series on a site is run and read by hand, so last30days on Reddit and TikTok stays out.
+- **`update` keeps the old results** when the install fails, an answer cannot be checked or the control page fails: the problem may be ours. A failure with no known reason in `wall.go` waits for a review even if the verdict is the same.
+- **Amazon answers plain curl from time to time**: 2/5, 1/5, then 0/5 within minutes on 2026-12-29. A verdict that moves there is not always news.
 
 ## Results format
 
