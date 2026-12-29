@@ -21,6 +21,9 @@ Verified on macOS (Apple silicon) only.
 - **`update` only tests sites that already have a result.** The first series on a site is run and read by hand, so last30days on Reddit and TikTok stays out.
 - **`update` keeps the old results** when the install fails, an answer cannot be checked or the control page fails: the problem may be ours. A failure with no known reason in `wall.go` waits for a review even if the verdict is the same.
 - **Amazon answers plain curl from time to time**: 2/5, 1/5, then 0/5 within minutes on 2026-12-29. A verdict that moves there is not always news.
+- **`try` and the tests share the same code and commands.** A site without a command of its own gets the one for the control page.
+- **An address can be public and still point to the local network** (`192.168.1.1.nip.io`). Checking the link is only for a clear message, the firewall of the VM does the work. Checked on 2026-12-29 with the router and the VM's host: no answer, after 2 min 16 s.
+- **`serve` runs scrapers from the page, on 127.0.0.1 only.** Any site open in the browser can post to that port, so a request must carry our own `Origin`. One scraper at a time; closing the request removes its container.
 
 ## Results format
 

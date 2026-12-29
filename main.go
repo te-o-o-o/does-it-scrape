@@ -2,6 +2,8 @@
 // that they bring back the facts we already know are on the page.
 //
 //	does-it-scrape run <tool> [-site youtube] [-n 5]
+//	does-it-scrape try <tool> <url>  send a scraper to any page, once
+//	does-it-scrape serve             open the page with scrapers it can really run
 //	does-it-scrape update            test again what is new or older than a week
 //	does-it-scrape approve <tool>    publish the changed verdicts update kept aside
 //	does-it-scrape page              write index.html from the results
@@ -23,6 +25,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"syscall"
 	"time"
 )
@@ -79,9 +82,15 @@ func run(args []string) error {
 	if len(args) == 1 && args[0] == "update" {
 		return update()
 	}
+	if len(args) == 1 && args[0] == "serve" {
+		return serve()
+	}
+	if len(args) > 1 && args[0] == "try" {
+		return tryCommand(args[1:])
+	}
 	approving := len(args) == 2 && args[0] == "approve"
 	if !approving && (len(args) < 2 || args[0] != "run") {
-		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]\n       does-it-scrape update\n       does-it-scrape approve <tool>\n       does-it-scrape page")
+		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]\n       does-it-scrape try <tool> <url or topic> [-site name]\n       does-it-scrape serve\n       does-it-scrape update\n       does-it-scrape approve <tool>\n       does-it-scrape page")
 	}
 	tool := args[1]
 	if !toolName.MatchString(tool) {
@@ -130,7 +139,6 @@ func series(tool string, rec recipe, ids []string, n int) ([]result, error) {
 	if err := readJSON("sites.json", &sites); err != nil {
 		return nil, err
 	}
-	dir := filepath.Join("tools", tool)
 	for id, cmds := range rec.Sites {
 		if len(cmds) == 0 {
 			return nil, fmt.Errorf("recipe %s: site %s has no command", tool, id)
@@ -144,25 +152,11 @@ func series(tool string, rec recipe, ids []string, n int) ([]result, error) {
 			}
 		}
 	}
-	if out, err := exec.Command("./sandbox.sh").CombinedOutput(); err != nil {
-		return nil, fmt.Errorf("sandbox: %w\n%s", err, out)
-	}
-	vm, err := vmDir()
-	if err != nil {
-		return nil, err
-	}
-	unlock, err := lock(vm, syscall.LOCK_SH) // waits for a cleanup to finish
+	image, unlock, err := prepare(context.Background(), tool, rec.Version, func(string) {})
 	if err != nil {
 		return nil, err
 	}
 	defer unlock()
-	image := imageName(tool, rec.Version)
-	if docker(context.Background(), nil, "image", "inspect", image) != nil {
-		var log bytes.Buffer
-		if err := docker(context.Background(), &log, "build", "--build-arg", "VERSION="+rec.Version, "-t", image, dir); err != nil {
-			return nil, fmt.Errorf("install failed, nothing was tested: %w\n%s", err, log.String())
-		}
-	}
 
 	// Sites are independent, so they run side by side; attempts on one site never do.
 	var wg sync.WaitGroup
@@ -179,7 +173,7 @@ func series(tool string, rec recipe, ids []string, n int) ([]result, error) {
 				if i > 0 {
 					time.Sleep(pause)
 				}
-				r.Attempts = append(r.Attempts, try(image, tool+"-"+rec.Version, id, i+1, rec.Sites[id], sites[id].Checks))
+				r.Attempts = append(r.Attempts, try(context.Background(), image, id, rec.Sites[id], sites[id].Checks, writeLog(tool+"-"+rec.Version, id, i+1)))
 			}
 			r.Verdict = verdict(r.Attempts, slices.Contains(rec.Login, id), slices.Contains(rec.Unnamed, id))
 			if slices.ContainsFunc(r.Attempts, func(a attempt) bool { return a.Outcome == "unchecked" }) {
@@ -202,26 +196,65 @@ func series(tool string, rec recipe, ids []string, n int) ([]result, error) {
 	return results, errors.Join(errs...)
 }
 
-// try runs every check of a site once, each in a new container. tool includes
-// the version, so testing an old one again does not overwrite the new one's logs.
-func try(image, tool, id string, n int, cmds map[string][]string, checks map[string][]string) attempt {
+// prepare starts the VM and installs the tool if needed. It tells step which
+// slow part begins. No cleanup can start before unlock is called.
+func prepare(ctx context.Context, tool, version string, step func(string)) (image string, unlock func(), err error) {
+	step("starting")
+	// Not tied to ctx: stopping Colima halfway could leave a broken VM.
+	if out, err := exec.Command("./sandbox.sh").CombinedOutput(); err != nil {
+		return "", nil, fmt.Errorf("sandbox: %w\n%s", err, out)
+	}
+	vm, err := vmDir()
+	if err != nil {
+		return "", nil, err
+	}
+	unlock, err = lock(vm, syscall.LOCK_SH) // waits for a cleanup to finish
+	if err != nil {
+		return "", nil, err
+	}
+	image = imageName(tool, version)
+	if docker(ctx, nil, "image", "inspect", image) != nil {
+		step("installing")
+		var log bytes.Buffer
+		if err := docker(ctx, &log, "build", "--build-arg", "VERSION="+version, "-t", image, filepath.Join("tools", tool)); err != nil {
+			unlock()
+			return "", nil, fmt.Errorf("install failed, nothing was tested: %w\n%s", err, log.String())
+		}
+	}
+	return image, unlock, nil
+}
+
+// writeLog keeps the raw output on this machine (gitignored): it holds the
+// site's content. tool includes the version, so testing an old one again does
+// not overwrite the new one's logs.
+func writeLog(tool, id string, n int) func(string, []byte) {
+	return func(check string, out []byte) {
+		_ = os.MkdirAll("logs", 0o755)
+		_ = os.WriteFile(filepath.Join("logs", fmt.Sprintf("%s-%s-%s-%d.log", tool, id, check, n)), out, 0o600)
+	}
+}
+
+// containers numbers the containers of this process.
+var containers atomic.Int64
+
+// try runs every check of a site once, each in a new container, and hands the
+// raw outputs to keep.
+func try(ctx context.Context, image, id string, cmds, checks map[string][]string, keep func(check string, out []byte)) attempt {
 	a := attempt{Outcome: "pass"}
 	start := time.Now()
-	for check, cmd := range cmds {
-		ctx, cancel := context.WithTimeout(context.Background(), checkTimeout)
-		name := fmt.Sprintf("dis-%s-%s-%s-%d-%d", tool, id, check, n, os.Getpid())
+	for _, check := range slices.Sorted(maps.Keys(cmds)) {
+		ctx, cancel := context.WithTimeout(ctx, checkTimeout)
+		name := fmt.Sprintf("dis-%d-%d", os.Getpid(), containers.Add(1))
 		var out bytes.Buffer
 		err := docker(ctx, &out, append([]string{"run", "--rm", "--name", name,
 			"--cap-drop", "ALL", "--security-opt", "no-new-privileges",
-			"--memory", "2g", "--pids-limit", "256", image}, cmd...)...)
+			"--memory", "2g", "--pids-limit", "256", image}, cmds[check]...)...)
 		timedOut := ctx.Err() != nil
 		cancel()
 		if timedOut { // killing the docker client leaves the container running
 			_ = docker(context.Background(), nil, "rm", "-f", name)
 		}
-		// Raw output stays on this machine (gitignored): it holds the site's content.
-		_ = os.MkdirAll("logs", 0o755)
-		_ = os.WriteFile(filepath.Join("logs", fmt.Sprintf("%s-%s-%s-%d.log", tool, id, check, n)), out.Bytes(), 0o600)
+		keep(check, out.Bytes())
 
 		var missing []string
 		if check == searchCheck {
