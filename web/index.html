@@ -74,15 +74,39 @@ footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
 .line button{width:146px;text-align:center;padding:0;border:1px solid var(--wire);transition:border-color .3s,background .3s} .line button:hover{border-color:var(--text);background:var(--well)} #linkError{color:#b3271a} .address pre{height:82px;overflow:auto;margin-top:14px} #cmd b{font-weight:600;color:var(--mark);background:var(--hot);box-shadow:0 0 0 2px var(--hot);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .bench :is(.doors,.answer,.address,#rigKanji){animation:rise .7s cubic-bezier(.16,1,.3,1) .35s backwards;transition:opacity .22s} .bench .address{animation-delay:.5s} .bench.out :is(.doors,.answer,.address,#rigKanji,.shut){opacity:0}
 .address small{display:block;margin-top:10px;font-size:13px;color:var(--muted)} .address a{color:var(--text);text-underline-offset:3px}
-.bench{--ground:#dde6e2;--well:#cdd9d4;--line:#b7c6c0;--wire:#7d9690;--text:#10201d;--muted:#48605b;--hot:#10201d;--mark:#9fc29a;--pass:#008556;--flaky:#b85000;--fail:#e02412;--login:#1b5cff;--blocked:#c4169c} #open{border-color:var(--coat)} /* Served on your own computer, the bench runs the scraper: the text it prints has its place from the start. */
-.address small button{min-height:0;padding:0;border:0;background:none;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer} .address #output{height:clamp(120px,20vh,280px)} #output:empty::before{content:attr(data-empty);color:var(--muted)} .running .door{cursor:default} .chain{display:flex;margin-bottom:4px;align-items:center;gap:8px;order:1;color:var(--text);cursor:pointer} .chain[hidden]{display:none} .chain input{width:16px;height:16px;margin:0;accent-color:var(--hot)} .running .chain{opacity:.5;cursor:default} .answer dl.states{grid-template-columns:100px 1fr} .states dd{color:var(--v,var(--muted))} .bench .answer button{margin-top:16px;padding:8px 14px;border:1px solid var(--hot)}
+.bench,html:not(.trying) #own{--ground:#dde6e2;--well:#cdd9d4;--line:#b7c6c0;--wire:#7d9690;--text:#10201d;--muted:#48605b;--hot:#10201d;--mark:#9fc29a;--pass:#008556;--flaky:#b85000;--fail:#e02412;--login:#1b5cff;--blocked:#c4169c} #open{border-color:var(--coat)}
+.address small button{min-height:0;padding:0;border:0;background:none;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* What the visitor chooses and does is printed like a terminal: pale green on ink. The plates are shadows, so they push nothing. */
 .bench h2{color:var(--hot);font-weight:400} .bench .door[aria-pressed=true]{color:var(--hot)} .bench .door[aria-pressed=true] span{background:var(--hot);box-shadow:0 0 0 4px var(--hot);color:var(--mark);-webkit-text-stroke:.4px} .bench .line input:focus{border-color:var(--hot)} .bench .line button{border-color:var(--hot);background:var(--hot);color:var(--mark);font-weight:500} .bench .line button:hover{background:var(--mark);color:var(--hot)} .bench ::selection{background:var(--hot);color:var(--mark)}
-@media(min-width:1081px){.top{position:relative;padding-bottom:10px} .brand{position:absolute;left:32px;top:20px} .stage{margin-top:18px}} /* the name shares the line of the title */
+@media(min-width:1000px){.top{position:relative;padding-bottom:10px} .brand{position:absolute;left:32px;top:20px} .stage{margin-top:18px}} /* the name shares the line of the title */
 @media(max-width:1080px){.around{gap:0 44px}}
-@media(max-width:820px){.wrap{padding-inline:16px} .top{text-align:left;justify-items:start} .tools{justify-content:flex-start;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:14px 16px 6px;max-width:100vw} .pick{width:auto;flex:1 0 98px} .pick b{white-space:nowrap} .score{width:88%} .tool{position:static;margin:0;width:auto;text-align:left;padding:18px 0 14px 78px} .sites{margin-left:44px} .site .tag{justify-content:flex-start} .site.site{gap:10px;transform:none!important;position:relative;left:auto!important;top:auto!important;width:100%;flex-direction:row;text-align:left} .site .tag.tag{flex-direction:row} .site .tag.tag path{transform-origin:2.5px 6px} tbody th{white-space:nowrap!important} th svg{margin-right:7px!important}
+@media(max-width:899px){.wrap{padding-inline:16px} .top{text-align:left;justify-items:start} .tools{justify-content:flex-start;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:14px 16px 6px;max-width:100vw} .pick{width:auto;flex:1 0 98px} .pick b{white-space:nowrap} .score{width:88%} .tool{position:static;margin:0;width:auto;text-align:left;padding:18px 0 14px 78px} .sites{margin-left:44px} .site .tag{justify-content:flex-start} .site.site{gap:10px;transform:none!important;position:relative;left:auto!important;top:auto!important;width:100%;flex-direction:row;text-align:left} .site .tag.tag{flex-direction:row} .site .tag.tag path{transform-origin:2.5px 6px} tbody th{white-space:nowrap!important} th svg{margin-right:7px!important}
 .result{justify-content:flex-start} #summary{width:100%} .how{columns:1} .around{grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:56px 24px 40px} .orb{width:190px;justify-self:center;order:-1} .about{display:contents} .about h2{margin:0} .about>p{margin:-24px 0 0} #evidence{order:1} .shots{order:2;width:auto;gap:16px} .shut{top:10px;right:10px} th,td{padding-right:8px;white-space:normal;font-size:14px}}
-@media(max-width:820px){#rigKanji{font-size:15px;left:-18px} .bench .around{row-gap:22px;padding:56px 24px 40px;grid-template-rows:none} .doors{order:0;justify-self:stretch;text-align:left} .doors ul{display:flex;flex-wrap:wrap;gap:4px 18px} .door{width:auto;min-height:44px;flex-direction:row-reverse} .address{order:1} .address pre{height:142px} .answer{order:2;width:auto;margin:0;min-height:210px} .line input{font-size:16px}}
+@media(max-width:899px){#rigKanji{font-size:15px;left:-18px} .bench .around{row-gap:22px;padding:56px 24px 40px;grid-template-rows:none} .doors{order:0;justify-self:stretch;text-align:left} .doors ul{display:flex;flex-wrap:wrap;gap:4px 18px} .door{width:auto;min-height:44px;flex-direction:row-reverse} .address{order:1} .address pre{height:142px} .answer{order:2;width:auto;margin:0;min-height:210px} .line input{font-size:16px}}
+/* Three groups: the question, the scrapers, the stage. Space separates them, and the row is as wide as the title. */
+@media(min-width:1081px){.tools{gap:55px}}
+@media(min-width:1081px) and (min-height:860px){.tools{padding-top:26px} .stage{margin-top:44px}}
+/* On the local server the visitor's own link comes first. The field wears the colours of the bench: what you give is
+   pale, what the page shows is dark. While a scraper runs it goes dark too, so the stage leads. */
+#own{display:flex;align-items:stretch;width:min(100%,900px);min-height:50px;margin:8px 0 6px;border:1px solid var(--wire);text-align:left;color:var(--text)} html:not(.trying) #own{background:var(--ground);border-color:var(--ground)} #own,#own>button{transition:background .5s,color .5s,border-color .5s} #own:has(#ownLink:focus-visible){outline:1.5px solid var(--coat);outline-offset:3px}
+#ownLink{flex:1;min-width:0;padding:0 16px;border:0;background:none;color:var(--text);font:400 17px var(--font);outline:0;text-overflow:ellipsis} #ownLink::placeholder{color:var(--muted);opacity:1} .trying #ownLink{color:var(--muted)} html:not(.trying) #ownLink::selection{background:var(--hot);color:var(--mark)} #ownBad{align-self:center;padding-right:14px;font-size:13px;color:#b3271a} #ownBad:empty{display:none}
+#own fieldset{display:flex;align-items:center;gap:18px;margin:0;padding:0 18px;border:0;min-width:0} #own fieldset label{position:relative;padding:4px 0;color:var(--muted);white-space:nowrap;cursor:pointer;transition:color .3s} #own fieldset label:hover,#own label:has(:checked){color:var(--text)} #own label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer} #own label::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:var(--pass);scale:0 1;transform-origin:0 0;transition:scale .4s cubic-bezier(.16,1,.3,1)} #own label:has(:checked)::after{scale:1 1} #own label:has(:focus-visible){outline:1.5px solid var(--text);outline-offset:4px} #own :disabled :is(label,input,select){cursor:default}
+#own select{height:32px;padding:0 6px;border:1px solid var(--wire);border-radius:0;background:var(--ground);color:var(--text);font:inherit;opacity:1} #own select[hidden]{display:none}
+#own>button{flex:none;width:96px;text-align:center;font-weight:500;border-left:1px solid var(--wire)} html:not(.trying) #own>button{background:var(--hot);color:var(--mark)} html:not(.trying) #own>button:hover{background:var(--mark);color:var(--hot)} .trying #own>button:hover{background:var(--well)}
+.live .result{padding-top:14px} .turns #open,.trying #replay{display:none} .live :is(#sites,#tool){transition:opacity .3s,visibility .3s} .turns :is(#sites,#tool,#ball){opacity:0;visibility:hidden}
+/* The portraits line up on one wire, in the order they are sent. Alone, the chosen one stays in its place and the others step back. */
+.turns .tools{gap:64px;padding-bottom:9px} .turns .pick{position:relative;align-content:start} .turns .pick.off,.turns :is(.stars,.score){display:none} .turns .pick:is(.pass,.blocked) .face{color:var(--v)} .turns .pick:is(.pass,.blocked) svg{opacity:.9} .turns .pick:is(.pass,.blocked) b{color:var(--text)}
+.pick .is{font-size:13px;line-height:1.4;color:var(--v,inherit);font-variant-numeric:tabular-nums} .pick .why{position:absolute;top:100%;left:-28px;right:-28px;text-align:center;font-size:13px;line-height:1.35;color:var(--muted);text-wrap:balance}
+.turns .pick:not(.first)::before,.turns .pick:not(.first)::after{content:"";position:absolute;top:36px;left:-88px;width:112px;height:1px;background:var(--line)} .turns .pick:not(.first)::after{background:var(--wire);scale:0 1;transform-origin:0 0;transition:scale .5s cubic-bezier(.16,1,.3,1)} .turns .pick.met::after{scale:1 1}
+.solo.turns .tools{gap:28px;padding-bottom:0} .solo .pick.pick.off{display:grid;opacity:.3} .solo .off .stars{display:block} .solo .off .score{display:flex} .solo .pick.pick::before,.solo .pick.pick::after{display:none}
+/* On the stage: the scraper, the site, then what came back. */
+#mine{position:absolute;inset:0;display:none} .turns #mine{display:block} #mine>*{animation:rise .7s cubic-bezier(.16,1,.3,1) .45s backwards} .calm #mine>*{animation:none}
+.end{position:absolute;width:220px;margin-left:-110px;text-align:center} .end b{display:block;font-weight:500;font-size:17px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.haul{position:absolute;left:57%;right:0;top:40px;bottom:26px;display:flex;flex-direction:column;justify-content:center} .haul p{color:var(--muted);max-width:46ch} .haul>p b{display:block;font-weight:500;font-size:19px;line-height:1.35;color:var(--text);margin-bottom:4px} .haul header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums} .haul header p{font-size:13px;line-height:1.4} .haul header b{display:block;font-weight:400;font-size:15px;color:var(--text)} .haul button{flex:none;padding:6px 14px;border:1px solid var(--wire);transition:border-color .3s,background .3s} .haul button:hover{border-color:var(--text);background:var(--well)} .haul pre{flex:1;min-height:0;margin:0;padding:14px 0;overflow:auto;background:none;scrollbar-width:thin}
+@media(min-width:1081px){.solo.turns .tools{gap:55px}}
+@media(max-width:1080px){.turns .tools{gap:28px} .turns .pick:not(.first)::before,.turns .pick:not(.first)::after{left:-52px;width:76px} .pick .why{left:-10px;right:-10px}}
+@media(min-width:900px) and (max-height:780px){.live .lead{display:none} #own{min-height:46px;margin:2px 0} .live .result{padding-top:8px}}
+@media(max-width:899px){#own{flex-wrap:wrap} #ownLink{flex:1 0 100%;height:48px;font-size:16px} #ownBad{flex:1 0 100%;padding:0 16px 8px} #own fieldset{flex:1;flex-wrap:wrap;gap:0 18px;min-height:46px;padding:4px 16px;border-top:1px solid var(--line)} .turns .tools,.solo.turns .tools{gap:10px} .turns:not(.solo) .pick{flex:1 1 0;min-width:0} .turns .pick b{font-size:14px} .pick .why{position:static;font-size:12px;margin-top:3px;overflow-wrap:anywhere} .turns .pick:not(.first)::before,.turns .pick:not(.first)::after{display:none} .turns .stage{height:560px!important} .turns #sites{display:none} .end{width:150px;margin-left:-75px} .haul{left:0;top:196px;bottom:0;justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -154,7 +178,7 @@ function weave(dt) {
   const share = state.reduce((n, s, i) => n + (verdict(tool, SITES[i]) === 'pass' ? s.tries.filter(t => t).length / tries(tool, SITES[i]).length : 0), 0) / SITES.length; woven = calm ? share : woven + (share - woven) * Math.min(1, dt / 700);
   const pick = $('tools').children[TOOLS.indexOf(tool)]; knit(pick.querySelector('svg'), woven); pick.classList.toggle('busy', !state.every(s => s.v));
 }
-function choose(t) { const from = $('tools').children[TOOLS.indexOf(tool)].offsetLeft, moved = t !== tool; if (moved) { spun = performance.now(); way = way.map(() => Math.random() < .5 ? -1 : 1); } tool = t; render(); play(); const b = $('tools').children[TOOLS.indexOf(t)]; b.focus(); if (moved && !calm) aimFrom(b, from - b.offsetLeft); }
+function choose(t) { leave(true); const from = $('tools').children[TOOLS.indexOf(tool)].offsetLeft, moved = t !== tool; if (moved) { spun = performance.now(); way = way.map(() => Math.random() < .5 ? -1 : 1); } tool = t; render(); play(); chosen(); const b = $('tools').children[TOOLS.indexOf(t)]; b.focus(); if (moved && !calm) aimFrom(b, from - b.offsetLeft); }
 /* The cursor travels: its leading side leaves first, the other catches up, then it closes in. Insets, not a scale, so the corners never distort. */
 function aimFrom(b, d) {
   const lead = d < 0 ? 'right' : 'left', tail = d < 0 ? 'left' : 'right', way = {left: 1, right: -1}, box = (l, t, y) => ({[lead]: l * way[lead] + 'px', [tail]: t * way[tail] + 'px', top: y + 'px', bottom: y + 'px', opacity: 1});
@@ -231,36 +255,29 @@ function play() {
 }
 
 /* ---- Layout: two arcs around the scraper, a second pair of arcs when a side holds more than seven sites. ---- */
-const narrow = () => innerWidth <= 820, main = $('fx').getContext('2d'), front = $('deep').getContext('2d');
+const narrow = () => innerWidth <= 899, main = $('fx').getContext('2d'), front = $('deep').getContext('2d');
 const measure = pts => { let len = 0; const at = pts.map((p, i) => len += i ? Math.hypot(p[0] - pts[i-1][0], p[1] - pts[i-1][1]) : 0); return {pts, at, len}; };
 function at({pts, at: d, len}, k) { const v = Math.max(0, Math.min(1, k)) * len; let i = 1; while (i < d.length - 1 && d[i] < v) i++; const f = (v - d[i-1]) / (d[i] - d[i-1] || 1); return [mix(pts[i-1][0], pts[i][0], f), mix(pts[i-1][1], pts[i][1], f)]; }
-/* A loose constellation, like a notes graph. Sites are dropped at random (fixed seed, so a given width always gives the
-   same picture), then nudged until no name overlaps and no wire runs over another site. */
 // Where the wire meets the outer ring.
 const breach = ([x, y], r, cx, cy) => { const g = Math.atan2(cy - y, cx - x); return {g, e: [x + Math.cos(g) * r, y + Math.sin(g) * r], flip: Math.sin(g) > .1}; }; // flip: the wire arrives from below, so the name goes on top
-function scatter(half, tall, W, H, R) { // half: half the width of each name; tall: height of the text
-  const n = half.length;
-  let seed = 7; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const cx = W / 2, cy = H / 2 - 34, down = R + 11 + tall, near = R + 11, ax = Math.min(W / 2 - 76, 250 + n * 24), lim = p => [Math.max(cx - ax, Math.min(cx + ax, p[0])), Math.max(down - 4, Math.min(H - down, p[1]))], box = p => breach(p, R, cx, cy).flip ? [p[1] - down, p[1] + near] : [p[1] - near, p[1] + down];
-  const hits = (p, x0, y0, x1, y1) => { let a = 0, b = 1; for (const [o, d, l, h] of [[cx, p[0] - cx, x0, x1], [cy, p[1] - cy, y0, y1]]) { if (Math.abs(d) < 1e-6) { if (o < l || o > h) return 0; continue; } const u = (l - o) / d, v = (h - o) / d; a = Math.max(a, Math.min(u, v)); b = Math.min(b, Math.max(u, v)); } return Math.max(0, b - a) && 1 + (b - a); };
-  const wire = (p, q, b, hw) => hits(breach(p, R + 3, cx, cy).e, q[0] - hw, b[0], q[0] + hw, b[1]), want = Array.from({length: n}, () => mix(.5, 1, rnd()));
-  const pts = want.map((w, i) => { const a = i * 2.39996 + rnd(); return lim([cx + Math.cos(a) * ax * w, cy + Math.sin(a) * H / 2 * w]); });
-  const cost = (i, p) => {
-    let c = (Math.hypot((p[0] - cx) / ax, (p[1] - cy) / (H / 2)) - want[i]) ** 2 * 3 + hits(breach(p, R + 3, cx, cy).e, cx - 100, cy + 74, cx + 100, cy + 160) * 30;
-    const dx = Math.abs(p[0] - cx), dy = p[1] - cy; c += Math.max(0, 1 - dx / (half[i] + 105)) * (dy > 0 ? Math.max(0, 1 - dy / (170 + near)) : Math.max(0, 1 + dy / (72 + near))) * 60; const mine = box(p);
-    for (let j = 0; j < n; j++) if (j !== i) { const q = pts[j], u = p[0] - q[0], v = p[1] - q[1], ox = half[i] + half[j] - Math.abs(u), b = box(q), oy = Math.min(mine[1], b[1]) - Math.max(mine[0], b[0]); if (ox > 0 && oy > 0) c += 4 + Math.min(ox, oy) * .3; c += (wire(p, q, b, half[j]) + wire(q, p, mine, half[i])) * 20 + 5000 / (u * u + v * v + 900); }
-    return c;
-  };
-  for (let k = 0, N = n * 1200; k < N; k++) { const i = k % n, h = 1 - k / N, q = lim(rnd() < .08 ? [cx + (rnd() * 2 - 1) * ax, rnd() * H] : [pts[i][0] + (rnd() - .5) * 260 * h, pts[i][1] + (rnd() - .5) * 200 * h]), d = cost(i, q) - cost(i, pts[i]); if (d < 0 || rnd() < Math.exp(-d / (4 * h * h + 1e-4))) pts[i] = q; }
-  return pts;
+/* One loose ring around the scraper, in the order of the sites, clockwise from the top right. The places are the same on
+   every screen and only stretch with it. Each one is a little off, always by the same amount: even, but never symmetric.
+   ponytail: one ring holds about ten sites. Past that the names touch, and it takes a second ring. */
+function settle(n, W, H, R) {
+  const cx = W / 2, cy = H / 2 - 34, edge = R + 55, ax = Math.min(W / 2 - 76, 250 + n * 24), right = Math.ceil(n / 2), off = (i, k) => Math.sin(i * 12.9898 + k * 78.233) * 43758.5453 % 1; // off: -1 to 1
+  return Array.from({length: n}, (_, i) => {
+    const east = i < right, m = east ? right : n - right, j = east ? i : n - 1 - i, s = (j + .5) / m * 2 - 1 + (east ? .05 : -.05), a = Math.min(1, Math.abs(s) / .7), top = s < 0; // s: from the top (-1) to the bottom (1) of its side
+    const x = Math.max(178, ax * (1 - .55 * a ** 1.7) + off(i, 1) * 20 - 14), y = Math.abs(s) < .12 ? 0 : mix(top ? .66 : .36, 1, Math.max(0, (a - .33) / .67)) * (a < 1 ? 1 - Math.abs(off(i, 2)) * .1 : 1);
+    return [cx + (east ? x : -x), top ? cy - (cy - edge + 4) * y : cy + (H - edge - cy) * y];
+  });
 }
 /* "locked", in the title, is decoded by the test: its green share is the share of the sites that opened, the same count as
    the portraits. While the test runs, a letter still closed shows a lock's kanji now and then. Afterwards a stray one comes back on any letter, every few seconds. */
 const CODES = '施錠解拒否認証'; $('word').replaceChildren(...[...'locked'].map(c => el('i', '', c)));
 let held = 0, heldAt = 0;
 function write(now) {
-  const dt = Math.min(50, Math.max(0, now - heldAt)); heldAt = now; weave(dt);
-  const share = state.reduce((n, s, i) => n + s.tries.filter(t => t?.code === 'pass').length / (tries(tool, SITES[i]).length || 1), 0) / SITES.length; held += (share - held) * Math.min(1, dt / 260); if (calm || Math.abs(share - held) < .002) held = share;
+  const dt = Math.min(50, Math.max(0, now - heldAt)); heldAt = now; if (!own) weave(dt);
+  const share = own ? +(own.s?.v === 'pass') : state.reduce((n, s, i) => n + s.tries.filter(t => t?.code === 'pass').length / (tries(tool, SITES[i]).length || 1), 0) / SITES.length; held += (share - held) * Math.min(1, dt / 260); if (calm || Math.abs(share - held) < .002) held = share;
   const box = $('word'), last = Math.max(-1e9, ...state.map(s => s.last && s.last.code !== 'pass' ? s.last.at : -1e9)), jolt = calm ? 0 : fade(now, last, 90), busy = !calm && !state.every(s => s.v); box.style.translate = jolt > .02 ? `${(Math.sin(now * .09) * jolt * 2).toFixed(2)}px` : '';
   [...box.children].forEach((b, i) => {
     const on = i < Math.round(held * 6); b.classList.toggle('on', on); if (b.run !== began) { b.run = began; b.next = began + 150 + i * 70; } // each run starts with one pass over the word, but the l is too narrow for a kanji
@@ -275,7 +292,7 @@ function layout() {
   $('sites').style.setProperty('--d', R * 2 + 4 + 'px');
   if (slim) stage.style.height = 'auto'; else {
     stage.style.height = H + 'px'; heart = {x: W / 2, y: H / 2 - 34, r: 44}; $('tool').style.top = heart.y + 82 + 'px';
-    const key = [n, W, H].join(); if (key !== planned) { planned = key; plan = scatter(SITES.map(() => 70), 44, W, H, R); }
+    const key = [n, W, H].join(); if (key !== planned) { planned = key; plan = settle(n, W, H, R); }
     [...$('sites').children].forEach((b, i) => { b.style.left = plan[i][0] - 66 + 'px'; const up = breach(plan[i], R, heart.x, heart.y).flip; b.classList.toggle('up', up); b.style.top = up ? 'auto' : plan[i][1] - R - 2 + 'px'; b.style.bottom = up ? H - plan[i][1] - R - 2 + 'px' : 'auto'; });
   }
   const o = stage.getBoundingClientRect(); size = [o.width, o.height]; if (slim) heart = {x: 32, y: 46, r: 24};
@@ -285,6 +302,7 @@ function layout() {
   $('ball').style.cssText = `left:${heart.x}px;top:${heart.y}px;width:${heart.r * 2.6}px;height:${heart.r * 2.6}px`;
   if (lab) { const m = $('rig'); m.width = m.clientWidth * d; m.height = m.clientHeight * d; rig.setTransform(d, 0, 0, d, 0, 0); }
   if (deep) { const m = $('deep'); m.width = m.clientWidth * d; m.height = m.clientHeight * d; front.setTransform(d, 0, 0, d, 0, 0); }
+  if (own) place();
 }
 
 /* Every site floats a few pixels around its place, each at its own slow pace, and its name and wire follow. */
@@ -345,8 +363,8 @@ function sheet(now) { // a sheet of points, invisible until a wave crosses it
    Drawn with that side on the left, then turned to face the scraper. */
 const cell = (n, d) => { const p = ball(n); return {p, links: mesh(p, d), rank: p.map((q, i) => [q[0] + (i * 37 % 11) * .03, i]).sort((a, b) => a[0] - b[0]).reduce((r, [, i], k) => (r[i] = k / n, r), [])}; };
 const CELL = cell(84, .46), RINGS = 5;
-function lock(now, i, X, Y, R, rot, big) {
-  const s = state[i], T = calm ? 3 : now / 1000, runs = tries(tool, SITES[i]).length, l = life(s), hue = s.v ? C[s.v] : C.text, none = s.v === 'none', shut = s.v === 'fail' || s.v === 'login' || s.v === 'blocked', u = R / 74; // u: size against the first drawing
+function lock(now, i, X, Y, R, rot, big, s = state[i], runs = tries(tool, SITES[i]).length, path = PATH[SITES[i].id]) {
+  const T = calm ? 3 : now / 1000, l = life(s), hue = s.v ? C[s.v] : C.text, none = s.v === 'none', shut = s.v === 'fail' || s.v === 'login' || s.v === 'blocked', u = R / 74; // u: size against the first drawing
   const k = s.v ? ease(now, s.at, 1100) : 0, open = s.v === 'pass' ? k : 0, enter = calm ? 1 : ease(now, began + i * 40, 1100), last = s.last, breath = (s.v === 'pass' ? B : inhale((phase + i * .23) % 1)) * l;
   const jolt = last && last.code !== 'pass' && !calm ? fade(now, last.at, 130) : 0, x = Math.sin(now * .09) * jolt * 5 * u;
   cx.save(); cx.translate(X, Y); cx.rotate(rot);
@@ -361,9 +379,9 @@ function lock(now, i, X, Y, R, rot, big) {
   }
   let own = 0; s.tries.forEach(t => { if (t.code === 'pass') own += ease(now, t.at + 80, 1300) / runs; });
   const r = R * mix(.52, .9, free) * mix(.8, 1, enter) * (1 + breath * .06 + open * .05), ry = l * Math.sin(T * .42 + i * 1.7) * .5 + lean[0] * .5, rx = l * Math.cos(T * .35 + i) * .35 + lean[1] * .5;
-  const come = big && !calm && !deep?.out ? arrival(now, r) : null, lit = CELL.rank.map(q => q < own - .002), pts = CELL.p.map((p, j) => { const beat = 1 + (lit[j] ? B * .07 * Math.sin(T * 3 + j) * l : 0) + jolt * Math.sin(j * 9) * .12, q = turn([p[0] * r * beat, p[1] * r * beat, p[2] * r * beat], rx, ry); return come ? come(q, j) : q; });
+  const come = big && !calm && deep && !deep.out ? arrival(now, r) : null, lit = CELL.rank.map(q => q < own - .002), pts = CELL.p.map((p, j) => { const beat = 1 + (lit[j] ? B * .07 * Math.sin(T * 3 + j) * l : 0) + jolt * Math.sin(j * 9) * .12, q = turn([p[0] * r * beat, p[1] * r * beat, p[2] * r * beat], rx, ry); return come ? come(q, j) : q; });
   net(pts, CELL.links, lit, hue, x, 0, mix(.85, 1.7, big), jolt > .15 ? C.fail : shut ? hue : C.wire, enter);
-  const logo = R * mix(.3, .17, big) * mix(.7, 1, free); disc(x, 0, logo * 1.55, C.ground, .86); cx.rotate(-rot); cx.translate(x - logo, -logo); cx.scale(logo / 12, logo / 12); cx.fillStyle = s.v === 'pass' || i === hover ? C.text : C.muted; cx.globalAlpha = enter; cx.fill(PATH[SITES[i].id]); cx.restore();
+  const logo = R * mix(.3, .17, big) * mix(.7, 1, free); disc(x, 0, logo * 1.55, C.ground, .86); cx.rotate(-rot); cx.translate(x - logo, -logo); cx.scale(logo / 12, logo / 12); cx.fillStyle = s.v === 'pass' || i === hover ? C.text : C.muted; cx.globalAlpha = enter; cx.fill(path); cx.restore();
 }
 /* The ball turns over itself in every direction when another scraper is chosen, and ends exactly where it started.
    The first attempts leave halfway through, so nobody waits for it. */
@@ -487,9 +505,28 @@ function plunge(now, T) {
   });
   orb(now, i, X, Y, R, mix(p.turn, p.turn > 0 ? Math.PI : -Math.PI, k), k, bands, Math.min(.6, glow)); specks(now, i, X, Y, R); cx = main;
 }
+/* Your own link on the stage, on the local server only: one scraper at work, one site. `leave` and `chosen` are set further down. */
+let own = null, chosen = () => {}, leave = () => {};
+const stamp = () => calm ? 0 : performance.now();
+function ends() { const W = size[0], slim = narrow(); return slim ? {a: [W * .22, 72], b: [W * .78, 72], r: 32, R: 40, text: null} : {a: [W * .14, size[1] / 2 - 30], b: [W * .42, size[1] / 2 - 30], r: 48, R: 62, text: W * .57 - 26}; }
+const place = () => { const {a, b, r, R} = ends(); $('who').style.cssText = `left:${a[0]}px;top:${a[1] + r + 28}px`; $('goal').style.cssText = `left:${b[0]}px;top:${b[1] + R + 14}px`; };
+function mine(now, T) {
+  const {a, b, r, R, text} = ends(), k = calm ? 1 : ease(now, own.at, 1000), s = own.s, h = {x: mix(heart.x, a[0], k), y: mix(heart.y, a[1], k), r: mix(heart.r, r, k)}, busy = own.busy, won = s.v === 'pass';
+  if (own.was && k < .8 && !narrow()) spots.forEach((p, i) => lock(now, i, p.x, p.y, p.r * (1 - k / .8), p.turn, 0, own.was[i])); // the tested sites shrink away
+  const gap = h.r + 19, P = measure([[h.x + gap, h.y], [b[0] - R - 5, b[1]]]), part = (f, g) => [at(P, f), at(P, g)], since = own.lost ? now - own.lost : 1e9, shut = s.v === 'blocked', g = calm ? 1 : ease(now, own.at + 500, 900);
+  if (won) { stroke(part(0, 1), C.pass, .8, .6); if (text && !calm) for (let j = 0; j < 3; j++) { const f = (T * .22 + j / 3) % 1; disc(mix(b[0] + R + 6, text, f), b[1], 1.2, C.text, Math.min(1, f * 6, (1 - f) * 5) * .85); } if (text) stroke([[b[0] + R + 6, b[1]], [mix(b[0] + R + 6, text, calm ? 1 : ease(now, s.at + 200, 900)), b[1]]], C.pass, .8, .6); }
+  else if (shut || since < 700) { stroke(part(0, .46), C[shut ? 'blocked' : 'fail'], .8, .7); stroke(part(.56, 1), C[shut ? 'blocked' : 'fail'], .7, .35, [2, 5]); const c = at(P, .46); disc(...c, 1.8, C[shut ? 'blocked' : 'fail'], 1); if (!calm) spark(...c, since, 3); }
+  else stroke(part(0, g), C.wire, .7, .8);
+  if (busy && !calm && since >= 700) { const f = ((now - own.go) % 1500) / TRAVEL, e = f * f * (3 - 2 * f); if (f > 0 && f < 1.05) for (let j = 0, prev = null; j < 12; j++) { const c = at(P, Math.min(1, Math.max(0, e - j * .02))); if (prev) stroke([prev, c], C.text, 1.1 * (1 - j / 13), .9 - j / 14); prev = c; } }
+  lock(now, -1, b[0], b[1], R * (calm ? 1 : ease(now, own.at + 350, 1000)) + .01, 0, .35, s, own.of, own.path);
+  const spin = tumble(now), hurt = fade(now, own.lost || -1e9, 260), q = h.r * (.95 + B * .07 - (spin ? spin.w * .08 : 0));
+  core(now, CORE.map((p, j) => { const w = q * (1 + Math.sin(p[0] * 3 + T * .8) * Math.sin(p[1] * 4 - T * .6) * .03 + hurt * Math.sin(j * 7) * .035); let v = p.map(c => c * w); if (spin) { const c = Math.cos(spin.z), d = Math.sin(spin.z); v = turn([v[0] * c - v[1] * d, v[0] * d + v[1] * c, v[2]], spin.x, spin.y); } return turn(v, .35 + lean[1] * .35, T * .09 + lean[0] * .45); }), C.coat, h, 1); disc(h.x, h.y, 1.8 + B * 1.2, C.coat);
+  for (let j = 0; j < 120; j++) { const w = j / 120 * TAU - Math.PI / 2, z = j % 5 ? 2 : 4, d = h.r + 12, on = won ? 1 : busy && !calm ? Math.max(0, 1 - ((T * .45 - j / 120) % 1 + 1) % 1 * 2.2) : 0; stroke([[h.x + Math.cos(w) * d, h.y + Math.sin(w) * d], [h.x + Math.cos(w) * (d + z), h.y + Math.sin(w) * (d + z)]], on > .02 ? C.coat : C.wire, .8, mix(.45, .8, on)); }
+}
+
 function draw(now) {
   if (!state.length || !spots.length) return; const slim = narrow(), T = calm ? 3 : now / 1000, h = heart; clock(now); if (!slim) drift(T); write(now);
-  cx = main; cx.clearRect(-innerWidth, 0, innerWidth * 3, size[1]); sheet(now);
+  cx = main; cx.clearRect(-innerWidth, 0, innerWidth * 3, size[1]); sheet(now); if (own) { mine(now, T); return; }
   const sway = (q, i, l) => slim ? 0 : Math.sin(q * Math.PI) * l * Math.sin(T * .5 + i * 2) * 1.6;
   let hurt = 0, kick = 0; for (const k of shots) if (now > k.start && now - k.start < 500) kick = Math.max(kick, fade(now, k.start, 140));
   spots.forEach((p, i) => {
@@ -520,13 +557,13 @@ const HOST = {youtube: /(^|\.)(youtube\.com|youtu\.be)$/, x: /(^|\.)(x|twitter)\
 const searches = t => !Object.values(t.commands).flat().some(c => HTTP.test(c)); // it takes a topic, never a link
 const quote = w => /[^\w@%+=:,./-]/.test(w) ? `'${w.replaceAll("'", `'\\''`)}'` : w;
 const ACTION = DATA.live ? 'Run' : 'Copy command', RUN = DATA.live ? 'Run it' : 'Run the command';
-let lab = null, job = null, trip = null, door = 0, benched = null, told = '', copied = -1e9;
+let lab = null, job = null, door = 0, benched = null, told = '', copied = -1e9;
 // The bench has its own colours, so it never looks like a site's close-up. The canvas borrows them while it draws the bench.
 const blend = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, '0')).join('');
 const KEYS = ['ground', 'wire', 'text', 'muted', 'pass', 'flaky', 'fail', 'login', 'blocked', 'hot'], skinned = {};
 for (const k of KEYS) skinned[k] = getComputedStyle($('bench')).getPropertyValue('--' + k).trim(); skinned.none = skinned.muted;
-function address() {
-  const v = $('link').value.trim(); if (!v || searches(tool)) return v || null;
+function address(v = $('link').value.trim(), topic = searches(tool)) {
+  if (!v || topic) return v || null;
   try { const u = new URL(/^[a-z]+:\/\//i.test(v) ? v : 'https://' + v); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : null; } catch { return null; }
 }
 function whose(link) { const h = new URL(link).hostname, i = SITES.findIndex(s => HOST[s.id]?.test(h) || LINK[s.id] && new URL(LINK[s.id]).hostname.replace('www.', '') === h.replace('www.', '')); return i < 0 ? SITES.length : i; }
@@ -542,22 +579,21 @@ const sign = (k, v) => { $('rigKanji').textContent = k; $('rigKanji').className 
 function say(v, mark, title, ...rest) { const h = el('h3', v); h.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="${mark}"/></svg>`), el('span', '', title)); $('answer').replaceChildren(h, ...rest); }
 /* What our own tests say about this link: a verdict for the page we test, never for another one. */
 function tell() {
-  const s = SITES[door], to = address(), ours = s && to === (searches(tool) ? TOPIC : LINK[s.id]), v = s ? verdict(tool, s) : 'none', key = [tool.name, door, !!to, ours].join(); if (key === told) return; told = key; if (DATA.live) $('output').textContent = '';
+  const s = SITES[door], to = address(), ours = s && to === (searches(tool) ? TOPIC : LINK[s.id]), v = s ? verdict(tool, s) : 'none', key = [tool.name, door, !!to, ours].join(); if (key === told) return; told = key;
   if (!to) { job = null; sign('待機', 'none'); say('none', '', searches(tool) ? 'Type a topic' : 'Paste a link', el('p', '', searches(tool) ? 'This scraper searches a topic. Choose where it should look.' : 'Any public page will do.')); return; }
   job = {at: performance.now(), v: ours ? v : 'none'}; job.done = job.at + (calm ? 0 : 700);
-  if (!ours || v === 'none') { sign('未検証', 'none'); say('', '', searches(tool) ? 'We have not tested this topic' : 'We have not tested this page', el('p', '', s && v !== 'none' ? `Our own test on ${s.name}: ${LABEL[v].toLowerCase()}. ${RUN} to see what happens here.` : RUN + ' to see what comes back.'), ...found[to] ? [states(to)] : []); return; }
+  if (!ours || v === 'none') { sign('未検証', 'none'); say('', '', searches(tool) ? 'We have not tested this topic' : 'We have not tested this page', el('p', '', s && v !== 'none' ? `Our own test on ${s.name}: ${LABEL[v].toLowerCase()}. ${RUN} to see what happens here.` : RUN + ' to see what comes back.')); return; }
   const all = tries(tool, s), ok = all.filter(t => t.outcome === 'pass').length, walls = [...new Set(all.map(t => t.wall).filter(Boolean))], dl = el('dl'), row = (k, v) => dl.append(el('dt', '', k), el('dd', '', v));
   row('Attempts', `${ok} of ${all.length} brought the data back`); row('Time', secs(median(all))); row('Tested', day(tool.results[s.id].date)); if (walls.length) row('In the way', walls.join(' ')); // last, as only some have it
   sign(KANJI[v], v); say(v, MARK[ok === all.length ? 'pass' : ok ? 'partial' : 'missing'], LABEL[v], dl);
 }
-function named() { $('benchTitle').textContent = tool.name; $('benchInfo').textContent = `${tool.version}, ${stars(tool.stars)} stars`; $('repo').href = tool.repo; $('repo').textContent = tool.repo.replace('https://', ''); }
 function bench() {
   if (benched !== tool) {
     benched = tool; const topic = searches(tool), list = topic ? SITES : [...SITES, {id: '', name: 'Another site'}];
-    named(); if (DATA.live) $('chain').parentElement.hidden = topic; $('linkLabel').textContent = topic ? 'A topic to search for' : 'A link to scrape'; $('link').placeholder = topic ? TOPIC : 'https://'; $('link').inputMode = topic ? 'text' : 'url';
+    $('benchTitle').textContent = tool.name; $('benchInfo').textContent = `${tool.version}, ${stars(tool.stars)} stars`; $('repo').href = tool.repo; $('repo').textContent = tool.repo.replace('https://', ''); $('linkLabel').textContent = topic ? 'A topic to search for' : 'A link to scrape'; $('link').placeholder = topic ? TOPIC : 'https://'; $('link').inputMode = topic ? 'text' : 'url';
     $('doors').replaceChildren(...list.map((s, i) => {
       const li = el('li'), b = el('button', 'door'); b.type = 'button'; b.append(el('span', '', s.name), svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon(s.id)}"/></svg>`)); b.disabled = topic && !tool.commands[s.id];
-      b.onclick = () => { if (trip) return; door = i; if (!topic) $('link').value = LINK[s.id] ?? ''; aimed(); if (!s.id) $('link').focus(); still(); }; li.append(b); return li;
+      b.onclick = () => { door = i; if (!topic) $('link').value = LINK[s.id] ?? ''; aimed(); if (!s.id) $('link').focus(); still(); }; li.append(b); return li;
     }));
     door = Math.max(0, SITES.findIndex(s => tool.commands[s.id] && s.id !== 'control')); $('link').value = topic ? TOPIC : LINK[SITES[door].id]; told = ''; aimed();
   }
@@ -566,56 +602,108 @@ function bench() {
 function unbench() { if (!lab || lab.out) return; if (calm) { $('bench').close(); return; } lab.out = performance.now(); $('bench').classList.add('out'); }
 $('link').oninput = () => { const to = address(); if (!searches(tool)) door = to ? whose(to) : SITES.length; aimed(); still(); };
 $('ask').onsubmit = e => {
-  e.preventDefault(); if (trip) { trip.abort(); return; }
+  e.preventDefault();
   const to = address(); if (!to) { $('linkError').textContent = searches(tool) ? 'Type a topic first.' : 'This is not a public web address.'; $('link').setAttribute('aria-invalid', true); $('link').focus(); return; }
-  copied = performance.now(); if (DATA.live) launch(to, DATA.live && !searches(tool) && $('chain').checked ? [] : null); else copy($('send'));
+  copied = performance.now(); if (DATA.live) hand(to, SITES[door]?.id); else copy($('send'));
 };
 function copy(button) {
   const done = () => button.textContent = 'Copied', byHand = () => { getSelection().selectAllChildren($('cmd')); if (document.execCommand('copy')) done(); else button.textContent = 'Press ⌘C'; };
   if (navigator.clipboard) navigator.clipboard.writeText($('cmd').textContent).then(done, byHand); else byHand();
 }
-/* Only when `does-it-scrape serve` gives the page: the button runs the scraper on this computer. */
+/* Only when `does-it-scrape serve` gives the page: the scrapers run on this computer, and the visitor's link takes the
+   stage. The portraits line up in the order they are sent, the one at work attacks the site, and the text comes out on
+   the right. Nothing is added below, so nothing moves. */
+let hand = () => {}; // the bench gives its link to the stage
 if (DATA.live) {
-  const out = el('pre'), again = el('button', '', 'Copy command'); out.id = 'output'; out.tabIndex = 0; out.dataset.empty = 'What the scraper brings back is shown here.'; out.setAttribute('role', 'region'); out.setAttribute('aria-label', 'What the scraper brought back');
-  const all = el('label', 'chain'), box = el('input'); box.type = 'checkbox'; box.id = 'chain'; all.append(box, 'If one fails, try the next, strongest first'); $('linkLabel').after(all);
-  again.type = 'button'; again.onclick = () => copy(again); $('cmd').after(out); $('hint').replaceChildren('Runs once in the sandbox and saves nothing. Public links only: some scrapers send them to an outside service. ', again, ' or see ', $('repo'));
-}
-/* What each scraper did with a link during this visit. It stays on this page: the published results only come from full series. */
-const found = Object.create(null), states = to => { const dl = el('dl', 'states'); for (const [name, v] of Object.entries(found[to] ?? {})) dl.append(el('dt', '', name), el('dd', v, v === 'none' ? 'Not run' : LABEL[v])); return dl; };
-const STEP = {starting: ['Starting the sandbox', 'It sleeps between two uses. This can take a minute.'], installing: ['Installing the scraper', 'Only the first time. This can take a few minutes.'], running: ['Scraping', 'Most pages take a few seconds, the hard ones up to a few minutes.']};
-/* tried is null for the chosen scraper alone. For a chain it holds the names the server must skip; the server picks the order. */
-async function launch(to, tried) {
-  const mine = trip = new AbortController(), t = tool, lost = [], started = performance.now(), clock = el('span'); told = ''; // so that choosing a site afterwards shows our own test again
-  clock.setAttribute('aria-hidden', true); const tick = setInterval(() => clock.textContent = ` ${Math.round((performance.now() - started) / 1000)} s`, 1000);
-  const step = s => { const [title, text] = STEP[s], p = el('p', '', text); p.append(clock); sign('解析中', 'none'); say('', MARK.timeout, title, p, ...found[to] ? [states(to)] : []); still(); };
-  const swap = name => { if (name === tool.name) return; choose(TOOLS.find(x => x.name === name)); benched = tool; named(); const at = quote(to); $('cmd').replaceChildren(...command().split(at).flatMap((part, i) => i ? [el('b', '', at), part] : [part])); };
-  const end = (v, mark, title, ...rest) => { job = {at: started, v, done: performance.now()}; sign(KANJI[v], v); say(v, mark, title, ...rest); };
-  const mark = (name, v) => (found[to] ??= {})[name] = v;
-  job = {at: started, v: 'none', done: Infinity}; $('output').textContent = ''; $('send').textContent = 'Stop'; $('link').readOnly = true; if (!searches(t)) $('chain').disabled = true; $('bench').classList.add('running'); step('starting');
-  try {
-    const res = await fetch('/try', {method: 'POST', signal: mine.signal, body: JSON.stringify({tool: t.name, input: to, site: SITES[door]?.id ?? '', chain: !!tried, tried})});
-    if (!res.ok) throw new Error(await res.text());
-    let rest = '', last = null; const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
-    for (let part; !(part = await reader.read()).done;) { const lines = (rest + part.value).split('\n'); rest = lines.pop(); for (const line of lines) { last = JSON.parse(line); if (last.failed) { lost.push(last.tool); mark(last.tool, last.ran ? 'blocked' : 'none'); $('output').textContent += `${last.tool}: ${last.failed}\n`; } if (last.step) { if (tried) swap(last.tool); step(last.step); } } }
-    if (last?.none) { end('blocked', MARK.missing, LABEL.blocked, el('p', '', 'No scraper got this page. The reasons are below.'), states(to)); return; }
-    if (last?.error) throw new Error(last.error);
-    if (!last?.trial) throw new Error('The local server stopped before the end.');
-    const got = last.trial, unsure = got.outcome === 'unchecked', v = unsure ? 'none' : last.problem ? 'blocked' : 'pass', dl = el('dl'), row = (k, v) => dl.append(el('dt', '', k), el('dd', '', v));
-    row('Time', secs(got.seconds)); row('Size', weight(got.bytes)); mark(got.tool, v);
-    $('output').textContent = got.text.trim(); $('output').scrollTop = 0;
-    end(v, MARK[v === 'pass' ? 'pass' : unsure ? 'partial' : 'missing'], unsure ? 'Not confirmed' : LABEL[v], el('p', '', last.problem || last.says), dl, ...Object.keys(found[to]).length > 1 ? [states(to)] : []);
-    if (tried && last.left) { const next = el('button', '', 'Not good? Try the next'); next.type = 'button'; next.onclick = () => launch(to, [...tried, ...lost, got.tool]); $('answer').append(next); }
-  } catch (e) {
-    if (mine.signal.aborted) { job = null; aimed(); } else end('none', MARK.error, 'It could not run', el('p', '', e instanceof TypeError ? 'The local server does not answer. Is it still running?' : e.message[0].toUpperCase() + e.message.slice(1)));
-  } finally {
-    clearInterval(tick); trip = null; $('send').textContent = ACTION; $('link').readOnly = $('chain').disabled = false; $('bench').classList.remove('running'); still();
+  const root = document.documentElement, form = el('form'), input = el('input'), bad = el('p'), how = el('fieldset'), where = el('select'), send = el('button', '', 'Run'), scene = el('div'), who = el('div', 'end'), goal = el('div', 'end'), haul = el('section', 'haul');
+  const radio = on => { const l = el('label'), b = el('input'), t = el('span'); Object.assign(b, {type: 'radio', name: 'who', checked: on}); l.append(b, t); how.append(l); return {b, t}; }, each = radio(true), solo = radio(false);
+  root.classList.add('live'); form.id = 'own'; form.noValidate = true; input.id = 'ownLink'; bad.id = 'ownBad'; scene.id = 'mine'; who.id = 'who'; goal.id = 'goal'; each.t.textContent = 'Each in turn'; Object.assign(input, {autocomplete: 'off', autocapitalize: 'off', spellcheck: false});
+  input.setAttribute('aria-describedby', 'ownBad'); bad.setAttribute('role', 'alert'); how.setAttribute('aria-label', 'Which scrapers try it'); where.setAttribute('aria-label', 'Where to search'); haul.setAttribute('aria-label', 'What the scraper brought back');
+  how.append(where); form.append(input, bad, how, send); document.querySelector('.lead').after(form); scene.append(who, goal, haul); $('stage').append(scene);
+
+  const IS = {wait: 'Waiting', pass: 'Works', blocked: 'Blocked', none: 'Not run', unsure: 'Not confirmed', spare: 'Not needed'};
+  const STEP = {starting: ['Starting the sandbox', 'It sleeps between two uses. This can take a minute.'], installing: ['Installing the scraper', 'Only the first time. This can take a few minutes.'], running: ['Scraping', 'Most pages take a few seconds, the hard ones up to a few minutes.']};
+  let trip = null, prior = null, alone = false, order = [], tried = [], picks = {}, timer = 0, last = null; // prior: the scraper chosen before the run, and its results
+  const topic = () => solo.b.checked && searches(prior?.tool ?? tool), fine = () => { bad.textContent = ''; input.removeAttribute('aria-invalid'); };
+  // The second choice follows the portrait chosen below. A scraper that searches takes a topic, and a place to search.
+  chosen = () => {
+    const t = prior?.tool ?? tool, ask = topic(); $('open').textContent = 'See ' + t.name; solo.t.textContent = 'Only ' + t.name; input.placeholder = ask ? 'Type a topic to search for' : 'Paste any link to test it here'; input.inputMode = ask ? 'text' : 'url'; input.setAttribute('aria-label', ask ? 'A topic to search for' : 'Your own link');
+    where.hidden = !ask; if (ask && where.dataset.of !== t.name) { where.dataset.of = t.name; where.replaceChildren(...SITES.filter(s => t.commands[s.id]).map(s => new Option('on ' + s.name, s.id))); } fine();
+  };
+  how.onchange = chosen; input.oninput = fine; chosen();
+
+  const upper = t => t.charAt(0).toUpperCase() + t.slice(1), note = (title, text) => { const p = el('p'); p.append(el('b', '', title), text); haul.replaceChildren(p); }, lockTag = (v, text) => { const t = goal.lastChild; t.className = 'tag ' + v; t.replaceChildren(padlock(), text); };
+  function mark(n, v, why = '') { const p = picks[n], ok = v === 'pass'; clearInterval(timer); p.b.classList.remove('pass', 'blocked', 'busy'); if (ok || v === 'blocked') p.b.classList.add(v); p.b.setAttribute('aria-pressed', ok || v === 'unsure'); p.is.textContent = IS[v]; p.why.textContent = upper(why); knit(p.b.querySelector('svg'), ok ? 1 : v === 'blocked' ? .22 : v === 'unsure' ? .5 : 0); }
+  function lineUp(to, again) {
+    const row = $('tools'), all = [...row.children], from = all.map(b => b.getBoundingClientRect().left), of = n => TOOLS.findIndex(t => t.name === n); picks = {};
+    if (!narrow()) row.style.minHeight = row.offsetHeight + 'px'; root.classList.add('turns'); root.classList.toggle('solo', alone); for (const b of all) { b.classList.add('off'); b.setAttribute('aria-pressed', false); }
+    order.forEach((n, i) => { const b = all[of(n)], is = el('span', 'is'), why = el('span', 'why'); b.classList.remove('off'); b.classList.toggle('first', !i); b.append(is, why); if (!alone) row.append(b); picks[n] = {b, is, why}; });
+    if (!calm && !alone) for (const n of order) { const b = picks[n].b; b.animate([{translate: from[of(n)] - b.getBoundingClientRect().left + 'px 0'}, {translate: '0 0'}], {duration: 800, easing: 'cubic-bezier(.16,1,.3,1)'}); } // they trade places
+    const site = topic() ? where.value : SITES[whose(to)]?.id ?? '', name = topic() ? `“${to}”` : new URL(to).hostname.replace('www.', ''), b = el('b', '', name); b.title = name; goal.replaceChildren(b, el('span', 'tag'));
+    own = {at: again ? again.at : stamp(), was: again ? null : state, s: null, of: order.length, path: new Path2D(icon(site)), busy: false, lost: 0, go: 0}; shots = [];
   }
+  /* Back to the scraper that was chosen, as it was: its results return without running its test again, unless `quiet`,
+     when something else is about to start. */
+  leave = quiet => {
+    if (!own) return; const p = prior, here = form.contains(document.activeElement); trip?.abort(); trip = own = prior = null; clearInterval(timer); rest(); root.classList.remove('turns', 'solo'); $('tools').style.minHeight = ''; $('replay').textContent = 'Replay the test'; tool = p.tool; spun = calm ? -1e9 : performance.now(); render(); chosen();
+    if (quiet) return; if (!p.state.every(s => s.v)) play(); else { ({state, shots} = p); waves = []; began = ended = calm ? 0 : performance.now(); freed = true; state.forEach((s, i) => label(i, LABEL[s.v], s.v)); $('summary').textContent = p.said; woven = SITES.filter(s => verdict(tool, s) === 'pass').length / SITES.length; layout(); still(); }
+    if (here) send.focus({preventScroll: true});
+  };
+  function rest() { root.classList.remove('trying'); send.textContent = 'Run'; input.readOnly = how.disabled = false; }
+  function go(n) {
+    if (last === n) return; const b = picks[n].b, from = last && picks[last].b, at = performance.now(); mark(n, 'wait'); from?.setAttribute('aria-pressed', false); b.setAttribute('aria-pressed', true); b.classList.add('met', 'busy'); if (from && !calm) aimFrom(b, from.offsetLeft - b.offsetLeft);
+    last = n; tool = TOOLS.find(t => t.name === n); if (!calm) { spun = at; way = way.map(() => Math.random() < .5 ? -1 : 1); } own.go = at + (own.lost ? 700 : 900); who.replaceChildren(el('b', '', n), el('span', 'tag', tool.version)); $('summary').textContent = 'Trying ' + n;
+    const tick = () => { const s = (performance.now() - at) / 1000; picks[n].is.textContent = `Running ${Math.round(s)} s`; knit(b.querySelector('svg'), calm ? .5 : .9 * (1 - Math.exp(-s / 6))); }; tick(); timer = setInterval(tick, 500);
+  }
+  const seal = v => { const t = {code: v === 'pass' ? 'pass' : 'missing', at: stamp()}; if (v === 'pass') { own.s.tries = [t]; own.of = 1; } own.s.last ??= t; own.s.v = v; own.s.at = stamp(); own.busy = false; };
+  // One JSON object per line, as they come.
+  async function* ask(body, signal) {
+    const res = await fetch('/try', {method: 'POST', signal, body: JSON.stringify(body)}); if (!res.ok) throw new Error(await res.text());
+    let rest = '', ended = false; const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+    for (let part; !(part = await reader.read()).done;) { const lines = (rest + part.value).split('\n'); rest = lines.pop(); for (const l of lines) { const m = JSON.parse(l); if (m.error) throw new Error(m.error); ended ||= !!(m.trial || m.none); yield m; } }
+    if (!ended) throw new Error('The local server stopped before the end.');
+  }
+  async function start(to) {
+    const mine = trip = new AbortController(); root.classList.add('trying'); send.textContent = 'Stop'; input.readOnly = how.disabled = true; if (!tried.length) last = null;
+    own.s = {tries: [], v: null, at: 0, last: null}; Object.assign(own, {of: order.length, busy: true, lost: 0}); state = [own.s]; ended = 0; freed = true; lockTag('', 'Locked');
+    for (const n of order) if (tried.includes(n)) picks[n].b.setAttribute('aria-pressed', false); else mark(n, 'wait');
+    try {
+      for await (const m of ask(alone ? {tool: order[0], input: to, site: topic() ? where.value : ''} : {input: to, chain: true, tried}, mine.signal)) {
+        if (mine.signal.aborted) return;
+        if (m.step) { go(m.tool); note(...STEP[m.step]); }
+        if (m.failed) { mark(m.tool, m.ran ? 'blocked' : 'none', m.failed); tried.push(m.tool); own.lost = stamp(); own.s.last = {code: 'missing', at: own.lost}; own.s.tries.push(own.s.last); if (!calm) ripple(...ends().b, .45, C.fail, own.lost); }
+        if (m.none) { seal('blocked'); lockTag('blocked', IS.blocked); $('summary').textContent = 'No scraper got this page.'; note('This one stays locked', 'The reason is under each name.'); }
+        if (m.trial) done(m, to);
+        still();
+      }
+    } catch (e) {
+      if (mine.signal.aborted) return; own.busy = false; const n = order.find(n => picks[n].b.classList.contains('busy')); if (n) mark(n, 'none');
+      const why = e instanceof TypeError ? 'The local server does not answer. Is it still running?' : e.message.trim(); $('summary').textContent = 'It could not run.'; note('It could not run', upper(why));
+    } finally { if (trip === mine) { clearInterval(timer); trip = null; rest(); still(); } }
+  }
+  function done({trial: t, says, problem, left}, to) {
+    const v = t.outcome === 'unchecked' ? 'unsure' : problem ? 'blocked' : 'pass'; mark(t.tool, v, v === 'blocked' ? problem : ''); tried.push(t.tool); if (v === 'blocked') own.lost = stamp(); seal(v === 'unsure' ? 'none' : v); lockTag(v === 'unsure' ? 'none' : v, IS[v]); if (v === 'pass' && !calm) ripple(...ends().b, 1.2, C.pass, own.s.at);
+    for (const n of order) if (!tried.includes(n)) mark(n, 'spare');
+    $('summary').textContent = v === 'blocked' ? `${t.tool} did not get ${topic() ? 'an answer' : 'the page'}.` : `${t.tool} got ${topic() ? 'an answer' : 'the page'}.`;
+    const text = t.text.trim(); if (!text) { note('Nothing came back', alone && !topic() ? 'Choose “Each in turn” to send the others.' : ''); return; }
+    const head = el('header'), p = el('p'), out = el('pre', '', text); out.tabIndex = 0; p.append(el('b', '', `${secs(t.seconds)}, ${weight(t.bytes)}`), says); head.append(p); haul.replaceChildren(head, out);
+    if (left) { const next = el('button', '', 'Not good? Try the next'); next.type = 'button'; next.onclick = () => { send.focus({preventScroll: true}); start(to); }; head.append(next); }
+  }
+  form.onsubmit = e => {
+    e.preventDefault(); if (trip) { leave(); return; }
+    const to = address(input.value.trim(), topic()); if (!to) { bad.textContent = topic() ? 'Type a topic first' : 'Not a public web address'; input.setAttribute('aria-invalid', true); input.focus(); return; }
+    const again = own; prior ??= {tool, state, shots, said: $('summary').textContent}; alone = solo.b.checked; if (again) { own = null; root.classList.remove('turns', 'solo'); tool = prior.tool; render(); }
+    tried = []; order = alone ? [prior.tool.name] : DATA.order[SITES[whose(to)]?.id] ?? DATA.order['']; $('replay').textContent = 'Back to ' + prior.tool.name; lineUp(to, again); layout(); $('stage').scrollIntoView({block: 'nearest', behavior: calm ? 'auto' : 'smooth'}); start(to);
+  };
+  hand = (to, site) => { $('bench').addEventListener('close', () => { input.value = to; solo.b.checked = true; chosen(); if (topic()) where.value = site; send.focus({preventScroll: true}); form.requestSubmit(); }, {once: true}); unbench(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') leave(); });
+  const copyIt = el('button', '', 'Copy command'); copyIt.type = 'button'; copyIt.onclick = () => copy(copyIt); $('hint').replaceChildren('Runs once in the sandbox and saves nothing. Public links only: some scrapers send them to an outside service. ', copyIt, ' or see ', $('repo'));
 }
 $('ball').onclick = $('open').onclick = bench; $('leave').onclick = unbench; $('bench').addEventListener('cancel', e => { e.preventDefault(); unbench(); });
 // A click outside the content closes it, like the sites. The press must start outside too: selecting the link can end there.
 const outside = e => !e.target.closest('.doors,.orb,.answer,.address,.shut'); let pressed = false;
 $('bench').addEventListener('pointerdown', e => pressed = outside(e)); $('bench').addEventListener('click', e => { if (pressed && outside(e)) unbench(); });
-$('bench').addEventListener('close', () => { trip?.abort(); lab = null; $('open').focus({preventScroll: true}); still(); });
+$('bench').addEventListener('close', () => { lab = null; $('open').focus({preventScroll: true}); still(); });
 $('bench').addEventListener('pointermove', e => aim = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]);
 const curve = (s, e) => { const d = (e[0] - s[0]) * .5; return measure(Array.from({length: 31}, (_, j) => { const t = j / 30, u = 1 - t; return [u*u*u*s[0] + 3*u*u*t*(s[0] + d) + 3*u*t*t*(e[0] - d) + t*t*t*e[0], (u*u*u + 3*u*u*t) * s[1] + (3*u*t*t + t*t*t) * e[1]]; })); };
 // The ball types the scraper and its version once each time it opens, then only the cursor blinks.
@@ -633,7 +721,7 @@ function nameplate(now, X, Y, R, k, there) {
 function work(now, T, skinOf) { const page = {...C}; Object.assign(C, skinned); try { stage(now, T, skinOf); } finally { Object.assign(C, page); cx = main; } }
 function stage(now, T, skinOf) {
   const o = $('stage').getBoundingClientRect(), c = $('rigOrb').getBoundingClientRect(), q = lab.out ? Math.min(1, (now - lab.out) / 620) : 0; if (q >= 1) { $('bench').close(); return; }
-  const k = calm ? 1 : lab.out ? 1 - (q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2) : ease(now, lab.at, 1100), there = lab.out ? Math.max(0, 1 - q * 3) : 1, over = job && job.done < Infinity && (calm || now >= job.done), busy = job && !over, ended = over ? now - job.done : -1, bad = over && ['fail', 'blocked', 'login'].includes(job.v), hue = over && job.v !== 'none' ? C[job.v] : C.hot;
+  const k = calm ? 1 : lab.out ? 1 - (q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2) : ease(now, lab.at, 1100), there = lab.out ? Math.max(0, 1 - q * 3) : 1, over = job && (calm || now >= job.done), busy = job && !over, ended = over ? now - job.done : -1, bad = over && ['fail', 'blocked', 'login'].includes(job.v), hue = over && job.v !== 'none' ? C[job.v] : C.hot;
   const jolt = bad && !calm ? fade(now, job.done, 140) : 0, X = mix(o.left + heart.x, c.left + c.width / 2, k) - jolt * 4, Y = mix(o.top + heart.y, c.top + c.height / 2, k), R = mix(heart.r, c.width * .4, k), grown = calm ? 1 : ease(now, lab.at + 420, 1300);
   cx = rig; cx.clearRect(0, 0, innerWidth, innerHeight); cx.globalAlpha = k; cx.fillStyle = C.ground; cx.fillRect(0, 0, innerWidth, innerHeight); cx.globalAlpha = 1;
   const dial = R + mix(12, 16, k), rim = (a, r = dial + 9) => [X + Math.cos(a) * r, Y + Math.sin(a) * r], cutIt = (P, a) => { const part = (f, g) => Array.from({length: 20}, (_, j) => at(P, mix(f, g, j / 19))); stroke(part(0, .46), hue, 1, a); stroke(part(.56, 1), hue, .9, a * .7, [2, 5]); const p = at(P, .46); disc(...p, 1.8, hue, a); if (!calm) spark(...p, ended, 2); };
@@ -659,8 +747,8 @@ let raf = 0, seen = true;
 function loop(now) { for (const k of shots) if (!k.hit && now - k.start >= TRAVEL * (k.code === 'timeout' ? LOST_AT : 1)) hit(k, now); draw(now); raf = requestAnimationFrame(loop); }
 const run = () => { cancelAnimationFrame(raf); if (!calm && seen) raf = requestAnimationFrame(loop); };
 function setMotion(on) { calm = !on; $('motion').setAttribute('aria-pressed', on); document.documentElement.classList.toggle('calm', calm); run(); }
-$('replay').onclick = () => play();
-$('motion').onclick = () => { setMotion(calm); try { localStorage.motion = calm ? 'off' : 'on'; } catch {} play(); };
+$('replay').onclick = () => own ? leave() : play();
+$('motion').onclick = () => { leave(true); setMotion(calm); try { localStorage.motion = calm ? 'off' : 'on'; } catch {} play(); };
 $('stage').addEventListener('pointermove', e => { const r = $('stage').getBoundingClientRect(); aim = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1]; });
 $('stage').addEventListener('pointerleave', () => aim = [0, 0]);
 // By name, not by stars: this list is a thank you, not a ranking.

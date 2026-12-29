@@ -115,7 +115,7 @@ Results depend on the day and the connection: read the logs before calling a too
 ./does-it-scrape serve    # then open http://127.0.0.1:4173
 ```
 
-Same page, but **Try your own link** has a **Run** button: it sends the scraper for real, on your computer, and shows what it brings back. The public page can only give you the command to copy.
+Same page, with a field for your own link at the top. **Run** sends the scrapers for real, on your computer: **Each in turn**, until one gets the page, or only the one you chose. The stage shows who is at work, why the others failed, and what came back. **Stop** brings you back to the scraper you were looking at. The public page can only give you the command to copy.
 
 Or without the page:
 
@@ -127,7 +127,7 @@ Or without the page:
 
 One attempt, in the same sandbox, with the command we use for that site. You get everything the scraper printed, the time, the size, and what stood in the way when we recognise it. On the page, the scraper gets **Works** when something came back without any refusal we recognise, and **Blocked** otherwise, with the reason. We don't know your page, so check the text. Nothing is saved: these never change the published results.
 
-`try all`, or the box **If one fails, try the next** on the page, starts with the scrapers that work on that site in our tests, then goes by how many sites each one works on. It moves on after an error, a timeout, an empty answer or a refusal we recognise. A refusal we have never met looks like a success, so the page also has a button to try the next one.
+`try all`, or **Each in turn** on the page, starts with the scrapers that work on that site in our tests, then goes by how many sites each one works on. It moves on after an error, a timeout, an empty answer or a refusal we recognise. A refusal we have never met looks like a success, so the page also has a button to try the next one.
 
 Use public links only: some scrapers send them to an outside service, like agent-reach with Jina Reader.
 

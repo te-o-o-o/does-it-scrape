@@ -23,9 +23,12 @@ Verified on macOS (Apple silicon) only.
 - **Amazon answers plain curl from time to time**: 2/5, 1/5, then 0/5 within minutes on 2026-12-29. A verdict that moves there is not always news.
 - **`try` and the tests share the same code and commands.** A site without a command of its own gets the one for the control page.
 - **An address can be public and still point to the local network** (`192.168.1.1.nip.io`). Checking the link is only for a clear message, the firewall of the VM does the work. Checked on 2026-12-29 with the router and the VM's host: no answer, after 2 min 16 s.
-- **`serve` runs scrapers from the page, on 127.0.0.1 only.** Any site open in the browser can post to that port, so a request must carry our own `Origin`. One scraper at a time; closing the request removes its container. In the page, Stop and closing the window do just that.
+- **`serve` runs scrapers from the page, on 127.0.0.1 only.** Any site open in the browser can post to that port, so a request must carry our own `Origin`. One scraper at a time; closing the request removes its container. In the page, Stop, Escape and choosing another scraper do just that.
 - **A chain orders the scrapers by our results, never by stars.** On 2026-12-29 an unknown site gets crawl4ai, scrapling, curl, then agent-reach. curl and agent-reach work on as many sites, and the faster one goes first. last30days is left out: it takes a topic, not a link.
 - **Scrapling saves a 403 page and calls it a success**, like Reddit's captcha: `wall.go` reads the status in its log. curl says nothing either, but it only passes here if the error page has some text.
+
+- **The local page and the public one are the same page.** `DATA.live` only adds the field and lets the stage hold the visitor's link. Checked on 2026-12-29 on macOS in Chromium and Firefox against a stand-in server, plus one real run (crawl4ai on example.com). Not checked: Safari, Zen, a real phone.
+- **The sites of the graph keep their places.** They used to be drawn again for each window height, so any change of spacing moved them all.
 
 ## Results format
 
