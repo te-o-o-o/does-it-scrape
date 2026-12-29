@@ -18,7 +18,8 @@
   <img src="docs/scraper.png" width="49.8%" alt="The view of one scraper, agent-reach: a list of sites on the left, the result for GitHub on the right, and below it a link to scrape with the command to copy.">
 </p>
 
-https://github.com/user-attachments/assets/b7555497-07a9-4207-b99b-ebb80202d7bc
+<!-- A tag, not the bare address: the GitHub phone app shows that one as a dead link. -->
+<video src="https://github.com/user-attachments/assets/b7555497-07a9-4207-b99b-ebb80202d7bc" controls muted></video>
 
 ## Thanks
 
