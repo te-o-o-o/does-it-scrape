@@ -138,7 +138,7 @@ function portrait(share) {
   return svg(`<svg viewBox="0 0 64 64" aria-hidden="true"><path opacity=".3" d="${seg(false)}"/><path d="${seg(true)}"/>${p.map((q, i) => on[i] || i % 3 === 0 ? `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${q[2] > 0 ? 1.1 : .7}"/>` : '').join('')}</svg>`);
 }
 const weave = () => $('tools').children[TOOLS.indexOf(tool)].firstChild.replaceChildren(portrait(state.filter(s => s.v === 'pass').length / SITES.length)); // the chosen one's, live
-function choose(t) { if (t !== tool) { spun = performance.now(); way = way.map(() => Math.random() < .5 ? -1 : 1); } const fresh = t !== tool; tool = t; render(); play(fresh ? 900 : 0); $('tools').children[TOOLS.indexOf(t)].focus(); }
+function choose(t) { if (t !== tool) { spun = performance.now(); way = way.map(() => Math.random() < .5 ? -1 : 1); } tool = t; render(); play(); $('tools').children[TOOLS.indexOf(t)].focus(); }
 function render() {
   $('tools').replaceChildren(...TOOLS.map((t, n) => {
     const b = el('button', 'pick'), face = el('span', 'face'), score = el('span', 'score'), v = SITES.map(s => verdict(t, s)); face.append(portrait(v.filter(c => c === 'pass').length / v.length));
@@ -200,11 +200,11 @@ const KANJI = {pass:'解錠', flaky:'不安定', fail:'施錠', login:'要認証
 
 const STILL = 1e6;
 const bar = () => $('tools').children[TOOLS.indexOf(tool)].querySelector('.score').children; // the chosen one's score fills up live
-function play(wait = 0) {
+function play() {
   for (const i of bar()) i.className = '';
   began = calm ? 0 : performance.now(); $('summary').textContent = 'Testing ' + tool.name; waves = []; ended = 0; freed = false;
   state = SITES.map((s, i) => { const v = tries(tool, s).length ? null : 'none'; label(i, v ? LABEL[v] : 'Locked', v || ''); return {tries: [], v, at: 0, last: null}; }); weave();
-  shots = SITES.flatMap((s, i) => tries(tool, s).map(({outcome: code}, n, all) => ({i, n, code, of: all.length, start: began + 950 + wait + n * GAP + (i * 7 % SITES.length) / SITES.length * GAP * 1.6})));
+  shots = SITES.flatMap((s, i) => tries(tool, s).map(({outcome: code}, n, all) => ({i, n, code, of: all.length, start: began + 950 + n * GAP + (i * 7 % SITES.length) / SITES.length * GAP * 1.6})));
   layout(); if (calm) { shots.forEach(k => hit(k, 0)); draw(STILL); }
 }
 
@@ -328,7 +328,8 @@ function lock(now, i, X, Y, R, rot, big) {
   net(pts, CELL.links, lit, hue, x, 0, mix(.85, 1.7, big), jolt > .15 ? C.fail : shut ? hue : C.wire, enter);
   const logo = R * mix(.3, .17, big) * mix(.7, 1, free); disc(x, 0, logo * 1.55, C.ground, .86); cx.rotate(-rot); cx.translate(x - logo, -logo); cx.scale(logo / 12, logo / 12); cx.fillStyle = s.v === 'pass' || i === hover ? C.text : C.muted; cx.globalAlpha = enter; cx.fill(PATH[SITES[i].id]); cx.restore();
 }
-/* The ball turns over itself in every direction when another scraper is chosen, and ends exactly where it started. */
+/* The ball turns over itself in every direction when another scraper is chosen, and ends exactly where it started.
+   The first attempts leave halfway through, so nobody waits for it. */
 let spun = -1e9, way = [1, 1, 1];
 function tumble(now) { const k = Math.min(1, (now - spun) / 2000); if (calm || k >= 1) return null; const e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2, w = Math.sin(k * Math.PI); return {x: way[0] * (TAU * e + w * .7), y: way[1] * TAU * 2 * e, z: way[2] * TAU * e, w}; }
 /* A glitch: for a fifth of a second the picture tears into bands that slip sideways. Rare, and never on a fixed beat. */
