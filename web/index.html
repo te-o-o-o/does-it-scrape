@@ -182,7 +182,8 @@ function evidence(i) {
 /* The clicked bubble leaves its place in the graph, grows to the centre, and flies back when the dive ends. */
 function dive(i) {
   const now = calm ? 0 : performance.now(); shots.forEach(k => { if (k.i === i && !k.hit) hit(k, now); }); // still under test: show how it ended
-  evidence(i); hover = -1; deep = {i, at: now, out: 0, words: calm ? [] : [$('evTitle'), $('evVerdict')].map(encode)}; $('kanji').style.cssText = ''; $('dive').classList.remove('out'); $('dive').showModal(); $('dive').scrollTop = 0; layout(); if (calm) draw(STILL);
+  evidence(i); hover = -1; const wires = [...$('attempts').children], order = wires.map((_, n) => n); if (!calm) order.sort(() => Math.random() - .5); wires.forEach((li, n) => li.style.setProperty('--i', order[n]));
+  deep = {i, at: now, out: 0, come: pick(), long: any(1100, 1500), way: Math.random() < .5 ? -1 : 1, order, words: calm ? [] : [$('evTitle'), $('evVerdict')].map(encode)}; $('kanji').style.cssText = ''; $('dive').classList.remove('out'); $('dive').showModal(); $('dive').scrollTop = 0; layout(); if (calm) draw(STILL);
 }
 function surface() { if (!deep || deep.out) return; if (calm) { $('dive').close(); return; } deep.out = performance.now(); $('dive').classList.add('out'); }
 $('shut').onclick = surface; $('dive').addEventListener('cancel', e => { e.preventDefault(); surface(); });
@@ -324,7 +325,7 @@ function lock(now, i, X, Y, R, rot, big) {
   }
   let own = 0; s.tries.forEach(t => { if (t.code === 'pass') own += ease(now, t.at + 80, 1300) / runs; });
   const r = R * mix(.52, .9, free) * mix(.8, 1, enter) * (1 + breath * .06 + open * .05), ry = l * Math.sin(T * .42 + i * 1.7) * .5 + lean[0] * .5, rx = l * Math.cos(T * .35 + i) * .35 + lean[1] * .5;
-  const lit = CELL.rank.map(q => q < own - .002), pts = CELL.p.map((p, j) => { const beat = 1 + (lit[j] ? B * .07 * Math.sin(T * 3 + j) * l : 0) + jolt * Math.sin(j * 9) * .12; return turn([p[0] * r * beat, p[1] * r * beat, p[2] * r * beat], rx, ry); });
+  const come = big && !calm && !deep?.out ? arrival(now, r) : null, lit = CELL.rank.map(q => q < own - .002), pts = CELL.p.map((p, j) => { const beat = 1 + (lit[j] ? B * .07 * Math.sin(T * 3 + j) * l : 0) + jolt * Math.sin(j * 9) * .12, q = turn([p[0] * r * beat, p[1] * r * beat, p[2] * r * beat], rx, ry); return come ? come(q, j) : q; });
   net(pts, CELL.links, lit, hue, x, 0, mix(.85, 1.7, big), jolt > .15 ? C.fail : shut ? hue : C.wire, enter);
   const logo = R * mix(.3, .17, big) * mix(.7, 1, free); disc(x, 0, logo * 1.55, C.ground, .86); cx.rotate(-rot); cx.translate(x - logo, -logo); cx.scale(logo / 12, logo / 12); cx.fillStyle = s.v === 'pass' || i === hover ? C.text : C.muted; cx.globalAlpha = enter; cx.fill(PATH[SITES[i].id]); cx.restore();
 }
@@ -363,11 +364,11 @@ function specks(now, i, x, y, r) {
     else { cx.globalAlpha = .8; cx.fillStyle = q.c; cx.fillRect(u, v, s, s); cx.globalAlpha = 1; } }
   cx.restore();
 }
-/* The close-up is a shakier signal: it takes three tries to lock on, then slips now and then (more often behind a closed
+/* The close-up is a shakier signal: it can take two tries to lock on, then slips now and then (more often behind a closed
    door), and once more on its way home. */
 const any = (a, b) => a + Math.random() * (b - a), closed = i => ['fail', 'blocked', 'login'].includes(verdict(tool, SITES[i]));
 function slip(now) {
-  const g = deep.slip ??= {next: [200, 480, 800].map(t => deep.at + t), till: 0, cut: 0, at: 0, bands: null};
+  const g = deep.slip ??= {next: deep.come === 'glitch' ? [240, 620].map(t => deep.at + t) : [deep.at + any(1500, 4000)], till: 0, cut: 0, at: 0, bands: null};
   if (deep.out && !g.home) { g.home = true; g.till = 0; g.next = [deep.out + 30, deep.out + 360]; }
   if (now >= g.till) {
     if (!g.next.length || now < g.next[0]) return null;
@@ -376,6 +377,24 @@ function slip(now) {
   }
   if (now > g.cut) { g.cut = now + 45; g.bands = shred(); }
   return g.bands;
+}
+/* Each time a site is opened, its points come together in another way, picked at random and never twice in a row.
+   `e` goes from 0 to 1; at 1 every point is exactly where it belongs.
+   Kept small on purpose: the ball stays a ball the whole way. */
+const ARRIVALS = {
+  glitch: null, // the ball comes whole, on a signal that takes two tries to lock on
+  gather: (p, j, e, r) => { const a = j * 2.39996, d = (1 - e(j * 37 % 84 / 84)) * (.1 + j * 13 % 7 / 35) * r; return [p[0] + Math.cos(a) * d, p[1] + Math.sin(a) * d, p[2]]; },
+  tumble: (p, j, e, r, way) => turn(p, (1 - e(0)) * 2 * way, (1 - e(0)) * 2.6),
+  twist: (p, j, e, r, way) => { const a = (1 - e(0)) * p[1] / r * 1.8 * way, c = Math.cos(a), d = Math.sin(a), f = mix(.6, 1, e(0)); return [p[0] * c + p[2] * d, p[1] * f, p[2] * c - p[0] * d]; },
+  rise: (p, j, e, r) => [p[0], p[1] - (1 - e(.5 - p[1] / r / 2)) * r * .45, p[2]],
+  bloom: (p, j, e, r, way) => { const v = mix(.55, 1, e(j / 84)), a = (1 - v) * 2.4 * way, c = Math.cos(a), d = Math.sin(a); return [(p[0] * c - p[1] * d) * v, (p[0] * d + p[1] * c) * v, p[2] * v]; },
+  slices: (p, j, e, r) => { const row = Math.floor((p[1] / r + 1) * 4); return [p[0] + (1 - e((row * 5 % 8) / 8)) * r * .16 * (row % 2 ? 1 : -1), p[1], p[2]]; }
+};
+let lastWay = '';
+function pick() { const all = Object.keys(ARRIVALS).filter(n => n !== lastWay); return lastWay = all[Math.random() * all.length | 0]; }
+function arrival(now, r) { // late: 0 to 1, how long a point waits before it moves
+  const go = ARRIVALS[deep.come], t = (now - deep.at) / deep.long; if (!go || t >= 1) return null;
+  const e = late => 1 - (1 - Math.max(0, Math.min(1, (t - late * .4) / .6))) ** 3; return (p, j) => go(p, j, e, r, deep.way);
 }
 // The bubble is drawn aside first, so it can be cut into bands, tinted, or lit up by the data coming in.
 const scrap = document.createElement('canvas').getContext('2d'), ghost = document.createElement('canvas').getContext('2d');
@@ -417,14 +436,14 @@ function plunge(now, T) {
   const {i, at: t0, out} = deep, p = spots[i], o = $('stage').getBoundingClientRect(), c = $('orb').getBoundingClientRect(), W = innerWidth, H = innerHeight;
   const q = out ? Math.min(1, (now - out) / 620) : 0; if (q >= 1) { $('dive').close(); return; }
   const k = calm ? 1 : out ? 1 - (q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2) : ease(now, t0, 1100), there = calm ? 1 : out ? Math.max(0, 1 - q * 3) : 1;
-  const bands = calm ? null : slip(now), g = deep.slip, codes = tries(tool, SITES[i]).map(t => t.outcome), cuts = codes.map((code, n) => code === 'pass' || calm ? [] : [t0 + 840 + n * 90, ...(g.at > t0 + 2000 && !out && Math.floor(g.at) % codes.length === n ? [g.at] : [])]); // when each cut wire sparks: once at first, then one of them with each glitch
+  const bands = calm ? null : slip(now), g = deep.slip, codes = tries(tool, SITES[i]).map(t => t.outcome), cuts = codes.map((code, n) => code === 'pass' || calm ? [] : [t0 + 840 + deep.order[n] * 90, ...(g.at > t0 + 2000 && !out && Math.floor(g.at) % codes.length === n ? [g.at] : [])]); // when each cut wire sparks: once at first, then one of them with each glitch
   const kick = out ? 0 : cuts.flat().reduce((sum, t) => sum + fade(now, t, 130), 0); let glow = 0; decode(now); twitch(now, !!bands);
   const X = mix(o.left + p.x, c.left + c.width / 2, k) - kick * (2.5 + Math.sin(now * .11) * 1.5), Y = mix(o.top + p.y, c.top + c.height / 2, k), R = mix(p.r, c.width / 2, k); cx = front; cx.clearRect(0, 0, W, H);
   cx.globalAlpha = k * .97; cx.fillStyle = C.ground; cx.fillRect(0, 0, W, H); cx.globalAlpha = 1;
   // One wire for each attempt: it arrives if the data came back, and is cut short if not.
   if (!narrow()) [...$('attempts').children].forEach((li, n, all) => {
     const m = li.firstChild.getBoundingClientRect(), e = [m.left - 8, m.top + m.height / 2], g = (n - (all.length - 1) / 2) * .24, s = [X + Math.cos(g) * R * .97, Y + Math.sin(g) * R * .97], d = (e[0] - s[0]) * .5, ok = codes[n] === 'pass';
-    const go = (calm ? 1 : ease(now, t0 + 420 + n * 90, 1300)) * there; if (go < .01) return;
+    const go = (calm ? 1 : ease(now, t0 + 420 + deep.order[n] * 90, 1300)) * there; if (go < .01) return;
     const P = measure(Array.from({length: 31}, (_, j) => { const t = j / 30, u = 1 - t; return [u*u*u*s[0] + 3*u*u*t*(s[0] + d) + 3*u*t*t*(e[0] - d) + t*t*t*e[0], (u*u*u + 3*u*u*t) * s[1] + (3*u*t*t + t*t*t) * e[1]]; })), part = (a, b) => Array.from({length: 25}, (_, j) => at(P, mix(a, b, j / 24)));
     if (ok) { stroke(part(0, go), C.pass, .8, .6 * there); if (!calm) for (let j = 0; j < 3; j++) { // data coming in: the bubble lights up a little as each grain lands
       const f = (T * .2 + n * .37 + j * .29) % 1, on = there * ease(now, t0 + 1400, 1500), [u, v] = at(P, 1 - f), land = Math.exp(-f * 22) * on; disc(u, v, 1.2, C.text, Math.min(1, f * 6, (1 - f) * 5) * .85 * on); disc(...s, 1 + land * 2, C.text, land); glow += land * .3; } }
