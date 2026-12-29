@@ -127,10 +127,11 @@ const C = {}; for (const k of ['ground','wire','text','muted','pass','flaky','fa
 C.none = C.muted;
 const PATH = Object.fromEntries(SITES.map(s => [s.id, new Path2D(icon(s.id))]));
 
-/* Motion follows the system setting until the visitor chooses here. ?motion=on forces it for a shared link. */
+/* Motion is on for everyone, even when the system asks for less: the page is its animation. The Motion button turns it
+   off and is remembered; ?motion=on or off forces it for a shared link. */
 const saved = () => { try { return localStorage.motion; } catch { return null; } };
-const asked = new URLSearchParams(location.search).get('motion') || saved(), system = matchMedia('(prefers-reduced-motion: reduce)');
-let calm = asked ? asked !== 'on' : system.matches;
+const asked = new URLSearchParams(location.search).get('motion') || saved();
+let calm = asked === 'off';
 
 const TRAVEL = 1080, GAP = 610, LOST_AT = .62, TAU = Math.PI * 2, mix = (a, b, k) => a + (b - a) * k;
 let tool = TOOLS[0], deep = null, hover = -1, shots = [], state = [], paths = [], spots = [], size = [0, 0], heart = {x: 0, y: 0, r: 40}, began = 0;
@@ -615,7 +616,6 @@ const run = () => { cancelAnimationFrame(raf); if (!calm && seen) raf = requestA
 function setMotion(on) { calm = !on; $('motion').setAttribute('aria-pressed', on); document.documentElement.classList.toggle('calm', calm); run(); }
 $('replay').onclick = () => play();
 $('motion').onclick = () => { setMotion(calm); try { localStorage.motion = calm ? 'off' : 'on'; } catch {} play(); };
-system.addEventListener('change', () => { if (!asked && !saved()) { setMotion(!system.matches); play(); } });
 $('stage').addEventListener('pointermove', e => { const r = $('stage').getBoundingClientRect(); aim = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1]; });
 $('stage').addEventListener('pointerleave', () => aim = [0, 0]);
 // By name, not by stars: this list is a thank you, not a ranking.
