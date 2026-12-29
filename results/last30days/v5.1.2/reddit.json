@@ -1,0 +1,57 @@
+{
+  "tool": "last30days",
+  "version": "v5.1.2",
+  "site": "reddit",
+  "date": "2026-12-29T14:55:23Z",
+  "checks": [
+    "search"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 15.482,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1889,
+      "wall": "Reddit refused its searches: “HTTP 403: Blocked”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 15.46,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1886,
+      "wall": "Reddit refused its searches: “HTTP 403: Blocked”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 15.924,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1889,
+      "wall": "Reddit refused its searches: “HTTP 403: Blocked”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 17.989,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1889,
+      "wall": "Reddit refused its searches: “HTTP 403: Blocked”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 11.54,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 2001,
+      "wall": "Reddit refused its searches: “HTTP 403: Blocked”."
+    }
+  ]
+}

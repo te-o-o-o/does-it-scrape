@@ -2,7 +2,7 @@
   "tool": "last30days",
   "version": "v5.1.2",
   "site": "youtube",
-  "date": "2026-12-28T16:53:32Z",
+  "date": "2026-12-29T14:55:23Z",
   "checks": [
     "search"
   ],
@@ -10,28 +10,28 @@
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 72.443,
-      "bytes": 11932
+      "seconds": 52.954,
+      "bytes": 12378
     },
     {
       "outcome": "pass",
-      "seconds": 56.419,
-      "bytes": 14291
+      "seconds": 44.7,
+      "bytes": 14288
     },
     {
       "outcome": "pass",
-      "seconds": 36.959,
-      "bytes": 13693
+      "seconds": 47.301,
+      "bytes": 12687
     },
     {
       "outcome": "pass",
-      "seconds": 61.966,
-      "bytes": 11935
+      "seconds": 41.531,
+      "bytes": 12571
     },
     {
       "outcome": "pass",
-      "seconds": 45.748,
-      "bytes": 13693
+      "seconds": 47.305,
+      "bytes": 12571
     }
   ]
 }

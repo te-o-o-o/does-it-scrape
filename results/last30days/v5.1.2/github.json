@@ -2,7 +2,7 @@
   "tool": "last30days",
   "version": "v5.1.2",
   "site": "github",
-  "date": "2026-12-28T17:06:14Z",
+  "date": "2026-12-29T14:55:23Z",
   "checks": [
     "search"
   ],
@@ -10,27 +10,27 @@
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 9.481,
+      "seconds": 11.909,
       "bytes": 14153
     },
     {
       "outcome": "pass",
-      "seconds": 5.683,
+      "seconds": 6.114,
       "bytes": 14156
     },
     {
       "outcome": "pass",
-      "seconds": 6.624,
-      "bytes": 14155
+      "seconds": 7.412,
+      "bytes": 14156
     },
     {
       "outcome": "pass",
-      "seconds": 6.433,
-      "bytes": 14155
+      "seconds": 8.206,
+      "bytes": 14153
     },
     {
       "outcome": "pass",
-      "seconds": 5.632,
+      "seconds": 7.456,
       "bytes": 14155
     }
   ]

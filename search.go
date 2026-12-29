@@ -23,7 +23,13 @@ type lookup struct {
 	title func(link string) (string, error)
 }
 
+// Without an account no tool has given us a link on these two: until one does,
+// a result there cannot be confirmed, and nothing is saved.
+var noLookup = func(link string) (string, error) { return "", errors.New("we don't know how to confirm " + link) }
+
 var searchable = map[string]lookup{
+	"x":      {regexp.MustCompile(`https://(?:x|twitter)\.com/\w+/status/\d+`), noLookup},
+	"amazon": {regexp.MustCompile(`https://www\.amazon\.com/(?:[\w-]+/)?dp/\w{10}`), noLookup},
 	"youtube": {regexp.MustCompile(`https://www\.youtube\.com/watch\?v=[\w-]{11}`), func(link string) (string, error) {
 		var r struct{ Title string }
 		err := getJSON("https://www.youtube.com/oembed?format=json&url="+url.QueryEscape(link), &r)

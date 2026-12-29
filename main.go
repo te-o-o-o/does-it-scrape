@@ -348,6 +348,9 @@ func verdict(as []attempt, login, unnamed bool) string {
 		if unnamed {
 			return "blocked"
 		}
+		if !slices.ContainsFunc(as, func(a attempt) bool { return !refused(a.Wall) }) {
+			return "blocked" // promised, but the site turned it away each time: that depends on the connection too
+		}
 		return "broken"
 	}
 	return "unreliable"

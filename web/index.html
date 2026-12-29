@@ -141,6 +141,8 @@ const ICON = {"github":"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 
 const DATA = /*DATA*/null; // filled in by `does-it-scrape page`
 const VERDICT = {works:'pass', unreliable:'flaky', 'needs-login':'login', blocked:'blocked', broken:'fail'};
 const LABEL = {pass:'Works', flaky:'Unreliable', fail:'Broken', login:'Needs your login', blocked:'Blocked', none:'Not tested'};
+// A tool that takes a topic can never open a given page: that is not a test we forgot.
+const status = (t, v) => v === 'none' && !Object.values(t.commands).flat().some(c => c.includes('://')) ? 'Searches only' : LABEL[v];
 const WHY = {fail:'Its README promises this site.', login:'Its README asks for an account here. We use none.', blocked:'Its README never names this site.'};
 const OUTCOME = {pass:'Expected data', partial:'Part of the data', missing:'Data missing', error:'Error', timeout:'Timed out'}, tone = c => c === 'pass' ? 'pass' : 'fail';
 const SITES = DATA.sites, TOOLS = DATA.tools;
@@ -201,7 +203,7 @@ function render() {
   }));
   $('how').replaceChildren(...tool.notes.map(h => el('li', '', h)));
   const head = el('tr'), thead = el('thead'), body = el('tbody'); head.append(el('th', '', 'Site'), ...TOOLS.map(t => { const th = el('th', t === tool ? 'mine' : '', t.name); th.append(el('small', '', `Works on ${count(t)}`)); return th; })); thead.append(head);
-  body.append(...SITES.map(s => { const tr = el('tr'), th = el('th'); th.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon(s.id)}"/></svg>`), s.name); tr.append(th, ...TOOLS.map(t => { const v = verdict(t, s), td = el('td', v + (t === tool ? ' mine' : ''), LABEL[v]); if (v !== 'none') td.append(el('small', '', secs(median(tries(t, s))))); return td; })); return tr; }));
+  body.append(...SITES.map(s => { const tr = el('tr'), th = el('th'); th.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon(s.id)}"/></svg>`), s.name); tr.append(th, ...TOOLS.map(t => { const v = verdict(t, s), td = el('td', v + (t === tool ? ' mine' : ''), status(t, v)); if (v !== 'none') td.append(el('small', '', secs(median(tries(t, s))))); return td; })); return tr; }));
   $('history').replaceChildren(thead, body);
 }
 const MARK = {pass: 'M7.5 12.5l3 3 6-7', partial: 'M7.5 12h9', missing: 'M8.5 8.5l7 7M15.5 8.5l-7 7', error: 'M8.5 8.5l7 7M15.5 8.5l-7 7', timeout: 'M12 7.5V12l3 2'};
@@ -219,10 +221,10 @@ function evidence(i) {
     }
     row(v === 'pass' ? 'What it brought back' : 'What we looked for', facts);
     row('How it reads this site', tool.how[site.id] ?? tool.how['*']);
-    if (WHY[v]) row('Why this verdict', WHY[v]);
+    if (WHY[v]) row('Why this verdict', v === 'blocked' && !tool.unnamed?.includes(site.id) ? 'Its README promises this site, but the site refused every attempt.' : WHY[v]);
     row('Tested on ' + tool.version, day(r.date), true); row('Size of its answer', weight(median(r.attempts.map(t => ({seconds: t.bytes})))), true);
   } else row('Result', `We have none for ${tool.name} on this site yet.`);
-  $('evTitle').textContent = tool.name + ' on ' + site.name; $('evVerdict').textContent = r ? `${LABEL[v]}, ${r.attempts.filter(t => t.outcome === 'pass').length} of ${r.attempts.length} attempts` : LABEL[v]; $('evVerdict').className = $('kanji').className = v; $('kanji').textContent = KANJI[v];
+  $('evTitle').textContent = tool.name + ' on ' + site.name; $('evVerdict').textContent = r ? `${LABEL[v]}, ${r.attempts.filter(t => t.outcome === 'pass').length} of ${r.attempts.length} attempts` : status(tool, v); $('evVerdict').className = $('kanji').className = v; $('kanji').textContent = KANJI[v];
   $('evidence').replaceChildren(dl, ...(r ? [el('pre', '', tool.commands[site.id].join('\n'))] : []));
   $('attempts').replaceChildren(...tries(tool, site).map((t, n) => { const li = el('li', tone(t.outcome)); li.style.setProperty('--i', n); li.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="${MARK[t.outcome]}"/></svg>`), el('b', '', OUTCOME[t.outcome]), el('small', '', `Attempt ${n + 1}, ${secs(t.seconds)}`)); return li; }));
 }
@@ -253,7 +255,7 @@ const bar = () => $('tools').children[TOOLS.indexOf(tool)].querySelector('.score
 function play() {
   for (const i of bar()) i.className = '';
   began = calm ? 0 : performance.now(); $('summary').textContent = 'Testing ' + tool.name; waves = []; ended = 0; freed = false;
-  state = SITES.map((s, i) => { const v = tries(tool, s).length ? null : 'none'; label(i, v ? LABEL[v] : 'Locked', v || ''); return {tries: [], v, at: 0, last: null}; }); woven = 0; $('tools').offsetWidth; weave(0); // the read makes a new portrait come apart instead of vanishing
+  state = SITES.map((s, i) => { const v = tries(tool, s).length ? null : 'none'; label(i, v ? status(tool, v) : 'Locked', v || ''); return {tries: [], v, at: 0, last: null}; }); woven = 0; $('tools').offsetWidth; weave(0); // the read makes a new portrait come apart instead of vanishing
   shots = SITES.flatMap((s, i) => tries(tool, s).map(({outcome: code}, n, all) => ({i, n, code, of: all.length, start: began + 950 + n * GAP + (i * 7 % SITES.length) / SITES.length * GAP * 1.6})));
   layout(); if (calm) { shots.forEach(k => hit(k, 0)); draw(STILL); }
 }
@@ -651,7 +653,7 @@ if (DATA.live) {
      when something else is about to start. */
   leave = quiet => {
     if (!own) return; const p = prior, here = form.contains(document.activeElement); trip?.abort(); trip = own = prior = null; clearInterval(timer); rest(); root.classList.remove('turns', 'solo'); $('tools').style.minHeight = ''; $('replay').textContent = 'Replay the test'; tool = p.tool; spun = calm ? -1e9 : performance.now(); render(); chosen();
-    if (quiet) return; if (!p.state.every(s => s.v)) play(); else { ({state, shots} = p); waves = []; began = ended = calm ? 0 : performance.now(); freed = true; state.forEach((s, i) => label(i, LABEL[s.v], s.v)); sum(); woven = SITES.filter(s => verdict(tool, s) === 'pass').length / SITES.length; layout(); still(); }
+    if (quiet) return; if (!p.state.every(s => s.v)) play(); else { ({state, shots} = p); waves = []; began = ended = calm ? 0 : performance.now(); freed = true; state.forEach((s, i) => label(i, status(tool, s.v), s.v)); sum(); woven = SITES.filter(s => verdict(tool, s) === 'pass').length / SITES.length; layout(); still(); }
     if (here) send.focus({preventScroll: true});
   };
   function rest() { root.classList.remove('trying'); send.textContent = 'Run'; input.readOnly = how.disabled = false; }

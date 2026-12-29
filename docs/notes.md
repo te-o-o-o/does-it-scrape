@@ -10,15 +10,15 @@ Verified on macOS (Apple silicon) only.
 - **A 200 is not a success.** Scrapling reports "Content successfully saved" for Reddit's "Prove your humanity" page. Only the expected facts count.
 - **Our own checks can fail too.** Confirming GitHub results through its API used up the 60 anonymous calls an hour, and last30days looked unreliable. The runner now saves nothing when it cannot confirm a result.
 - **Compare tools on a hard site back to back.** Reddit on 2026-12-29, same connection, no login: crawl4ai 5/5, agent-reach 0/5, scrapling 0/5.
-- **last30days on Reddit is not published yet.** It found 0 threads in 5 runs, but the web searches it relies on were throttled and Arctic Shift, the archive it reads threads from, answered HTTP 500. Still to do: a run with the archive up, and one with links given through `--reddit-threads`, as its host agent does.
+- **last30days on Reddit depends on the connection.** 0/5 on 2026-12-29 with two topics: Reddit answered its search with 403, and the three free web search engines it falls back on throttled it, maybe because of our own tests that day. To run again from another connection.
 - **GitHub tests share 60 anonymous API calls an hour.** agent-reach (20 calls a series) and last30days both use them. Check the quota before a series: RATE_LIMITED after a day of testing is our doing.
 - **curl is the yardstick.** Plain `curl -sL`, no browser identity. If it passes, the site is easy and a pass there says little about a scraper: control page, GitHub, YouTube and TikTok on 2026-12-29.
 - **Give every tool the same patience.** crawl4ai looked blocked on TikTok until it got a wait time (`delay_before_return_html=8`), as Scrapling had with `--network-idle`. With it, the Cloudflare demo still fails.
 - **agent-reach on TikTok answers `ok: true` with an empty text.** Two series, 0/5 each. A trial just before did bring back the caption, without the author. The five answers may all come from Jina's cache.
-- **last30days is not tested on X and Amazon**: they need a key, a login or a paid service. Its TikTok search found no web search it could use for free: not published, like Reddit.
+- **last30days does not start on X and Amazon** without a login, a key or a paid service. On TikTok its README asks for a key and calls the free way best effort: it found no web search to use. All three are `needs-login`. We could not confirm a result on X or Amazon either: `search.go` has no lookup for them yet.
 - **The VM disk (20 GB) fills up with old images.** `update` ends with a cleanup: it keeps the image of each recipe and of each pending review, and removes everything else in our VM, base images included. A failed build also leaves a stopped container that holds its layers (5 GB after two days), so containers go first. A lock on the VM folder keeps it from running during a test.
 - **`update` reads the latest version from the redirect of `/releases/latest`**, not from the API: the 60 anonymous calls an hour are for the tests.
-- **`update` only tests sites that already have a result.** The first series on a site is run and read by hand, so last30days on Reddit and TikTok stays out.
+- **`update` only tests sites that already have a result.** The first series on a site is run and read by hand.
 - **`update` keeps the old results** when the install fails, an answer cannot be checked or the control page fails: the problem may be ours. A failure with no known reason in `wall.go` waits for a review even if the verdict is the same.
 - **Amazon answers plain curl from time to time**: 2/5, 1/5, then 0/5 within minutes on 2026-12-29. A verdict that moves there is not always news.
 - **`try` and the tests share the same code and commands.** A site without a command of its own gets the one for the control page.
@@ -34,7 +34,7 @@ Verified on macOS (Apple silicon) only.
 
 `results/<tool>/<version>/<site>.json`, one file per series:
 
-- `verdict`: `works` (all attempts), `unreliable` (some), and with none: `incomplete` (some of the facts, never all), `needs-login` (its README asks for an account, we use none), `blocked` (its README never names this site) or `broken` (a promise not kept).
+- `verdict`: `works` (all attempts), `unreliable` (some), and with none: `incomplete` (some of the facts, never all), `needs-login` (its README asks for an account, we use none), `blocked` (its README never names this site, or the site refused every attempt) or `broken` (a promise not kept).
 - `checks`: what was asked: `page`, `post`, `thread`, `repo`, `info`, `subtitles`, `product`, `video`, or `search` (one of its results was confirmed by the site).
 - `attempts[]`: `outcome` (`pass`, `partial`, `missing`, `error`, `timeout`), `seconds`, and `missing` for the facts that were not found.
 
