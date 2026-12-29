@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400&text=%E6%96%BD%E9%8C%A0%E8%A7%A3%E4%B8%8D%E5%AE%89%E5%AE%9A%E8%A6%81%E8%AA%8D%E8%A8%BC%E6%8B%92%E5%90%A6%E6%9C%AA%E6%A4%9C%E5%BE%85%E6%A9%9F%E6%8E%A5%E7%B6%9A%E5%8F%97%E4%BF%A1&display=swap" rel="stylesheet">
 <style>
-:root{--ground:#0a1113;--well:#0f191c;--line:#1d2b2d;--wire:#4b6866;--text:#e8f1ee;--muted:#8ba3a0;--pass:#7fe3c6;--flaky:#eebb6a;--fail:#ff6f60;--login:#93bcf7;--blocked:#d6a3cb;--coat:#dde6e2;--font:Saira,sans-serif}
+:root{--ground:#0a1113;--well:#0f191c;--line:#1d2b2d;--wire:#4b6866;--text:#e8f1ee;--muted:#8ba3a0;--pass:#7fe3c6;--flaky:#eebb6a;--fail:#ff6f60;--login:#93bcf7;--blocked:#d6a3cb;--coat:#dde6e2;--font:Saira,sans-serif;--big:clamp(26px,2.9vw,42px);--sky:20px}
 *{box-sizing:border-box}
 html{background:var(--ground);scrollbar-color:var(--line) var(--ground)}
 body{margin:0;overflow-x:clip;background:var(--ground);color:var(--text);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
@@ -17,12 +17,12 @@ body{margin:0;overflow-x:clip;background:var(--ground);color:var(--text);font:15
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left}
 :focus-visible{outline:1.5px solid var(--text);outline-offset:4px}
 h1,h2,p,ul,ol,dl,dd{margin:0;padding:0} ol,ul{list-style:none}
-h1{font-size:clamp(26px,2.9vw,42px);line-height:1.2;font-weight:300;font-stretch:112%;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:var(--big);line-height:1.2;font-weight:300;font-stretch:112%;letter-spacing:-.01em;text-wrap:balance}
 /* The kanji sit over their letter, so nothing moves; the font is loaded with only the signs we use. */
 #word{display:inline-block;white-space:nowrap;color:var(--wire)} #word i{position:relative;font-style:normal} #word .on{color:var(--pass);animation:opened .5s} @keyframes opened{from{color:var(--wire)}} .calm #word .on{animation:none} #word [data-x]{color:transparent} #word [data-x]::after{content:attr(data-x);position:absolute;left:50%;top:50%;translate:-50% -50%;font:400 .62em/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;color:var(--muted)} #word .on[data-x]::after{color:var(--pass)}
-h2{font-size:18px;line-height:1.3;font-weight:500;margin-bottom:16px}
+h2{font-size:26px;line-height:1.25;font-weight:300;font-stretch:112%;margin-bottom:20px}
 .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
-.top{text-align:center;display:grid;justify-items:center;gap:5px;padding-block:20px 16px} .brand{justify-self:start;display:flex;align-items:center;gap:10px;padding:6px 0;font-weight:600;font-stretch:115%;color:inherit;text-decoration:none} .brand svg{width:20px;height:20px;fill:currentColor} .brand:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.top{position:relative;text-align:center;display:grid;justify-items:center;gap:8px;padding-block:var(--sky) 16px} .brand{justify-self:start;display:flex;align-items:center;gap:10px;padding:6px 0;font-weight:600;font-stretch:115%;color:inherit;text-decoration:none} .brand svg{width:20px;height:20px;fill:currentColor} .brand:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .lead,.trend p{color:var(--muted)}
 .tools{display:flex;justify-content:center;gap:28px;padding-top:6px} .pick{display:grid;justify-items:center;width:136px;color:var(--muted);transition:color .4s} .pick:hover,.pick[aria-pressed=true]{color:var(--text)}
 .face{position:relative;width:72px;height:72px;margin-bottom:7px;display:grid;place-items:center} .face svg{width:60px;height:60px;fill:currentColor;stroke:currentColor;stroke-width:.6;opacity:.6;transition:opacity .9s,scale .6s cubic-bezier(.16,1,.3,1)} .face circle{stroke:none} .pick:hover svg{opacity:.85} .pick[aria-pressed=true] svg{opacity:1;scale:1.08}
@@ -43,33 +43,33 @@ h2{font-size:18px;line-height:1.3;font-weight:500;margin-bottom:16px}
 .tag svg{width:11px;height:14px;overflow:visible;flex:none} .tag path{fill:none;stroke:currentColor;stroke-width:1.5;transform-origin:2.5px 6px;transition:transform .7s cubic-bezier(.16,1,.3,1)} .tag rect{fill:currentColor}
 .flaky path{transform:translateY(-2px)} .tag.pass path{transform:translateY(-1.6px) scaleX(-1)}
 .pass{--v:var(--pass)} .flaky{--v:var(--flaky)} .fail{--v:var(--fail)} .login{--v:var(--login)} .blocked{--v:var(--blocked)} .none{--v:var(--muted)}
-.result{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;padding-block:22px 0} #summary{font-size:19px;font-weight:500;margin-right:6px}
+.result{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;padding-block:22px 0} #summary{font-size:19px;padding-block:4.5px;margin-right:6px} #summary b{white-space:nowrap;font-weight:600;color:var(--pass)}
 .result button{padding:6px 14px;border:1px solid var(--wire);transition:border-color .3s,background .3s} .result button:hover{border-color:var(--text);background:var(--well)}
-#motion{display:flex;align-items:center;gap:9px} #motion i{width:22px;height:10px;border:1px solid currentColor;border-radius:6px;position:relative} #motion i::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:currentColor;top:1px;left:1px;transition:transform .3s} #motion[aria-pressed=true] i::after{transform:translateX(12px)}
-.notes{margin-top:52px;padding-top:36px;border-top:1px solid var(--line)} .how{columns:2;column-gap:56px} .how li{break-inside:avoid}
+#motion{position:absolute;right:32px;top:var(--sky);display:flex;align-items:center;gap:9px;padding:6px 0;color:var(--muted);transition:color .3s} #motion:hover{color:var(--text)} #motion i{width:22px;height:10px;border:1px solid currentColor;border-radius:6px;position:relative} #motion i::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:currentColor;top:1px;left:1px;transition:transform .3s} #motion[aria-pressed=true] i::after{transform:translateX(12px)}
+.notes{margin-top:64px;padding-top:56px;border-top:1px solid var(--line)} .how{columns:2;column-gap:56px} .how li{break-inside:avoid}
 /* The dive: no box. The bubble itself comes forward, and what it knows is laid out around it. */
 html:has(dialog[open]){overflow:hidden}
 .dive{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--text);overflow:hidden auto;overscroll-behavior:contain} .dive::backdrop{background:none} #deep,#rig{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .around{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) min(32vw,46vh,400px) minmax(0,1fr);gap:0 clamp(40px,7vw,120px);align-items:center;max-width:1320px;margin:auto;padding:64px 32px} .orb{position:relative;aspect-ratio:1}
-.about{justify-self:end;width:min(100%,330px)} .about h2{font-size:30px;font-weight:300;font-stretch:112%;line-height:1.2;margin-bottom:4px} .about>p{color:var(--v);font-size:17px;margin-bottom:22px} .about dl{grid-template-columns:1fr;gap:2px} .about dt{font-size:13px} .about dd{margin-bottom:12px;color:var(--text)} .facts li{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:start;padding:2px 0} .facts svg{width:16px;height:16px;margin-top:3px;fill:none;stroke:var(--v);stroke-width:1.8} .facts small{color:var(--muted);font-size:13px;line-height:23px;font-variant-numeric:tabular-nums}
-.shots{display:grid;gap:22px;width:min(100%,300px)} .shots li{display:grid;grid-template-columns:24px 1fr;gap:0 14px;align-items:center} .shots svg{width:24px;height:24px;fill:none;stroke:var(--v);stroke-width:1.2;grid-row:span 2} .shots b{font-weight:400;color:var(--v);line-height:1.35} .shots small{color:var(--muted);font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums}
+.about{justify-self:end;width:min(100%,330px)} .about h2{font-size:30px;line-height:1.2;margin-bottom:6px;text-wrap:balance} .about>p{color:var(--v);font-size:19px;margin-bottom:30px} .about dl{grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px} .about dl div{grid-column:1/-1} .about dl .half{grid-column:auto} .about dt{font-size:13px;margin-bottom:2px} .about dd{color:var(--text)} .facts li{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:start;padding:2px 0} .facts svg{width:16px;height:16px;margin-top:3px;fill:none;stroke:var(--v);stroke-width:1.8} .facts small{color:var(--muted);font-size:13px;line-height:23px;font-variant-numeric:tabular-nums}
+.shots{display:grid;gap:28px;width:min(100%,300px)} .shots li{display:grid;grid-template-columns:24px 1fr;gap:0 14px;align-items:center} .shots svg{width:24px;height:24px;fill:none;stroke:var(--v);stroke-width:1.2;grid-row:span 2} .shots b{font-weight:400;color:var(--v);line-height:1.35} .shots small{color:var(--muted);font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums}
 .about,.shots li,.shut,#kanji{animation:rise .7s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(.35s + var(--i,0)*.09s)} @keyframes rise{from{opacity:0;translate:0 8px}} .dive :is(.about,.shots,.shut,#kanji){transition:opacity .22s} .dive.out :is(.about,.shots,.shut,#kanji){opacity:0} .calm .dive *{animation:none!important}
 .shut{position:fixed;z-index:1;top:22px;right:26px;width:44px;height:44px;display:grid;place-items:center;color:var(--muted);transition:color .3s,opacity .22s} .shut:hover{color:var(--text)} .shut svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.2;transition:rotate .5s cubic-bezier(.16,1,.3,1)} .shut:hover svg{rotate:90deg}
 #evTitle,#evVerdict{position:relative} .mask{position:absolute;inset:0;overflow:hidden} #kanji,#rigKanji{position:absolute;top:0;left:-6px;writing-mode:vertical-rl;font:400 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;letter-spacing:.35em;color:var(--v,var(--muted));transition:color .8s}
-.how li{padding:8px 0;border-bottom:1px solid var(--line)} td small{font-size:13px;color:var(--muted);margin-left:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.how li{padding:11px 0;border-bottom:1px solid var(--line)} td small{font-size:13px;color:var(--muted);margin-left:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin-bottom:12px} dt{color:var(--muted)} dd{overflow-wrap:anywhere;color:var(--v)}
 pre{margin:16px 0 0;padding:11px 13px;background:var(--well);font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .thanks p{max-width:68ch} .heart{width:17px;height:17px;margin-left:3px;vertical-align:-3px;fill:none;stroke:var(--pass);stroke-width:1.6;stroke-linejoin:round} .thanks .credit{margin-top:24px;font-size:13px;color:var(--muted);overflow-wrap:anywhere} .thanks .credit a{display:inline;color:inherit;text-decoration:underline}
-.thanks a:hover,.thanks a:hover span{color:var(--pass)} .thanks a{color:var(--text);text-decoration:none;display:flex;justify-content:space-between;gap:16px} .thanks span{color:var(--muted)} .trend{margin-top:64px} .trend p{margin:-8px 0 14px} .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%} th,td{text-align:left;font-weight:400;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap} thead th{color:var(--muted)} td{color:var(--v)} th svg{width:14px;height:14px;fill:var(--muted);margin-right:11px;vertical-align:-2px}
-footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
+.thanks a:hover,.thanks a:hover span{color:var(--pass)} .thanks a{color:var(--text);text-decoration:none;display:flex;justify-content:space-between;gap:16px} .thanks span{color:var(--muted)} .trend{margin-top:96px} .trend p{margin:-10px 0 24px} .scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%} th,td{text-align:left;font-weight:400;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap} tr>:first-child{padding-left:0} thead th{color:var(--muted);vertical-align:bottom} thead small{display:block;white-space:nowrap;font-size:13px} table .mine{background:var(--well)} thead .mine{color:var(--text)} td{color:var(--v)} th svg{width:14px;height:14px;fill:var(--muted);margin-right:11px;vertical-align:-2px}
+footer.wrap{color:var(--muted);padding-block:64px 56px;font-size:14px}
 .calm *{transition:none!important}
 /* The bench: the scraper itself comes forward. Doors on its left, the link below, the answer on its right. */
 .ball{position:absolute;border-radius:50%;translate:-50% -50%} #rigKanji{font-size:16px;left:-8px} .bench .around{grid-template-rows:auto auto;align-content:center;row-gap:34px;padding-block:44px}
-.doors{justify-self:end;text-align:right} .doors h2{font-size:30px;font-weight:300;font-stretch:112%;line-height:1.2;margin-bottom:4px} .doors>p{color:var(--muted);margin-bottom:16px}
-.door{display:flex;align-items:center;justify-content:flex-end;gap:12px;width:100%;min-height:36px;color:var(--muted);transition:color .3s} .door svg{width:16px;height:16px;fill:currentColor} .door:hover,.door[aria-pressed=true]{color:var(--text)} .door:disabled{opacity:.4;cursor:default;color:var(--muted)}
+.doors{justify-self:end;text-align:right} .doors h2{font-size:30px;line-height:1.2;margin-bottom:4px} .doors>p{color:var(--muted);margin-bottom:20px}
+.door{display:flex;align-items:center;justify-content:flex-end;gap:12px;width:100%;min-height:36px;color:var(--muted);transition:color .3s} .door svg{width:16px;height:16px;fill:var(--v,currentColor)} .door:hover,.door[aria-pressed=true]{color:var(--text)} .door:disabled{opacity:.4;cursor:default;color:var(--muted)}
 /* Every block has a fixed place, sized for our longest command: choosing a site must not move anything. */
-.answer{align-self:start;margin-top:84px;width:min(100%,330px)} .answer h3{display:grid;grid-template-columns:24px 1fr;gap:14px;margin:0 0 18px;font-size:20px;line-height:24px;font-weight:500;color:var(--v,var(--text))} .answer h3:is(.pass,.flaky,.fail,.login,.blocked) path{stroke-width:1.4} .answer h3 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.2} .answer>:not(h3){margin-left:38px} .answer>p{color:var(--muted)} .answer dl{grid-template-columns:78px 1fr;gap:4px 14px;margin:14px 0 0;color:var(--text)} .answer dd{color:var(--text);font-variant-numeric:tabular-nums}
+.answer{align-self:start;margin-top:84px;width:min(100%,330px)} .answer h3{display:grid;grid-template-columns:24px 1fr;gap:14px;margin:0 0 18px;font-size:20px;line-height:24px;font-weight:500;color:var(--v,var(--text))} .answer h3:is(.pass,.flaky,.fail,.login,.blocked) path{stroke-width:1.4} .answer h3 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.2} .answer>:not(h3){margin-left:38px} .answer>p{color:var(--muted)} .answer dl{grid-template-columns:70px 1fr;gap:8px 12px;margin-block:14px 0;color:var(--text)} .answer dd{color:var(--text);font-variant-numeric:tabular-nums}
 .address{grid-column:1/-1;justify-self:center;width:min(100%,680px)} .label{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)} .line{display:flex;align-items:stretch;gap:14px} .line input{flex:1;min-width:0;height:46px;padding:0;border:0;border-bottom:1px solid var(--wire);border-radius:0;background:none;color:var(--text);font:400 17px var(--font);outline:0;transition:border-color .3s} .line input:focus{border-color:var(--text)} .line input[aria-invalid=true]{border-color:var(--fail)} .line input::placeholder{color:var(--muted)}
 .line button{width:146px;text-align:center;padding:0;border:1px solid var(--wire);transition:border-color .3s,background .3s} .line button:hover{border-color:var(--text);background:var(--well)} #linkError{color:#b3271a} .address pre{height:82px;overflow:auto;margin-top:14px} #cmd b{font-weight:600;color:var(--mark);background:var(--hot);box-shadow:0 0 0 2px var(--hot);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .bench :is(.doors,.answer,.address,#rigKanji){animation:rise .7s cubic-bezier(.16,1,.3,1) .35s backwards;transition:opacity .22s} .bench .address{animation-delay:.5s} .bench.out :is(.doors,.answer,.address,#rigKanji,.shut){opacity:0}
@@ -78,14 +78,15 @@ footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
 .address small button{min-height:0;padding:0;border:0;background:none;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* What the visitor chooses and does is printed like a terminal: pale green on ink. The plates are shadows, so they push nothing. */
 .bench h2{color:var(--hot);font-weight:400} .bench .door[aria-pressed=true]{color:var(--hot)} .bench .door[aria-pressed=true] span{background:var(--hot);box-shadow:0 0 0 4px var(--hot);color:var(--mark);-webkit-text-stroke:.4px} .bench .line input:focus{border-color:var(--hot)} .bench .line button{border-color:var(--hot);background:var(--hot);color:var(--mark);font-weight:500} .bench .line button:hover{background:var(--mark);color:var(--hot)} .bench ::selection{background:var(--hot);color:var(--mark)}
-@media(min-width:1000px){.top{position:relative;padding-bottom:10px} .brand{position:absolute;left:32px;top:20px} .stage{margin-top:18px}} /* the name shares the line of the title */
+@media(min-width:1000px){.top{padding-bottom:10px} .brand{position:absolute;left:32px} .brand,#motion{top:calc(var(--sky) + var(--big)*.6 - 17px)} .stage{margin-top:18px}} /* the name shares the line of the title */
 @media(max-width:1080px){.around{gap:0 44px}}
-@media(max-width:899px){.wrap{padding-inline:16px} .top{text-align:left;justify-items:start} .tools{justify-content:flex-start;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:14px 16px 6px;max-width:100vw} .pick{width:auto;flex:1 0 98px} .pick b{white-space:nowrap} .score{width:88%} .tool{position:static;margin:0;width:auto;text-align:left;padding:18px 0 14px 78px} .sites{margin-left:44px} .site .tag{justify-content:flex-start} .site.site{gap:10px;transform:none!important;position:relative;left:auto!important;top:auto!important;width:100%;flex-direction:row;text-align:left} .site .tag.tag{flex-direction:row} .site .tag.tag path{transform-origin:2.5px 6px} tbody th{white-space:nowrap!important} th svg{margin-right:7px!important}
-.result{justify-content:flex-start} #summary{width:100%} .how{columns:1} .around{grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:56px 24px 40px} .orb{width:190px;justify-self:center;order:-1} .about{display:contents} .about h2{margin:0} .about>p{margin:-24px 0 0} #evidence{order:1} .shots{order:2;width:auto;gap:16px} .shut{top:10px;right:10px} th,td{padding-right:8px;white-space:normal;font-size:14px}}
-@media(max-width:899px){#rigKanji{font-size:15px;left:-18px} .bench .around{row-gap:22px;padding:56px 24px 40px;grid-template-rows:none} .doors{order:0;justify-self:stretch;text-align:left} .doors ul{display:flex;flex-wrap:wrap;gap:4px 18px} .door{width:auto;min-height:44px;flex-direction:row-reverse} .address{order:1} .address pre{height:142px} .answer{order:2;width:auto;margin:0;min-height:210px} .line input{font-size:16px}}
+@media(min-width:900px) and (min-height:860px){.bench .around{row-gap:48px}}
+@media(max-width:899px){.wrap{padding-inline:16px} #motion{right:16px} .sites{display:grid;gap:10px} .top{text-align:left;justify-items:start} .tools{justify-content:flex-start;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:14px 16px 6px;max-width:100vw} .pick{width:auto;flex:1 0 98px} .pick b{white-space:nowrap} .score{width:88%} .tool{position:static;margin:0;width:auto;text-align:left;padding:18px 0 14px 78px} .sites{margin-left:44px} .site .tag{justify-content:flex-start} .site.site{gap:10px;transform:none!important;position:relative;left:auto!important;top:auto!important;width:100%;flex-direction:row;text-align:left} .site .tag.tag{flex-direction:row} .site .tag.tag path{transform-origin:2.5px 6px} tbody th{white-space:nowrap!important} th svg{margin-right:7px!important}
+.result{justify-content:flex-start} #summary{width:100%} .how{columns:1} .around{grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:56px 24px 40px} .orb{width:190px;justify-self:center;order:-1} .about{display:contents} .about h2{margin:0} .about>p{margin:-24px 0 0} #evidence{order:1} .shots{order:2;width:auto;gap:16px} .shut{top:10px;right:10px} th,td{padding-inline:8px;white-space:normal;font-size:14px}}
+@media(max-width:899px){#rigKanji{font-size:15px;left:-18px} .bench .around{row-gap:22px;padding:56px 24px 40px;grid-template-rows:none} .doors{order:0;justify-self:stretch;text-align:left} .doors ul{display:flex;flex-wrap:wrap;gap:4px 18px} .door{width:auto;min-height:44px;flex-direction:row-reverse} .address{order:1} .address pre{height:142px} .answer{order:2;width:auto;margin:0;min-height:210px} .line input{font-size:16px} .line button{width:96px}}
 /* Three groups: the question, the scrapers, the stage. Space separates them, and the row is as wide as the title. */
-@media(min-width:1081px){.tools{gap:55px}}
-@media(min-width:1081px) and (min-height:860px){.tools{padding-top:26px} .stage{margin-top:44px}}
+@media(min-width:1081px){.tools{gap:55px} table{table-layout:fixed}}
+@media(min-width:1081px) and (min-height:860px){:root{--sky:32px} .tools{padding-top:26px} .stage{margin-top:44px} #own{margin-top:16px}}
 /* On the local server the visitor's own link comes first. The field wears the colours of the bench: what you give is
    pale, what the page shows is dark. While a scraper runs it goes dark too, so the stage leads. */
 #own{display:flex;align-items:stretch;width:min(100%,900px);min-height:50px;margin:8px 0 6px;border:1px solid var(--wire);text-align:left;color:var(--text)} html:not(.trying) #own{background:var(--ground);border-color:var(--ground)} #own,#own>button{transition:background .5s,color .5s,border-color .5s} #own:has(#ownLink:focus-visible){outline:1.5px solid var(--coat);outline-offset:3px}
@@ -102,7 +103,9 @@ footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
 /* On the stage: the scraper, the site, then what came back. */
 #mine{position:absolute;inset:0;display:none} .turns #mine{display:block} #mine>*{animation:rise .7s cubic-bezier(.16,1,.3,1) .45s backwards} .calm #mine>*{animation:none}
 .end{position:absolute;width:220px;margin-left:-110px;text-align:center} .end b{display:block;font-weight:500;font-size:17px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.haul{position:absolute;left:57%;right:0;top:40px;bottom:26px;display:flex;flex-direction:column;justify-content:center} .haul p{color:var(--muted);max-width:46ch} .haul>p b{display:block;font-weight:500;font-size:19px;line-height:1.35;color:var(--text);margin-bottom:4px} .haul header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums} .haul header p{font-size:13px;line-height:1.4} .haul header b{display:block;font-weight:400;font-size:15px;color:var(--text)} .haul button{flex:none;padding:6px 14px;border:1px solid var(--wire);transition:border-color .3s,background .3s} .haul button:hover{border-color:var(--text);background:var(--well)} .haul pre{flex:1;min-height:0;margin:0;padding:14px 0;overflow:auto;background:none;scrollbar-width:thin}
+.haul{position:absolute;left:57%;right:0;top:40px;bottom:26px;display:flex;flex-direction:column;justify-content:center} .haul p{color:var(--muted);max-width:46ch} .haul>p b{display:block;font-weight:500;font-size:19px;line-height:1.35;color:var(--text);margin-bottom:4px} .haul header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums} .haul header p{font-size:13px;line-height:1.4} .haul header b{display:block;font-weight:500;font-size:17px;color:var(--text);margin-bottom:2px} .haul button{flex:none;padding:6px 14px;border:1px solid var(--wire);transition:border-color .3s,background .3s} .haul button:hover{border-color:var(--text);background:var(--well)} .haul pre{flex:1;min-height:0;margin:0;padding:18px 14px 36px 0;overflow:auto;background:none;color:#b9cac6;scrollbar-width:thin;mask:linear-gradient(#000 calc(100% - 44px),transparent)}
+/* A note sits on the axis of the wire: the text area is centred 37px lower than the two balls. */
+@media(min-width:900px){.haul>p{margin-bottom:74px}}
 @media(min-width:1081px){.solo.turns .tools{gap:55px}}
 @media(max-width:1080px){.turns .tools{gap:28px} .turns .pick:not(.first)::before,.turns .pick:not(.first)::after{left:-52px;width:76px} .pick .why{left:-10px;right:-10px}}
 @media(min-width:900px) and (max-height:780px){.live .lead{display:none} #own{min-height:46px;margin:2px 0} .live .result{padding-top:8px}}
@@ -110,13 +113,13 @@ footer.wrap{color:var(--muted);padding-block:40px 44px;font-size:14px}
 </style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="https://github.com/te-o-o-o/does-it-scrape" aria-label="does-it-scrape on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>does-it-scrape</a><h1 aria-label="The whole internet, one locked door at a time.">The whole internet, one <span id="word">locked</span> door at a time.</h1>
+<header class="wrap top"><a class="brand" href="https://github.com/te-o-o-o/does-it-scrape" aria-label="does-it-scrape on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>does-it-scrape</a><button id="motion"><i></i>Motion</button><h1 aria-label="The whole internet, one locked door at a time.">The whole internet, one <span id="word">locked</span> door at a time.</h1>
 <p class="lead">Every site has its lock. Find the open-source scraper that has the key.</p></header>
 <main class="wrap">
   <div class="tools" id="tools" role="group" aria-label="Choose a scraper"></div>
   <section class="stage" id="stage" aria-label="Test run"><canvas id="fx" aria-hidden="true"></canvas><button class="ball" id="ball" tabindex="-1" aria-hidden="true"></button><div class="tool" id="tool"></div>
     <div class="sites" id="sites" role="group" aria-label="Choose a site to see the evidence"></div></section>
-  <div class="result"><p id="summary" aria-live="polite"></p><button id="replay">Replay the test</button><button id="open" aria-haspopup="dialog">Try your own link</button><button id="motion"><i></i>Motion</button></div>
+  <div class="result"><p id="summary" aria-live="polite"></p><button id="replay">Replay the test</button><button id="open" aria-haspopup="dialog">Try your own link</button></div>
   <section class="notes"><h2>Good to know</h2><ul class="how" id="how"></ul></section>
   <section class="trend"><h2>Side by side</h2><p>Time is the median of the attempts.</p><div class="scroll"><table id="history"></table></div></section>
   <section class="trend thanks"><h2>Thanks</h2><p>Scraping is a very complex field: sites change all the time and defend themselves. This page gives an overall picture of the open-source scrapers people use today. Thank you to each of them, and to everyone who maintains them. <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.3 2.5 8.6A5 5 0 0 1 12 6.5a5 5 0 0 1 9.5 2.1c0 3.7-3 7-9.5 11.9z"/></svg></p><ul class="how" id="thanks"></ul><p class="credit">This product includes software developed by UncleCode (<a href="https://x.com/unclecode">https://x.com/unclecode</a>) as part of the Crawl4AI project (<a href="https://github.com/unclecode/crawl4ai">https://github.com/unclecode/crawl4ai</a>).</p></section>
@@ -141,7 +144,7 @@ const LABEL = {pass:'Works', flaky:'Unreliable', fail:'Broken', login:'Needs you
 // A tool that takes a topic can never open a given page: that is not a test we forgot.
 const status = (t, v) => v === 'none' && !Object.values(t.commands).flat().some(c => c.includes('://')) ? 'Searches only' : LABEL[v];
 const WHY = {fail:'Its README promises this site.', login:'Its README asks for an account here. We use none.', blocked:'Its README never names this site.'};
-const OUTCOME = {pass:'expected data', partial:'part of the data', missing:'data missing', error:'error', timeout:'timed out'}, tone = c => c === 'pass' ? 'pass' : 'fail';
+const OUTCOME = {pass:'Expected data', partial:'Part of the data', missing:'Data missing', error:'Error', timeout:'Timed out'}, tone = c => c === 'pass' ? 'pass' : 'fail';
 const SITES = DATA.sites, TOOLS = DATA.tools;
 const tries = (t, s) => t.results[s.id]?.attempts ?? [], verdict = (t, s) => VERDICT[t.results[s.id]?.verdict] ?? 'none';
 const median = a => { const s = a.map(t => t.seconds).sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -189,7 +192,7 @@ function aimFrom(b, d) {
 function render() {
   $('tools').replaceChildren(...TOOLS.map((t, n) => {
     const b = el('button', 'pick'), face = el('span', 'face'), score = el('span', 'score'), v = SITES.map(s => verdict(t, s)); face.append(portrait(v.filter(c => c === 'pass').length / v.length));
-    score.append(...v.map(c => el('i', c))); score.setAttribute('role', 'img'); score.setAttribute('aria-label', `works on ${v.filter(c => c === 'pass').length} of ${v.filter(c => c !== 'none').length} sites tested`);
+    score.append(...v.map(c => el('i', c))); score.setAttribute('role', 'img'); score.setAttribute('aria-label', `works on ${count(t)} sites tested`);
     b.append(face, el('b', '', t.name), el('span', 'stars', stars(t.stars) + ' stars'), score); b.setAttribute('aria-pressed', t === tool); b.onclick = () => choose(t);
     b.onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { e.preventDefault(); choose(TOOLS[(n + d + TOOLS.length) % TOOLS.length]); } }; return b;
   }));
@@ -199,14 +202,14 @@ function render() {
     b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => dive(i); b.onpointerenter = () => hover = i; b.onfocus = () => { if (b.matches(':focus-visible')) hover = i; }; b.onpointerleave = b.onblur = () => hover = -1; return b;
   }));
   $('how').replaceChildren(...tool.notes.map(h => el('li', '', h)));
-  const head = el('tr'), thead = el('thead'), body = el('tbody'); head.append(el('th', '', 'Site'), ...TOOLS.map(t => el('th', '', t.name))); thead.append(head);
-  body.append(...SITES.map(s => { const tr = el('tr'), th = el('th'); th.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon(s.id)}"/></svg>`), s.name); tr.append(th, ...TOOLS.map(t => { const v = verdict(t, s), td = el('td', v, status(t, v)); if (v !== 'none') td.append(el('small', '', secs(median(tries(t, s))))); return td; })); return tr; }));
+  const head = el('tr'), thead = el('thead'), body = el('tbody'); head.append(el('th', '', 'Site'), ...TOOLS.map(t => { const th = el('th', t === tool ? 'mine' : '', t.name); th.append(el('small', '', `Works on ${count(t)}`)); return th; })); thead.append(head);
+  body.append(...SITES.map(s => { const tr = el('tr'), th = el('th'); th.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon(s.id)}"/></svg>`), s.name); tr.append(th, ...TOOLS.map(t => { const v = verdict(t, s), td = el('td', v + (t === tool ? ' mine' : ''), status(t, v)); if (v !== 'none') td.append(el('small', '', secs(median(tries(t, s))))); return td; })); return tr; }));
   $('history').replaceChildren(thead, body);
 }
 const MARK = {pass: 'M7.5 12.5l3 3 6-7', partial: 'M7.5 12h9', missing: 'M8.5 8.5l7 7M15.5 8.5l-7 7', error: 'M8.5 8.5l7 7M15.5 8.5l-7 7', timeout: 'M12 7.5V12l3 2'};
 function evidence(i) {
   const site = SITES[i], r = tool.results[site.id], v = verdict(tool, site), dl = el('dl');
-  const row = (k, ...v) => { const dd = el('dd'); dd.append(...v); dl.append(el('dt', '', k), dd); };
+  const row = (k, v, half) => { const box = el('div', half ? 'half' : ''), dd = el('dd'); dd.append(v); box.append(el('dt', '', k), dd); dl.append(box); };
   if (r) {
     const walls = [...new Set(r.attempts.map(t => t.wall).filter(Boolean))], all = r.attempts.length;
     if (walls.length) row('What stood in the way', walls.join(' '));
@@ -218,11 +221,10 @@ function evidence(i) {
     }
     row(v === 'pass' ? 'What it brought back' : 'What we looked for', facts);
     row('How it reads this site', tool.how[site.id] ?? tool.how['*']);
-    row('Size of its answer', weight(median(r.attempts.map(t => ({seconds: t.bytes})))));
     if (WHY[v]) row('Why this verdict', v === 'blocked' && !tool.unnamed?.includes(site.id) ? 'Its README promises this site, but the site refused every attempt.' : WHY[v]);
-    row('Tested', `${day(r.date)}, ${tool.version}`);
+    row('Tested on ' + tool.version, day(r.date), true); row('Size of its answer', weight(median(r.attempts.map(t => ({seconds: t.bytes})))), true);
   } else row('Result', `We have none for ${tool.name} on this site yet.`);
-  $('evTitle').textContent = tool.name + ' on ' + site.name; $('evVerdict').textContent = status(tool, v); $('evVerdict').className = $('kanji').className = v; $('kanji').textContent = KANJI[v];
+  $('evTitle').textContent = tool.name + ' on ' + site.name; $('evVerdict').textContent = r ? `${LABEL[v]}, ${r.attempts.filter(t => t.outcome === 'pass').length} of ${r.attempts.length} attempts` : status(tool, v); $('evVerdict').className = $('kanji').className = v; $('kanji').textContent = KANJI[v];
   $('evidence').replaceChildren(dl, ...(r ? [el('pre', '', tool.commands[site.id].join('\n'))] : []));
   $('attempts').replaceChildren(...tries(tool, site).map((t, n) => { const li = el('li', tone(t.outcome)); li.style.setProperty('--i', n); li.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="${MARK[t.outcome]}"/></svg>`), el('b', '', OUTCOME[t.outcome]), el('small', '', `Attempt ${n + 1}, ${secs(t.seconds)}`)); return li; }));
 }
@@ -241,8 +243,10 @@ const label = (i, text, cls) => { const t = $('sites').children[i].querySelector
 function hit(k, now) {
   k.hit = true; const s = state[k.i]; s.tries[k.n] = {code: k.code, at: now}; s.last = s.tries[k.n];
   if (k.n === k.of - 1) { s.v = verdict(tool, SITES[k.i]); s.at = now; label(k.i, LABEL[s.v], s.v); bar()[k.i].className = s.v; }
-  if (state.every(q => q.v)) { const seen = state.filter(q => q.v !== 'none'); $('summary').textContent = `${tool.name} worked every time on ${seen.filter(q => q.v === 'pass').length} of ${seen.length} sites tested.`; }
+  if (state.every(q => q.v)) sum();
 }
+const count = t => { const v = SITES.map(s => verdict(t, s)); return `${v.filter(c => c === 'pass').length} of ${v.filter(c => c !== 'none').length}`; };
+const sum = () => $('summary').replaceChildren(`${tool.name} worked every time on `, el('b', '', count(tool)), ' sites tested.');
 // The state of the lock, as a Japanese door would say it: locked, unlocked, unstable, sign-in required, refused, not checked.
 const KANJI = {pass:'解錠', flaky:'不安定', fail:'施錠', login:'要認証', blocked:'拒否', none:'未検証'};
 
@@ -495,7 +499,7 @@ function plunge(now, T) {
   const bands = calm ? null : slip(now), g = deep.slip, codes = tries(tool, SITES[i]).map(t => t.outcome), cuts = codes.map((code, n) => code === 'pass' || calm ? [] : [t0 + 840 + deep.order[n] * 90, ...(g.at > t0 + 2000 && !out && Math.floor(g.at) % codes.length === n ? [g.at] : [])]); // when each cut wire sparks: once at first, then one of them with each glitch
   const kick = out ? 0 : cuts.flat().reduce((sum, t) => sum + fade(now, t, 130), 0); let glow = 0; decode(now); twitch(now, !!bands);
   const X = mix(o.left + p.x, c.left + c.width / 2, k) - kick * (2.5 + Math.sin(now * .11) * 1.5), Y = mix(o.top + p.y, c.top + c.height / 2, k), R = mix(p.r, c.width / 2, k); cx = front; cx.clearRect(0, 0, W, H);
-  cx.globalAlpha = k * .97; cx.fillStyle = C.ground; cx.fillRect(0, 0, W, H); cx.globalAlpha = 1;
+  cx.globalAlpha = k; cx.fillStyle = C.ground; cx.fillRect(0, 0, W, H); cx.globalAlpha = 1;
   // One wire for each attempt: it arrives if the data came back, and is cut short if not.
   if (!narrow()) [...$('attempts').children].forEach((li, n, all) => {
     const m = li.firstChild.getBoundingClientRect(), e = [m.left - 8, m.top + m.height / 2], g = (n - (all.length - 1) / 2) * .24, s = [X + Math.cos(g) * R * .97, Y + Math.sin(g) * R * .97], d = (e[0] - s[0]) * .5, ok = codes[n] === 'pass';
@@ -595,6 +599,7 @@ function bench() {
     $('benchTitle').textContent = tool.name; $('benchInfo').textContent = `${tool.version}, ${stars(tool.stars)} stars`; $('repo').href = tool.repo; $('repo').textContent = tool.repo.replace('https://', ''); $('linkLabel').textContent = topic ? 'A topic to search for' : 'A link to scrape'; $('link').placeholder = topic ? TOPIC : 'https://'; $('link').inputMode = topic ? 'text' : 'url';
     $('doors').replaceChildren(...list.map((s, i) => {
       const li = el('li'), b = el('button', 'door'); b.type = 'button'; b.append(el('span', '', s.name), svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon(s.id)}"/></svg>`)); b.disabled = topic && !tool.commands[s.id];
+      if (s.id && verdict(tool, s) !== 'none') { b.classList.add(verdict(tool, s)); b.title = LABEL[verdict(tool, s)]; } // the logo says at a glance where this scraper gets in
       b.onclick = () => { door = i; if (!topic) $('link').value = LINK[s.id] ?? ''; aimed(); if (!s.id) $('link').focus(); still(); }; li.append(b); return li;
     }));
     door = Math.max(0, SITES.findIndex(s => tool.commands[s.id] && s.id !== 'control')); $('link').value = topic ? TOPIC : LINK[SITES[door].id]; told = ''; aimed();
@@ -648,7 +653,7 @@ if (DATA.live) {
      when something else is about to start. */
   leave = quiet => {
     if (!own) return; const p = prior, here = form.contains(document.activeElement); trip?.abort(); trip = own = prior = null; clearInterval(timer); rest(); root.classList.remove('turns', 'solo'); $('tools').style.minHeight = ''; $('replay').textContent = 'Replay the test'; tool = p.tool; spun = calm ? -1e9 : performance.now(); render(); chosen();
-    if (quiet) return; if (!p.state.every(s => s.v)) play(); else { ({state, shots} = p); waves = []; began = ended = calm ? 0 : performance.now(); freed = true; state.forEach((s, i) => label(i, status(tool, s.v), s.v)); $('summary').textContent = p.said; woven = SITES.filter(s => verdict(tool, s) === 'pass').length / SITES.length; layout(); still(); }
+    if (quiet) return; if (!p.state.every(s => s.v)) play(); else { ({state, shots} = p); waves = []; began = ended = calm ? 0 : performance.now(); freed = true; state.forEach((s, i) => label(i, status(tool, s.v), s.v)); sum(); woven = SITES.filter(s => verdict(tool, s) === 'pass').length / SITES.length; layout(); still(); }
     if (here) send.focus({preventScroll: true});
   };
   function rest() { root.classList.remove('trying'); send.textContent = 'Run'; input.readOnly = how.disabled = false; }
@@ -657,7 +662,7 @@ if (DATA.live) {
     last = n; tool = TOOLS.find(t => t.name === n); if (!calm) { spun = at; way = way.map(() => Math.random() < .5 ? -1 : 1); } own.go = at + (own.lost ? 700 : 900); who.replaceChildren(el('b', '', n), el('span', 'tag', tool.version)); $('summary').textContent = 'Trying ' + n;
     const tick = () => { const s = (performance.now() - at) / 1000; picks[n].is.textContent = `Running ${Math.round(s)} s`; knit(b.querySelector('svg'), calm ? .5 : .9 * (1 - Math.exp(-s / 6))); }; tick(); timer = setInterval(tick, 500);
   }
-  const seal = v => { const t = {code: v === 'pass' ? 'pass' : 'missing', at: stamp()}; if (v === 'pass') { own.s.tries = [t]; own.of = 1; } own.s.last ??= t; own.s.v = v; own.s.at = stamp(); own.busy = false; };
+  const seal = v => { const t = {code: v === 'pass' ? 'pass' : 'missing', at: stamp()}; if (v === 'pass' || !own.s.tries.length) { own.s.tries = [t]; own.of = 1; } own.s.last ??= t; own.s.v = v; own.s.at = stamp(); own.busy = false; };
   // One JSON object per line, as they come.
   async function* ask(body, signal) {
     const res = await fetch('/try', {method: 'POST', signal, body: JSON.stringify(body)}); if (!res.ok) throw new Error(await res.text());
@@ -688,13 +693,13 @@ if (DATA.live) {
     for (const n of order) if (!tried.includes(n)) mark(n, 'spare');
     $('summary').textContent = v === 'blocked' ? `${t.tool} did not get ${topic() ? 'an answer' : 'the page'}.` : `${t.tool} got ${topic() ? 'an answer' : 'the page'}.`;
     const text = t.text.trim(); if (!text) { note('Nothing came back', alone && !topic() ? 'Choose “Each in turn” to send the others.' : ''); return; }
-    const head = el('header'), p = el('p'), out = el('pre', '', text); out.tabIndex = 0; p.append(el('b', '', `${secs(t.seconds)}, ${weight(t.bytes)}`), says); head.append(p); haul.replaceChildren(head, out);
+    const head = el('header'), p = el('p'), out = el('pre', '', text); out.tabIndex = 0; p.append(el('b', '', says), `${secs(t.seconds)}, ${weight(t.bytes)}`); head.append(p); haul.replaceChildren(head, out);
     if (left) { const next = el('button', '', 'Not good? Try the next'); next.type = 'button'; next.onclick = () => { send.focus({preventScroll: true}); start(to); }; head.append(next); }
   }
   form.onsubmit = e => {
     e.preventDefault(); if (trip) { leave(); return; }
     const to = address(input.value.trim(), topic()); if (!to) { bad.textContent = topic() ? 'Type a topic first' : 'Not a public web address'; input.setAttribute('aria-invalid', true); input.focus(); return; }
-    const again = own; prior ??= {tool, state, shots, said: $('summary').textContent}; alone = solo.b.checked; if (again) { own = null; root.classList.remove('turns', 'solo'); tool = prior.tool; render(); }
+    const again = own; prior ??= {tool, state, shots}; alone = solo.b.checked; if (again) { own = null; root.classList.remove('turns', 'solo'); tool = prior.tool; render(); }
     tried = []; order = alone ? [prior.tool.name] : DATA.order[SITES[whose(to)]?.id] ?? DATA.order['']; $('replay').textContent = 'Back to ' + prior.tool.name; lineUp(to, again); layout(); $('stage').scrollIntoView({block: 'nearest', behavior: calm ? 'auto' : 'smooth'}); start(to);
   };
   hand = (to, site) => { $('bench').addEventListener('close', () => { input.value = to; solo.b.checked = true; chosen(); if (topic()) where.value = site; send.focus({preventScroll: true}); form.requestSubmit(); }, {once: true}); unbench(); };
