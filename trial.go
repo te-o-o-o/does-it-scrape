@@ -216,7 +216,7 @@ func (t trial) says() string {
 	case t.Outcome == "unchecked":
 		return "Something came back, but the site did not confirm it."
 	case !t.Judged:
-		return "The scraper finished. We don't know this page, so there is no verdict: read it and judge."
+		return "Something came back, without any refusal we recognise. We don't know this page, so check the text."
 	case t.Outcome == "pass":
 		return "The expected data came back."
 	case t.Outcome == "partial":
