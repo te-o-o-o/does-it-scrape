@@ -1,6 +1,6 @@
 <h1 align="center">does-it-scrape</h1>
 
-<p align="center">We install the scrapers GitHub is excited about, point them at the sites they promise, and show what comes back.</p>
+<p align="center">Every site has its lock. Find the open-source scraper that has the key.</p>
 
 <p align="center"><sub>Go · zero dependencies · tested on macOS (Apple silicon) · MIT</sub></p>
 
