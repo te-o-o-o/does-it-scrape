@@ -54,6 +54,10 @@ html:has(dialog[open]){overflow:hidden}
 .around{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) min(32vw,46vh,400px) minmax(0,1fr);gap:0 clamp(40px,7vw,120px);align-items:center;max-width:1320px;margin:auto;padding:64px 32px} .orb{position:relative;aspect-ratio:1}
 .about{justify-self:end;width:min(100%,330px)} .about h2{font-size:30px;line-height:1.2;margin-bottom:6px;text-wrap:balance} .about>p{color:var(--v);font-size:19px;margin-bottom:30px} .about dl{grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px} .about dl div{grid-column:1/-1} .about dl .half{grid-column:auto} .about dt{font-size:13px;margin-bottom:2px} .about dd{color:var(--text)} .facts li{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:start;padding:2px 0} .facts svg{width:16px;height:16px;margin-top:3px;fill:none;stroke:var(--v);stroke-width:1.8} .facts small{color:var(--muted);font-size:13px;line-height:23px;font-variant-numeric:tabular-nums}
 .shots{display:grid;gap:28px;width:min(100%,300px)} .shots li{display:grid;grid-template-columns:24px 1fr;gap:0 14px;align-items:center} .shots svg{width:24px;height:24px;fill:none;stroke:var(--v);stroke-width:1.2;grid-row:span 2} .shots b{font-weight:400;color:var(--v);line-height:1.35} .shots small{color:var(--muted);font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums}
+/* Several tests on one site: each wire ends on a test, and the one chosen is explained on the left. */
+.many .shots{gap:22px;width:min(100%,330px)} .many .shots li{display:block} .many .about>p{margin-bottom:26px} .many h3{margin:0 0 14px;font-size:17px;line-height:1.35;font-weight:500}
+.case{display:grid;grid-template-columns:24px 1fr;gap:0 14px;align-items:center;width:100%;color:var(--muted);transition:color .3s} .case:hover,.case[aria-pressed=true]{color:var(--text)} .shots .case b{color:inherit} .shots .case[aria-pressed=true] b{font-weight:500} .shots .case small{display:flex;align-items:center;gap:10px;color:var(--v)} .case[aria-pressed=true] circle{fill:color-mix(in srgb,var(--v) 18%,transparent)}
+.pips{display:flex;gap:3px} .pips i{width:9px;height:3px;background:var(--v)} .runs{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums} .runs li{display:flex;gap:4px} .runs svg{width:14px;height:14px;margin-top:3px;fill:none;stroke:var(--v);stroke-width:2}
 .about,.shots li,.shut,#kanji{animation:rise .7s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(.35s + var(--i,0)*.09s)} @keyframes rise{from{opacity:0;translate:0 8px}} .dive :is(.about,.shots,.shut,#kanji){transition:opacity .22s} .dive.out :is(.about,.shots,.shut,#kanji){opacity:0} .calm .dive *{animation:none!important}
 .shut{position:fixed;z-index:1;top:22px;right:26px;width:44px;height:44px;display:grid;place-items:center;color:var(--muted);transition:color .3s,opacity .22s} .shut:hover{color:var(--text)} .shut svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.2;transition:rotate .5s cubic-bezier(.16,1,.3,1)} .shut:hover svg{rotate:90deg}
 #evTitle,#evVerdict{position:relative} .mask{position:absolute;inset:0;overflow:hidden} #kanji,#rigKanji{position:absolute;top:0;left:-6px;writing-mode:vertical-rl;font:400 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;letter-spacing:.35em;color:var(--v,var(--muted));transition:color .8s}
@@ -83,7 +87,7 @@ footer.wrap{color:var(--muted);padding-block:64px 56px;font-size:14px}
 @media(max-width:1080px){.around{gap:0 44px}}
 @media(min-width:900px) and (min-height:860px){.bench .around{row-gap:48px}}
 @media(max-width:899px){.wrap{padding-inline:16px} #motion{right:16px} .sites{display:grid;gap:10px} .top{text-align:left;justify-items:start} .tools{justify-content:flex-start;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:14px 16px 6px;max-width:100vw} .pick{width:auto;flex:1 0 98px} .pick b{white-space:nowrap} .score{width:88%} .tool{position:static;margin:0;width:auto;text-align:left;padding:18px 0 14px 78px} .sites{margin-left:44px} .site .tag{justify-content:flex-start} .site.site{gap:10px;transform:none!important;position:relative;left:auto!important;top:auto!important;width:100%;flex-direction:row;text-align:left} .site .tag.tag{flex-direction:row} .site .tag.tag path{transform-origin:2.5px 6px} tbody th{white-space:nowrap!important} th svg{margin-right:7px!important}
-.result{justify-content:flex-start} #summary{width:100%} .how{columns:1} .around{grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:56px 24px 40px} .orb{width:190px;justify-self:center;order:-1} .about{display:contents} .about h2{margin:0} .about>p{margin:-24px 0 0} #evidence{order:1} .shots{order:2;width:auto;gap:16px} .shut{top:10px;right:10px} th,td{padding-inline:8px;white-space:normal;font-size:14px}}
+.result{justify-content:flex-start} #summary{width:100%} .how{columns:1} .around{grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:56px 24px 40px} .orb{width:190px;justify-self:center;order:-1} .about{display:contents} .about h2{margin:0} .about>p{margin:-24px 0 0} #evidence{order:1} .shots{order:2;width:auto;gap:16px} .many .shots{order:1;width:auto;gap:6px} .many #evidence{order:2} .case{min-height:48px} .shut{top:10px;right:10px} th,td{padding-inline:8px;white-space:normal;font-size:14px}}
 @media(max-width:899px){#rigKanji{font-size:15px;left:-18px} .bench .around{row-gap:22px;padding:56px 24px 40px;grid-template-rows:none} .doors{order:0;justify-self:stretch;text-align:left} .doors ul{display:flex;flex-wrap:wrap;gap:4px 18px} .door{width:auto;min-height:44px;flex-direction:row-reverse} .address{order:1} .address pre{height:142px} .answer{order:2;width:auto;margin:0;min-height:210px} .line input{font-size:16px} .line button{width:96px}}
 /* Three groups: the question, the scrapers, the stage. Space separates them, and the row is as wide as the title. */
 @media(min-width:1081px){.tools{gap:55px} table{table-layout:fixed}}
@@ -210,32 +214,50 @@ function render() {
   $('history').replaceChildren(thead, body);
 }
 const MARK = {pass: 'M7.5 12.5l3 3 6-7', partial: 'M7.5 12h9', missing: 'M8.5 8.5l7 7M15.5 8.5l-7 7', error: 'M8.5 8.5l7 7M15.5 8.5l-7 7', timeout: 'M12 7.5V12l3 2'};
+const KIND = {page: 'A page', post: 'A post', thread: 'A long discussion', repo: 'A repository', info: 'A video', video: 'A video', subtitles: 'Its subtitles', product: 'A product', company: 'A company page', search: 'A search'};
+/* What we asked of this site. The first test gives the verdict. Harder ones come from `cases` in its result, when there are
+   any: {name, facts, commands, attempts, date}, with no attempts when the scraper was never made for it. */
+let trials = [], picked = 0;
+function tests(site) {
+  const r = tool.results[site.id]; if (!r) return [];
+  // An attempt that failed outright may list nothing as missing: only a pass, or a partial answer without this fact in its list, counts.
+  const got = (runs, key) => runs.filter(t => t.outcome === 'pass' || t.outcome === 'partial' && !(t.missing ?? []).includes(key)).length;
+  const first = {name: [...new Set(r.checks.map(c => KIND[c] ?? c))].join(', '), commands: tool.commands[site.id], attempts: r.attempts, date: r.date, facts: r.checks.flatMap(c => c === 'search' ? [{text: 'a search result the site confirms', got: got(r.attempts, 'search')}] : site.checks[c].map(f => ({text: `“${f}”`, got: got(r.attempts, `${c}: ${f}`)})))};
+  return [first, ...(r.cases ?? []).map(c => ({...c, facts: c.facts.map(f => ({text: f, got: got(c.attempts, f)}))}))].map(t => { const n = t.attempts.length, ok = t.attempts.filter(a => a.outcome === 'pass').length; return {...t, ok, v: !n ? 'none' : ok === n ? 'pass' : ok ? 'flaky' : 'fail'}; });
+}
+const stamped = (d, ring) => svg(`<svg viewBox="0 0 24 24" aria-hidden="true">${ring ? '<circle cx="12" cy="12" r="11"/>' : ''}<path d="${d}"/></svg>`), signOf = t => t.v === 'none' ? MARK.partial : MARK[t.ok ? 'pass' : 'missing'];
 function evidence(i) {
-  const site = SITES[i], r = tool.results[site.id], v = verdict(tool, site), dl = el('dl');
+  const site = SITES[i], r = tool.results[site.id], v = verdict(tool, site), many = (trials = tests(site)).length > 1; picked = 0;
+  $('evTitle').textContent = tool.name + ' on ' + site.name; $('evVerdict').className = $('kanji').className = v; $('kanji').textContent = KANJI[v]; $('dive').classList.toggle('many', many); $('evidence').style.minHeight = '';
+  $('evVerdict').textContent = many ? `${LABEL[v]}, ${trials.filter(t => t.v === 'pass').length} of ${trials.filter(t => t.v !== 'none').length} tests` : r ? `${LABEL[v]}, ${trials[0].ok} of ${r.attempts.length} attempts` : status(tool, v);
+  $('attempts').replaceChildren(...many ? trials.map((t, n) => {
+    const li = el('li', t.v), b = el('button', 'case'), said = el('small', '', t.v === 'none' ? 'Not made for this' : t.v === 'pass' ? 'Passed' : t.v === 'fail' ? 'Failed' : `${t.ok} of ${t.attempts.length}`), pips = el('span', 'pips');
+    pips.append(...t.attempts.map(a => el('i', tone(a.outcome)))); said.append(pips); b.type = 'button'; b.append(stamped(signOf(t), true), el('b', '', t.name), said); b.onclick = () => { detail(site, n); if (narrow()) $('evidence').scrollIntoView({block: 'nearest', behavior: calm ? 'auto' : 'smooth'}); if (calm) draw(STILL); }; li.append(b); return li;
+  }) : tries(tool, site).map((t, n) => { const li = el('li', tone(t.outcome)); li.append(stamped(MARK[t.outcome], true), el('b', '', OUTCOME[t.outcome]), el('small', '', `Attempt ${n + 1}, ${secs(t.seconds)}`)); return li; }));
+  detail(site, 0);
+}
+// One test, on the left. The others wait on the right, at the end of their wire.
+function detail(site, n) {
+  const t = trials[n], v = verdict(tool, site), dl = el('dl'), many = trials.length > 1; picked = n;
   const row = (k, v, half) => { const box = el('div', half ? 'half' : ''), dd = el('dd'); dd.append(v); box.append(el('dt', '', k), dd); dl.append(box); };
-  if (r) {
-    const walls = [...new Set(r.attempts.map(t => t.wall).filter(Boolean))], all = r.attempts.length;
+  if (many) [...$('attempts').children].forEach((li, j) => li.firstChild.setAttribute('aria-pressed', j === n));
+  if (t) {
+    const all = t.attempts.length, walls = [...new Set(t.attempts.map(a => a.wall).filter(Boolean))], facts = el('ul', 'facts');
     if (walls.length) row('What stood in the way', walls.join(' '));
-    const facts = el('ul', 'facts');
-    for (const c of r.checks) for (const f of c === 'search' ? ['a search result the site confirms'] : site.checks[c]) {
-      // An attempt that failed outright may list nothing as missing: only a pass, or a partial answer without this fact in its list, counts.
-      const got = r.attempts.filter(t => t.outcome === 'pass' || t.outcome === 'partial' && !(t.missing ?? []).includes(`${c}: ${f}`)).length, li = el('li', got === all ? 'pass' : got ? 'flaky' : 'fail');
-      li.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MARK[got ? 'pass' : 'missing']}"/></svg>`), el('span', '', c === 'search' ? f : `“${f}”`), el('small', '', `${got}/${all}`)); facts.append(li);
-    }
-    row(v === 'pass' ? 'What it brought back' : 'What we looked for', facts);
+    for (const f of t.facts) { const li = el('li', !all ? 'none' : f.got === all ? 'pass' : f.got ? 'flaky' : 'fail'); li.append(stamped(all ? MARK[f.got ? 'pass' : 'missing'] : MARK.partial), el('span', '', f.text), el('small', '', all ? `${f.got}/${all}` : '')); facts.append(li); }
+    row(t.v === 'pass' ? 'What it brought back' : 'What we looked for', facts);
+    if (many && all) { const runs = el('ul', 'runs'); runs.append(...t.attempts.map(a => { const li = el('li', tone(a.outcome)), s = stamped(MARK[a.outcome]); s.firstChild.setAttribute('aria-label', OUTCOME[a.outcome]); s.firstChild.setAttribute('role', 'img'); s.firstChild.removeAttribute('aria-hidden'); li.append(s, secs(a.seconds)); return li; })); row('Its attempts', runs); }
     row('How it reads this site', tool.how[site.id] ?? tool.how['*']);
-    if (WHY[v]) row('Why this verdict', v === 'blocked' && !tool.unnamed?.includes(site.id) ? 'Its README promises this site, but the site refused every attempt.' : WHY[v]);
-    row('Tested on ' + tool.version, day(r.date), true); row('Size of its answer', weight(median(r.attempts.map(t => ({seconds: t.bytes})))), true);
+    if (!n && WHY[v]) row('Why this verdict', v === 'blocked' && !tool.unnamed?.includes(site.id) ? 'Its README promises this site, but the site refused every attempt.' : WHY[v]);
+    if (all) { row('Tested on ' + tool.version, day(t.date), true); row('Size of its answer', weight(median(t.attempts.map(a => ({seconds: a.bytes})))), true); }
   } else row('Result', `We have none for ${tool.name} on this site yet.`);
-  $('evTitle').textContent = tool.name + ' on ' + site.name; $('evVerdict').textContent = r ? `${LABEL[v]}, ${r.attempts.filter(t => t.outcome === 'pass').length} of ${r.attempts.length} attempts` : status(tool, v); $('evVerdict').className = $('kanji').className = v; $('kanji').textContent = KANJI[v];
-  $('evidence').replaceChildren(dl, ...(r ? [el('pre', '', tool.commands[site.id].join('\n'))] : []));
-  $('attempts').replaceChildren(...tries(tool, site).map((t, n) => { const li = el('li', tone(t.outcome)); li.style.setProperty('--i', n); li.append(svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="${MARK[t.outcome]}"/></svg>`), el('b', '', OUTCOME[t.outcome]), el('small', '', `Attempt ${n + 1}, ${secs(t.seconds)}`)); return li; }));
+  $('evidence').replaceChildren(...many ? [el('h3', '', t.name)] : [], dl, ...t?.commands?.length ? [el('pre', '', t.commands.join('\n'))] : []);
 }
 /* The clicked bubble leaves its place in the graph, grows to the centre, and flies back when the dive ends. */
 function dive(i) {
   const now = calm ? 0 : performance.now(); shots.forEach(k => { if (k.i === i && !k.hit) hit(k, now); }); // still under test: show how it ended
   evidence(i); hover = -1; const wires = [...$('attempts').children], order = wires.map((_, n) => n); if (!calm) order.sort(() => Math.random() - .5); wires.forEach((li, n) => li.style.setProperty('--i', order[n]));
-  deep = {i, at: now, out: 0, come: pick(), long: any(1100, 1500), way: Math.random() < .5 ? -1 : 1, order, words: calm ? [] : [$('evTitle'), $('evVerdict')].map(encode)}; $('kanji').style.cssText = ''; $('dive').classList.remove('out'); $('dive').showModal(); $('dive').scrollTop = 0; layout(); if (calm) draw(STILL);
+  deep = {i, at: now, out: 0, come: pick(), long: any(1100, 1500), way: Math.random() < .5 ? -1 : 1, order, words: calm ? [] : [$('evTitle'), $('evVerdict')].map(encode)}; $('kanji').style.cssText = ''; $('dive').classList.remove('out'); $('dive').showModal(); $('dive').scrollTop = 0; if (trials.length > 1 && !narrow()) { const tall = trials.map((_, n) => { detail(SITES[i], n); return $('evidence').offsetHeight; }); $('evidence').style.minHeight = Math.max(...tall) + 'px'; detail(SITES[i], 0); } layout(); /* room for the longest test: choosing one moves nothing */ if (calm) draw(STILL);
 }
 function surface() { if (!deep || deep.out) return; if (calm) { $('dive').close(); return; } deep.out = performance.now(); $('dive').classList.add('out'); }
 $('shut').onclick = surface; $('dive').addEventListener('cancel', e => { e.preventDefault(); surface(); });
@@ -503,18 +525,19 @@ function plunge(now, T) {
   const {i, at: t0, out} = deep, p = spots[i], o = $('stage').getBoundingClientRect(), c = $('orb').getBoundingClientRect(), W = innerWidth, H = innerHeight;
   const q = out ? Math.min(1, (now - out) / 620) : 0; if (q >= 1) { $('dive').close(); return; }
   const k = calm ? 1 : out ? 1 - (q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2) : ease(now, t0, 1100), there = calm ? 1 : out ? Math.max(0, 1 - q * 3) : 1;
-  const bands = calm ? null : slip(now), g = deep.slip, codes = tries(tool, SITES[i]).map(t => t.outcome), cuts = codes.map((code, n) => code === 'pass' || calm ? [] : [t0 + 840 + deep.order[n] * 90, ...(g.at > t0 + 2000 && !out && Math.floor(g.at) % codes.length === n ? [g.at] : [])]); // when each cut wire sparks: once at first, then one of them with each glitch
+  const bands = calm ? null : slip(now), g = deep.slip, many = trials.length > 1, codes = many ? trials.map(t => t.v === 'fail' ? 'missing' : 'pass') : tries(tool, SITES[i]).map(t => t.outcome), cuts = codes.map((code, n) => code === 'pass' || calm ? [] : [t0 + 840 + deep.order[n] * 90, ...(g.at > t0 + 2000 && !out && Math.floor(g.at) % codes.length === n ? [g.at] : [])]); // when each cut wire sparks: once at first, then one of them with each glitch
   const kick = out ? 0 : cuts.flat().reduce((sum, t) => sum + fade(now, t, 130), 0); let glow = 0; decode(now); twitch(now, !!bands);
   const X = mix(o.left + p.x, c.left + c.width / 2, k) - kick * (2.5 + Math.sin(now * .11) * 1.5), Y = mix(o.top + p.y, c.top + c.height / 2, k), R = mix(p.r, c.width / 2, k); cx = front; cx.clearRect(0, 0, W, H);
   cx.globalAlpha = k; cx.fillStyle = C.ground; cx.fillRect(0, 0, W, H); cx.globalAlpha = 1;
-  // One wire for each attempt: it arrives if the data came back, and is cut short if not.
+  // One wire for each test, or for each attempt when there is only one test: it arrives if the data came back, and is cut short if not.
   if (!narrow()) [...$('attempts').children].forEach((li, n, all) => {
-    const m = li.firstChild.getBoundingClientRect(), e = [m.left - 8, m.top + m.height / 2], g = (n - (all.length - 1) / 2) * .24, s = [X + Math.cos(g) * R * .97, Y + Math.sin(g) * R * .97], d = (e[0] - s[0]) * .5, ok = codes[n] === 'pass';
+    const m = li.querySelector('svg').getBoundingClientRect(), lit = many && n === picked, dim = many && !lit ? .6 : 1, e = [m.left - 8, m.top + m.height / 2], g = (n - (all.length - 1) / 2) * .24, s = [X + Math.cos(g) * R * .97, Y + Math.sin(g) * R * .97], d = (e[0] - s[0]) * .5, ok = codes[n] === 'pass';
     const go = (calm ? 1 : ease(now, t0 + 420 + deep.order[n] * 90, 1300)) * there; if (go < .01) return;
     const P = measure(Array.from({length: 31}, (_, j) => { const t = j / 30, u = 1 - t; return [u*u*u*s[0] + 3*u*u*t*(s[0] + d) + 3*u*t*t*(e[0] - d) + t*t*t*e[0], (u*u*u + 3*u*u*t) * s[1] + (3*u*t*t + t*t*t) * e[1]]; })), part = (a, b) => Array.from({length: 25}, (_, j) => at(P, mix(a, b, j / 24)));
-    if (ok) { stroke(part(0, go), C.pass, .8, .6 * there); if (!calm) for (let j = 0; j < 3; j++) { // data coming in: the bubble lights up a little as each grain lands
+    if (many && trials[n].v === 'none') stroke(part(0, go), C.wire, .7, (lit ? 1 : .6) * there, [2, 5]);
+    else if (ok) { stroke(part(0, go), many ? C[trials[n].v] : C.pass, lit ? 1.3 : .8, (lit ? 1 : .6 * dim) * there); if (!calm) for (let j = 0; j < 3; j++) { // data coming in: the bubble lights up a little as each grain lands
       const f = (T * .2 + n * .37 + j * .29) % 1, on = there * ease(now, t0 + 1400, 1500), [u, v] = at(P, 1 - f), land = Math.exp(-f * 22) * on; disc(u, v, 1.2, C.text, Math.min(1, f * 6, (1 - f) * 5) * .85 * on); disc(...s, 1 + land * 2, C.text, land); glow += land * .3; } }
-    else { stroke(part(0, go * .46), C.fail, .8, .7 * there); stroke(part(.56, .56 + go * .44), C.fail, .7, .3 * there, [2, 5]); const [u, v] = at(P, go * .46); disc(u, v, 1.8, C.fail, there); if (!out) cuts[n].forEach(t => spark(u, v, now - t, n)); }
+    else { stroke(part(0, go * .46), C.fail, lit ? 1.3 : .8, (lit ? 1 : .7 * dim) * there); stroke(part(.56, .56 + go * .44), C.fail, .7, .3 * there, [2, 5]); const [u, v] = at(P, go * .46); disc(u, v, 1.8, C.fail, there); if (!out) cuts[n].forEach(t => spark(u, v, now - t, n)); }
   });
   orb(now, i, X, Y, R, mix(p.turn, p.turn > 0 ? Math.PI : -Math.PI, k), k, bands, Math.min(.6, glow)); specks(now, i, X, Y, R); cx = main;
 }
