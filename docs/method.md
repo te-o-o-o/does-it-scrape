@@ -39,6 +39,8 @@ Reading a post and reading its comments are not equally hard, so each case has i
 
 We test a tool again when it has a new release, or when its results are more than 7 days old, 30 for the harder cases. If a verdict changes with a new release, we test the old version again on the same day: if it now gets the same verdict, the site or the connection changed, not the tool. A person reads the logs before a changed verdict is published.
 
+Each time, we install the tool from scratch as its docs say, so it gets what a new user gets that day. **We never choose a version for its parts**: agent-reach asks for one exact yt-dlp, last30days takes the latest, and we test each one like that. We note the versions of the main parts (yt-dlp, the browser or what drives it, Python) with the results. When a verdict changes, they tell whether the tool, one of its parts or the site moved.
+
 ## How each tool reads pages
 
 - **curl**: one HTTP request, no browser. It is our yardstick: if curl gets the page, the site is easy.

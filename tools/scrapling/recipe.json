@@ -2,6 +2,7 @@
   "repo": "https://github.com/D4Vinci/Scrapling",
   "version": "v0.5.4",
   "unnamed": ["youtube", "reddit", "x", "amazon", "tiktok", "instagram", "linkedin"],
+  "parts": ["sh", "-c", "echo python $(python3 -V | cut -d' ' -f2); pip list --format=freeze | grep -E '^(playwright|patchright|curl_cffi)=' | sed 's/==/ /'"],
   "sites": {
     "control": {
       "page": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "get", "https://www.rfc-editor.org/rfc/rfc2324.html", "out.md"]

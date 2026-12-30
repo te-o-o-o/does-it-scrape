@@ -2,6 +2,7 @@
   "repo": "https://github.com/unclecode/crawl4ai",
   "version": "v0.9.7",
   "unnamed": ["youtube", "reddit", "cloudflare", "x", "amazon", "tiktok", "instagram", "linkedin"],
+  "parts": ["sh", "-c", "echo python $(python3 -V | cut -d' ' -f2); pip list --format=freeze | grep -E '^(playwright|patchright)=' | sed 's/==/ /'"],
   "sites": {
     "control": {
       "page": ["crwl", "crawl", "https://www.rfc-editor.org/rfc/rfc2324.html", "-o", "markdown"]

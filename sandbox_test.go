@@ -170,7 +170,7 @@ func TestSearchIsConfirmed(t *testing.T) {
 	searchable["youtube"] = lookup{was.url, func(string) (string, error) { return title, down }}
 	f.runs(`echo "Real title https://www.youtube.com/watch?v=aaaaaaaaaaa"`)
 	rec := recipe{Version: "v1.0", Sites: map[string]map[string][]string{"youtube": {searchCheck: {"demo", recipeTopic}}}}
-	run := func() ([]result, error) { return series("demo", rec, []string{"youtube"}, 2) }
+	run := func() ([]result, error) { return series("demo", rec, []string{"youtube"}, 2, false) }
 
 	if rs, err := run(); err != nil || len(rs) != 1 || rs[0].Verdict != "works" {
 		t.Errorf("confirmed: %+v, %v", rs, err)

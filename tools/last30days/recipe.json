@@ -2,6 +2,7 @@
   "repo": "https://github.com/mvanhorn/last30days-skill",
   "version": "v5.1.2",
   "login": ["x", "amazon", "tiktok", "instagram", "linkedin"],
+  "parts": ["sh", "-c", "echo python $(python3 -V | cut -d' ' -f2); echo yt-dlp $(yt-dlp --version); echo deno $(deno --version | head -1 | cut -d' ' -f2)"],
   "sites": {
     "github": {
       "search": ["python3", "skill/skills/last30days/scripts/last30days.py", "Claude Code", "--search", "github", "--emit", "json", "--no-browser-cookies"]
