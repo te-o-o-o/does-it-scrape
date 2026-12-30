@@ -3,7 +3,8 @@
   "promise": "Give your AI agent eyes to see the entire internet.",
   "notes": [
     "Reads web pages through Jina Reader, an outside service.",
-    "Its README asks for an account on Reddit and X. We test without one."
+    "Its README asks for an account on Reddit, X and Instagram. We test without one.",
+    "On LinkedIn it only opens job offers. They expire, so we have no lasting page to test it on."
   ],
   "how": {
     "*": "Asks Jina Reader, an outside service, to read the page for it.",

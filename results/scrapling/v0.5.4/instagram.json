@@ -1,0 +1,37 @@
+{
+  "tool": "scrapling",
+  "version": "v0.5.4",
+  "site": "instagram",
+  "date": "2026-12-30T13:26:02Z",
+  "checks": [
+    "post"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 4.892,
+      "bytes": 13046
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.896,
+      "bytes": 13046
+    },
+    {
+      "outcome": "pass",
+      "seconds": 4.408,
+      "bytes": 13046
+    },
+    {
+      "outcome": "pass",
+      "seconds": 4.231,
+      "bytes": 13046
+    },
+    {
+      "outcome": "pass",
+      "seconds": 4.364,
+      "bytes": 13046
+    }
+  ]
+}

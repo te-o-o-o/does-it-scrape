@@ -74,12 +74,14 @@ func publicLink(s string) (string, error) {
 }
 
 var hosts = map[string]*regexp.Regexp{
-	"youtube": regexp.MustCompile(`(^|\.)(youtube\.com|youtu\.be)$`),
-	"github":  regexp.MustCompile(`^(www\.)?github\.com$`),
-	"reddit":  regexp.MustCompile(`(^|\.)(reddit\.com|redd\.it)$`),
-	"x":       regexp.MustCompile(`(^|\.)(x|twitter)\.com$`),
-	"amazon":  regexp.MustCompile(`(^|\.)amazon\.(com|[a-z]{2}|com?\.[a-z]{2})$`),
-	"tiktok":  regexp.MustCompile(`(^|\.)tiktok\.com$`),
+	"youtube":   regexp.MustCompile(`(^|\.)(youtube\.com|youtu\.be)$`),
+	"github":    regexp.MustCompile(`^(www\.)?github\.com$`),
+	"reddit":    regexp.MustCompile(`(^|\.)(reddit\.com|redd\.it)$`),
+	"x":         regexp.MustCompile(`(^|\.)(x|twitter)\.com$`),
+	"amazon":    regexp.MustCompile(`(^|\.)amazon\.(com|[a-z]{2}|com?\.[a-z]{2})$`),
+	"tiktok":    regexp.MustCompile(`(^|\.)tiktok\.com$`),
+	"instagram": regexp.MustCompile(`(^|\.)instagram\.com$`),
+	"linkedin":  regexp.MustCompile(`(^|\.)linkedin\.com$`),
 }
 
 func siteOf(link string) string {

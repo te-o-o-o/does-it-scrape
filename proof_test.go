@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 )
 
@@ -79,5 +80,26 @@ func TestSiteHasTheLastWord(t *testing.T) {
 	}
 	if got := send("Just a moment..."); got.problem() == "" {
 		t.Errorf("a real refusal: %+v", got)
+	}
+}
+
+func TestJobSearch(t *testing.T) {
+	const search = "https://www.linkedin.com/jobs/search-results/?keywords=php+symfony&geoId=1"
+	offer := func(id string) string {
+		return "[Developer](https://fr.linkedin.com/jobs/view/developer-at-acme-" + id + "?trk=x)\n"
+	}
+	three := offer("4500000001") + offer("4500000002") + offer("4500000003")
+	for name, c := range map[string]struct {
+		out  string
+		want bool
+	}{
+		"offers":            {"PHP and Symfony jobs\n" + three, true},
+		"same offer thrice": {"PHP and Symfony jobs\n" + strings.Repeat(offer("4500000001"), 3), false},
+		"another search":    {"Java jobs\n" + three, false},
+		"sign-in page":      {"Sign in to see PHP and Symfony jobs", false},
+	} {
+		if got := proven("linkedin", search, c.out); got != c.want {
+			t.Errorf("%s: got %v", name, got)
+		}
 	}
 }

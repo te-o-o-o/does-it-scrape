@@ -1,7 +1,7 @@
 {
   "repo": "https://github.com/D4Vinci/Scrapling",
   "version": "v0.5.4",
-  "unnamed": ["youtube", "reddit", "x", "amazon", "tiktok"],
+  "unnamed": ["youtube", "reddit", "x", "amazon", "tiktok", "instagram", "linkedin"],
   "sites": {
     "control": {
       "page": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "get", "https://www.rfc-editor.org/rfc/rfc2324.html", "out.md"]
@@ -26,6 +26,12 @@
     },
     "tiktok": {
       "video": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.tiktok.com/@scout2015/video/6718335390845095173", "out.md", "--network-idle"]
+    },
+    "instagram": {
+      "post": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.instagram.com/p/BsOGulcndj-/", "out.md", "--network-idle"]
+    },
+    "linkedin": {
+      "company": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.linkedin.com/company/github", "out.md", "--network-idle"]
     }
   }
 }

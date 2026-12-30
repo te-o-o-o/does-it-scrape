@@ -1,0 +1,57 @@
+{
+  "tool": "last30days",
+  "version": "v5.1.2",
+  "site": "instagram",
+  "date": "2026-12-30T13:27:08Z",
+  "checks": [
+    "search"
+  ],
+  "verdict": "needs-login",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 10.636,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1446,
+      "wall": "Without a key, it found no web search to use and brought back no video."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 9.019,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1449,
+      "wall": "Without a key, it found no web search to use and brought back no video."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 9.303,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1448,
+      "wall": "Without a key, it found no web search to use and brought back no video."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 8.855,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1449,
+      "wall": "Without a key, it found no web search to use and brought back no video."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 5.754,
+      "missing": [
+        "search: no result confirmed by the site"
+      ],
+      "bytes": 1563,
+      "wall": "Without a key, it found no web search to use and brought back no video."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "tool": "crawl4ai",
+  "version": "v0.9.7",
+  "site": "instagram",
+  "date": "2026-12-30T13:27:24Z",
+  "checks": [
+    "post"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 12.807,
+      "bytes": 14399
+    },
+    {
+      "outcome": "pass",
+      "seconds": 11.763,
+      "bytes": 14399
+    },
+    {
+      "outcome": "pass",
+      "seconds": 13.291,
+      "bytes": 14399
+    },
+    {
+      "outcome": "pass",
+      "seconds": 11.902,
+      "bytes": 14399
+    },
+    {
+      "outcome": "pass",
+      "seconds": 13.479,
+      "bytes": 14399
+    }
+  ]
+}
