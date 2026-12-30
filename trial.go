@@ -174,7 +174,7 @@ func runTrial(ctx context.Context, tool, input, where string, step func(string))
 	for _, check := range slices.Sorted(maps.Keys(cmds)) {
 		t.Commands = append(t.Commands, shown(cmds[check]))
 	}
-	image, unlock, err := prepare(ctx, tool, rec.Version, step)
+	image, unlock, err := prepare(ctx, tool, rec.Version, false, step)
 	if err != nil {
 		return t, errors.Join(ctx.Err(), err)
 	}

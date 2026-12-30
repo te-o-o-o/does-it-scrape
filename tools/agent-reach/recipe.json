@@ -1,6 +1,7 @@
 {
   "repo": "https://github.com/Panniantong/Agent-Reach",
   "version": "v1.6.3",
+  "parts": ["sh", "-c", "p=$HOME/.local/share/uv/tools/agent-reach/bin/python; echo python $($p -V | cut -d' ' -f2); echo yt-dlp $($p -m yt_dlp --version); echo chromium $(chromium --version | cut -d' ' -f2); $p -c \"import json,os; [print(n, t['version']) for n, t in json.load(open(os.path.expanduser('~/.agent-reach/state.json')))['tools'].items() if n in ('node', 'opencli')]\""],
   "sites": {
     "cloudflare": {
       "page": ["agent-reach", "read", "https://www.scrapingcourse.com/cloudflare-challenge"]

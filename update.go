@@ -1,9 +1,11 @@
 package main
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -42,8 +44,9 @@ func update() error {
 		if err := updateTool(tool); err != nil {
 			errs = append(errs, fmt.Errorf("%s: %w", tool, err))
 		}
+		errs = append(errs, cleanup()) // after each one: the disk cannot hold every tool twice
 	}
-	return errors.Join(append(errs, cleanup())...)
+	return errors.Join(errs...)
 }
 
 func updateTool(tool string) error {
@@ -96,7 +99,7 @@ func updateTool(tool string) error {
 	fmt.Printf("%s: testing %s (published: %s)\n", tool, latest, rec.Version)
 	next := rec
 	next.Version = latest
-	results, err := series(tool, next, ids, minAttempts)
+	results, err := series(tool, next, ids, minAttempts, true)
 	if err != nil {
 		return fmt.Errorf("old results kept: %w", err)
 	}
@@ -110,21 +113,25 @@ func updateTool(tool string) error {
 			changed = append(changed, r.key())
 		}
 	}
-	again := map[string]string{}
+	again := map[string]result{}
 	if len(changed) > 0 && latest != rec.Version {
 		fmt.Printf("%s: testing %s again on %s\n", tool, rec.Version, strings.Join(changed, ", "))
-		before, err := series(tool, rec, changed, minAttempts)
+		before, err := series(tool, rec, changed, minAttempts, false)
 		if err != nil { // the new results are still worth a review
 			fmt.Fprintln(os.Stderr, tool+":", err)
 		}
 		for _, r := range before {
-			again[r.key()] = r.Verdict
+			again[r.key()] = r
 		}
 	}
 	rev := review{Previous: rec.Version, Version: latest, Results: results}
 	for _, r := range results {
 		if was := old[r.key()].Verdict; r.Verdict != was {
-			rev.Changes = append(rev.Changes, fmt.Sprintf("%s: %s -> %s, %s", r.key(), was, r.Verdict, cause(rec.Version, latest, was, r.Verdict, again[r.key()])))
+			before := again[r.key()]
+			if latest == rec.Version {
+				before = old[r.key()]
+			}
+			rev.Changes = append(rev.Changes, fmt.Sprintf("%s: %s -> %s, %s", r.key(), was, r.Verdict, cause(rec.Version, latest, was, r.Verdict, again[r.key()].Verdict, moved(before.Parts, r.Parts))))
 		} else if why := unready(r); why != "" {
 			rev.Changes = append(rev.Changes, r.key()+": "+why)
 		}
@@ -155,19 +162,37 @@ func stale(rs map[string]result, now time.Time) bool {
 }
 
 // cause compares with what the old version gets today. again is "" when it was
-// not tested.
-func cause(from, to, was, now, again string) string {
+// not tested, parts is what moved inside the tool, or "".
+func cause(from, to, was, now, again, parts string) string {
 	switch {
+	case from == to && parts != "":
+		return "same version, but not the same parts (" + parts + "), so the cause is unclear"
 	case from == to:
 		return "same version, so the site or the connection changed"
 	case again == "":
 		return from + " could not be tested again, so the cause is unknown"
 	case again == now:
 		return from + " now gets the same, so the site or the connection changed"
+	case again == was && parts != "":
+		return from + " still gets the old verdict, so the new version changed it, or one of its parts (" + parts + ")"
 	case again == was:
 		return from + " still gets the old verdict, so the new version changed it"
 	}
 	return from + " now gets " + again + ", so the cause is unclear"
+}
+
+// moved lists the parts that are not the same in two installs.
+func moved(before, after map[string]string) string {
+	if before == nil && after != nil {
+		return "those of the last test were not noted"
+	}
+	var list []string
+	for _, name := range slices.Sorted(maps.Keys(after)) {
+		if before[name] != after[name] {
+			list = append(list, fmt.Sprintf("%s %s -> %s", name, cmp.Or(before[name], "none"), after[name]))
+		}
+	}
+	return strings.Join(list, ", ")
 }
 
 // unready says why a result cannot go on the page yet, or "".

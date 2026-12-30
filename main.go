@@ -48,6 +48,7 @@ type recipe struct {
 	Version string                         `json:"version"`
 	Sites   map[string]map[string][]string `json:"sites"`   // site -> check name -> command
 	Cases   map[string]map[string][]string `json:"cases"`   // same, for harder checks a visitor's link never goes through; an empty command: the tool was never made for it
+	Parts   []string                       `json:"parts"`   // prints what the tool installed for itself, one "name version" a line
 	Login   []string                       `json:"login"`   // sites the README says need an account
 	Unnamed []string                       `json:"unnamed"` // sites the README never names: a failure is not a broken promise
 }
@@ -61,14 +62,15 @@ type attempt struct {
 }
 
 type result struct {
-	Tool     string    `json:"tool"`
-	Version  string    `json:"version"`
-	Site     string    `json:"site"`
-	Case     string    `json:"case,omitempty"` // empty for the check that gives the site its verdict
-	Date     string    `json:"date"`
-	Checks   []string  `json:"checks"`  // what was asked, since not every tool promises everything
-	Verdict  string    `json:"verdict"` // works, unreliable, incomplete, needs-login, blocked or broken
-	Attempts []attempt `json:"attempts"`
+	Tool     string            `json:"tool"`
+	Version  string            `json:"version"`
+	Site     string            `json:"site"`
+	Case     string            `json:"case,omitempty"` // empty for the check that gives the site its verdict
+	Date     string            `json:"date"`
+	Checks   []string          `json:"checks"`          // what was asked, since not every tool promises everything
+	Parts    map[string]string `json:"parts,omitempty"` // what the tool installed for itself, and at which version
+	Verdict  string            `json:"verdict"`         // works, unreliable, incomplete, needs-login, blocked or broken
+	Attempts []attempt         `json:"attempts"`
 }
 
 var ( // the tests shorten them
@@ -142,7 +144,7 @@ func run(args []string) error {
 	if len(keys) == 0 {
 		return fmt.Errorf("%s has no recipe for site %q", tool, *only)
 	}
-	results, err := series(tool, rec, keys, *n)
+	results, err := series(tool, rec, keys, *n, false)
 	return errors.Join(err, save(results))
 }
 
@@ -195,8 +197,9 @@ func firstCheck(cmds map[string][]string, s site) string {
 }
 
 // series tests a tool n times on each key of its plan, at the version in rec.
-// It saves nothing. What we could not check gives an error and no result.
-func series(tool string, rec recipe, keys []string, n int) ([]result, error) {
+// It saves nothing. What we could not check gives an error and no result. fresh
+// installs the tool again first, so it gets the parts a new user gets today.
+func series(tool string, rec recipe, keys []string, n int, fresh bool) ([]result, error) {
 	var sites map[string]site
 	if err := readJSON("sites.json", &sites); err != nil {
 		return nil, err
@@ -218,11 +221,15 @@ func series(tool string, rec recipe, keys []string, n int) ([]result, error) {
 			bySite[j.site] = append(bySite[j.site], key)
 		}
 	}
-	image, unlock, err := prepare(context.Background(), tool, rec.Version, func(string) {})
+	image, unlock, err := prepare(context.Background(), tool, rec.Version, fresh, func(string) {})
 	if err != nil {
 		return nil, err
 	}
 	defer unlock()
+	parts, err := partsOf(image, rec.Parts)
+	if err != nil {
+		return nil, err
+	}
 
 	// Sites are independent, so they run side by side; attempts on one site never do.
 	var wg sync.WaitGroup
@@ -239,7 +246,7 @@ func series(tool string, rec recipe, keys []string, n int) ([]result, error) {
 					time.Sleep(pause)
 				}
 				j := jobs[key]
-				r := result{Tool: tool, Version: rec.Version, Site: id, Date: time.Now().UTC().Format(time.RFC3339), Checks: []string{j.check}}
+				r := result{Tool: tool, Version: rec.Version, Site: id, Date: time.Now().UTC().Format(time.RFC3339), Checks: []string{j.check}, Parts: parts}
 				if key != id {
 					r.Case = j.check
 				}
@@ -271,7 +278,7 @@ func series(tool string, rec recipe, keys []string, n int) ([]result, error) {
 
 // prepare starts the VM and installs the tool if needed. It tells step which
 // slow part begins. No cleanup can start before unlock is called.
-func prepare(ctx context.Context, tool, version string, step func(string)) (image string, unlock func(), err error) {
+func prepare(ctx context.Context, tool, version string, fresh bool, step func(string)) (image string, unlock func(), err error) {
 	step("starting")
 	// Not tied to ctx: stopping Colima halfway could leave a broken VM.
 	if out, err := exec.Command("./sandbox.sh").CombinedOutput(); err != nil {
@@ -286,10 +293,14 @@ func prepare(ctx context.Context, tool, version string, step func(string)) (imag
 		return "", nil, err
 	}
 	image = imageName(tool, version)
-	if docker(ctx, nil, "image", "inspect", image) != nil {
+	if fresh || docker(ctx, nil, "image", "inspect", image) != nil {
 		step("installing")
 		var log bytes.Buffer
-		if err := docker(ctx, &log, "build", "--build-arg", "VERSION="+version, "-t", image, filepath.Join("tools", tool)); err != nil {
+		args := []string{"build", "--build-arg", "VERSION=" + version, "-t", image}
+		if fresh { // if this fails, the name stays on the image we had
+			args = append(args, "--pull", "--no-cache")
+		}
+		if err := docker(ctx, &log, append(args, filepath.Join("tools", tool))...); err != nil {
 			unlock()
 			return "", nil, fmt.Errorf("%w: %w\n%s", errInstall, err, log.String())
 		}
@@ -307,6 +318,31 @@ func writeLog(tool, id string, n int) func(string, []byte, []byte) {
 	}
 }
 
+// partsOf notes what the tool chose for itself: yt-dlp, a browser. We never
+// choose for it, but a verdict that changes can come from there.
+func partsOf(image string, cmd []string) (map[string]string, error) {
+	if len(cmd) == 0 {
+		return nil, nil
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), checkTimeout)
+	defer cancel()
+	var out, messages bytes.Buffer
+	err := dockerTo(ctx, &out, &messages, slices.Concat([]string{"run", "--rm"}, limits, []string{image}, cmd)...)
+	parts := map[string]string{}
+	for _, line := range strings.Split(out.String(), "\n") {
+		if name, version, ok := strings.Cut(strings.TrimSpace(line), " "); ok {
+			parts[name] = version
+		}
+	}
+	if err != nil || len(parts) == 0 {
+		return nil, fmt.Errorf("cannot read the parts of %s: %v\n%s", image, err, messages.String())
+	}
+	return parts, nil
+}
+
+// limits are the same for everything that runs in a container.
+var limits = []string{"--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--memory", "2g", "--pids-limit", "256"}
+
 // containers numbers the containers of this process.
 var containers atomic.Int64
 
@@ -319,9 +355,7 @@ func try(ctx context.Context, image, id string, cmds map[string][]string, s site
 		ctx, cancel := context.WithTimeout(ctx, checkTimeout)
 		name := fmt.Sprintf("dis-%d-%d", os.Getpid(), containers.Add(1))
 		var out, messages bytes.Buffer
-		err := dockerTo(ctx, &out, &messages, append([]string{"run", "--rm", "--name", name,
-			"--cap-drop", "ALL", "--security-opt", "no-new-privileges",
-			"--memory", "2g", "--pids-limit", "256", image}, cmds[check]...)...)
+		err := dockerTo(ctx, &out, &messages, slices.Concat([]string{"run", "--rm", "--name", name}, limits, []string{image}, cmds[check])...)
 		timedOut := ctx.Err() != nil
 		cancel()
 		if timedOut { // killing the docker client leaves the container running

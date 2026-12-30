@@ -29,7 +29,7 @@ func TestStale(t *testing.T) {
 
 func TestCause(t *testing.T) {
 	for again, want := range map[string]string{"": "unknown", "blocked": "the site", "works": "new version", "unreliable": "unclear"} {
-		if got := cause("v1", "v2", "works", "blocked", again); !strings.Contains(got, want) {
+		if got := cause("v1", "v2", "works", "blocked", again, ""); !strings.Contains(got, want) {
 			t.Errorf("old version gets %q: %s", again, got)
 		}
 	}
