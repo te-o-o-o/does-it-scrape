@@ -8,6 +8,7 @@ Verified on macOS (Apple silicon) only.
 - **Don't test a tool on its own test pages.** Agent Reach checks itself on example.com and the video "Me at the zoo".
 - **Reddit facts** (title and author) were checked with Reddit's oEmbed endpoint. Its `.json` pages answer 403 to a plain request from the same connection.
 - **A 200 is not a success.** Scrapling reports "Content successfully saved" for Reddit's "Prove your humanity" page. Only the expected facts count.
+- **On a page we don't know, a short answer is suspect.** Lowe's (Akamai) refused four scrapers on 2026-12-30 and `try` called it a success each time. `wall.go` now knows Akamai, and `refusal.go` guesses the others: words like "access denied" in a short answer, or almost no text. A long refusal in other words still passes. So can one read by agent-reach, whose JSON counts as text. A tiny real page can look refused.
 - **Our own checks can fail too.** Confirming GitHub results through its API used up the 60 anonymous calls an hour, and last30days looked unreliable. The runner now saves nothing when it cannot confirm a result.
 - **Compare tools on a hard site back to back.** Reddit on 2026-12-29, same connection, no login: crawl4ai 5/5, agent-reach 0/5, scrapling 0/5.
 - **last30days on Reddit depends on the connection.** 0/5 on 2026-12-29 with two topics: Reddit answered its search with 403, and the three free web search engines it falls back on throttled it, maybe because of our own tests that day. To run again from another connection.

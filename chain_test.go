@@ -40,7 +40,7 @@ func TestChain(t *testing.T) {
 		"captcha": {Text: "prove it", attempt: attempt{Outcome: "pass", Wall: "A captcha."}},
 		"empty":   {Text: " \n", attempt: attempt{Outcome: "pass"}},
 		"partial": {Text: "x", Judged: true, attempt: attempt{Outcome: "partial"}},
-		"good":    {Tool: "good", Text: "data", attempt: attempt{Outcome: "pass"}},
+		"good":    {Tool: "good", Text: "data", Judged: true, attempt: attempt{Outcome: "pass"}},
 	}
 	run := func(_ context.Context, tool, _, _ string, _ func(string)) (trial, error) {
 		switch tool {

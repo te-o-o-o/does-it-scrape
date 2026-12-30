@@ -215,6 +215,8 @@ func (t trial) says() string {
 		return "No answer in time."
 	case t.Outcome == "unchecked":
 		return "Something came back, but the site did not confirm it."
+	case !t.Judged && t.problem() != "":
+		return t.problem()
 	case !t.Judged:
 		return "Something came back, without any refusal we recognise. We don't know this page, so check the text."
 	case t.Outcome == "pass":
