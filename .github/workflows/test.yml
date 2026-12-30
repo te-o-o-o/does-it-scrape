@@ -2,7 +2,7 @@ name: test
 
 on:
   push:
-    branches: [main] # a pull request already runs the tests: twice would take two macOS machines, and they are often missing
+    branches: [main] # a pull request already runs the tests
   pull_request:
 
 permissions:
@@ -10,11 +10,9 @@ permissions:
 
 jobs:
   test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-22.04, macos-15] # not Windows: the runner locks files with flock, so it does not compile there
-    runs-on: ${{ matrix.os }}
+    # Linux only: GitHub often had no macOS machine to give, and the run ended red for no reason.
+    # The tests run on a Mac before each commit. Here we only know that it compiles for one.
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -22,11 +20,12 @@ jobs:
           go-version: stable
           cache: false # no dependencies, so no go.sum to key a cache on
       - run: go vet ./...
+      - run: GOOS=darwin go vet ./... # not Windows: the runner locks files with flock, so it does not compile there
       - run: go test ./...
 
   # The scrapers never run here (see docs/notes.md): this only publishes the results already in results/.
-  # It runs the tests itself instead of waiting for the macOS machine, which can take long to be free.
   pages:
+    needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -43,7 +42,6 @@ jobs:
         with:
           go-version: stable
           cache: false
-      - run: go test ./...
       - run: go run . page
       - run: mkdir site && cp index.html site/ # the page alone, not the repository
       - uses: actions/upload-pages-artifact@v5
