@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -62,6 +63,24 @@ func TestChain(t *testing.T) {
 	}
 	if _, _, err := try("crash", "empty"); !errors.Is(err, errNoneLeft) || len(failed) != 2 {
 		t.Errorf("none works: %v, %v", failed, err)
+	}
+	// An answer that does not match the address is kept, in case nobody does better.
+	answers["doubt"] = trial{Tool: "doubt", Text: strings.Repeat("some other page ", 9), Unsure: true, attempt: attempt{Outcome: "pass"}}
+	send := func(link string, tools ...string) string {
+		got, _, err := chain(context.Background(), run, tools, link, func(string, string) {}, func(string, string) {})
+		if err != nil {
+			t.Error(err)
+		}
+		return got.Tool
+	}
+	if got := send("https://a.b/dishwasher", "doubt", "good"); got != "good" {
+		t.Errorf("a proven answer must win, got %s", got)
+	}
+	if got := send("https://a.b/dishwasher", "crash", "doubt", "empty"); got != "doubt" {
+		t.Errorf("nobody does better, got %s", got)
+	}
+	if got := send("https://a.b/", "doubt", "good"); got != "doubt" {
+		t.Errorf("nothing to compare with, so the first answer is enough, got %s", got)
 	}
 	stopped, stop := context.WithCancel(context.Background())
 	stop()

@@ -629,7 +629,7 @@ if (DATA.live) {
   input.setAttribute('aria-describedby', 'ownBad'); bad.setAttribute('role', 'alert'); how.setAttribute('aria-label', 'Which scrapers try it'); where.setAttribute('aria-label', 'Where to search'); haul.setAttribute('aria-label', 'What the scraper brought back');
   how.append(where); form.append(input, bad, how, send); document.querySelector('.lead').after(form); scene.append(who, goal, haul); $('stage').append(scene);
 
-  const IS = {wait: 'Waiting', pass: 'Works', blocked: 'Blocked', none: 'Not run', unsure: 'Not confirmed', spare: 'Not needed'};
+  const IS = {wait: 'Waiting', pass: 'Works', blocked: 'Blocked', none: 'Not run', unsure: 'To check', spare: 'Not needed'};
   const STEP = {starting: ['Starting the sandbox', 'It sleeps between two uses. This can take a minute.'], installing: ['Installing the scraper', 'Only the first time. This can take a few minutes.'], running: ['Scraping', 'Most pages take a few seconds, the hard ones up to a few minutes.']};
   let trip = null, prior = null, alone = false, order = [], tried = [], picks = {}, timer = 0, last = null; // prior: the scraper chosen before the run, and its results
   const topic = () => solo.b.checked && searches(prior?.tool ?? tool), fine = () => { bad.textContent = ''; input.removeAttribute('aria-invalid'); };
@@ -679,7 +679,7 @@ if (DATA.live) {
       for await (const m of ask(alone ? {tool: order[0], input: to, site: topic() ? where.value : ''} : {input: to, chain: true, tried}, mine.signal)) {
         if (mine.signal.aborted) return;
         if (m.step) { go(m.tool); note(...STEP[m.step]); }
-        if (m.failed) { mark(m.tool, m.ran ? 'blocked' : 'none', m.failed); tried.push(m.tool); own.lost = stamp(); own.s.last = {code: 'missing', at: own.lost}; own.s.tries.push(own.s.last); if (!calm) ripple(...ends().b, .45, C.fail, own.lost); }
+        if (m.failed) { mark(m.tool, m.unsure ? 'unsure' : m.ran ? 'blocked' : 'none', m.failed); tried.push(m.tool); own.lost = stamp(); own.s.last = {code: 'missing', at: own.lost}; own.s.tries.push(own.s.last); if (!calm) ripple(...ends().b, .45, C.fail, own.lost); }
         if (m.none) { seal('blocked'); lockTag('blocked', IS.blocked); $('summary').textContent = 'No scraper got this page.'; note('This one stays locked', 'The reason is under each name.'); }
         if (m.trial) done(m, to);
         still();
@@ -690,9 +690,9 @@ if (DATA.live) {
     } finally { if (trip === mine) { clearInterval(timer); trip = null; rest(); still(); } }
   }
   function done({trial: t, says, problem, left}, to) {
-    const v = t.outcome === 'unchecked' ? 'unsure' : problem ? 'blocked' : 'pass'; mark(t.tool, v, v === 'blocked' ? problem : ''); tried.push(t.tool); if (v === 'blocked') own.lost = stamp(); seal(v === 'unsure' ? 'none' : v); lockTag(v === 'unsure' ? 'none' : v, IS[v]); if (v === 'pass' && !calm) ripple(...ends().b, 1.2, C.pass, own.s.at);
+    const v = t.outcome === 'unchecked' || t.unsure && !problem ? 'unsure' : problem ? 'blocked' : 'pass'; mark(t.tool, v, v === 'blocked' ? problem : ''); tried.push(t.tool); if (v === 'blocked') own.lost = stamp(); seal(v === 'unsure' ? 'none' : v); lockTag(v === 'unsure' ? 'none' : v, IS[v]); if (v === 'pass' && !calm) ripple(...ends().b, 1.2, C.pass, own.s.at);
     for (const n of order) if (!tried.includes(n)) mark(n, 'spare');
-    $('summary').textContent = v === 'blocked' ? `${t.tool} did not get ${topic() ? 'an answer' : 'the page'}.` : `${t.tool} got ${topic() ? 'an answer' : 'the page'}.`;
+    $('summary').textContent = v === 'blocked' ? `${t.tool} did not get ${topic() ? 'an answer' : 'the page'}.` : v === 'unsure' ? `${t.tool} got something, to check.` : `${t.tool} got ${topic() ? 'an answer' : 'the page'}.`;
     const text = t.text.trim(); if (!text) { note('Nothing came back', alone && !topic() ? 'Choose “Each in turn” to send the others.' : ''); return; }
     const head = el('header'), p = el('p'), out = el('pre', '', text); out.tabIndex = 0; const [lead, ...more] = says.split(/(?<=\.) /); p.append(el('b', '', lead), [...more, `${secs(t.seconds)}, ${weight(t.bytes)}`.replaceAll(' ', '\u00a0')].join(' ')); head.append(p); haul.replaceChildren(head, out);
     if (left) { const next = el('button', '', 'Not good? Try the next'); next.type = 'button'; next.onclick = () => { send.focus({preventScroll: true}); start(to); }; head.append(next); }

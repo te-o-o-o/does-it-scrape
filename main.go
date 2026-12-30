@@ -232,26 +232,26 @@ func prepare(ctx context.Context, tool, version string, step func(string)) (imag
 // writeLog keeps the raw output on this machine (gitignored): it holds the
 // site's content. tool includes the version, so testing an old one again does
 // not overwrite the new one's logs.
-func writeLog(tool, id string, n int) func(string, []byte) {
-	return func(check string, out []byte) {
+func writeLog(tool, id string, n int) func(string, []byte, []byte) {
+	return func(check string, page, messages []byte) {
 		_ = os.MkdirAll("logs", 0o755)
-		_ = os.WriteFile(filepath.Join("logs", fmt.Sprintf("%s-%s-%s-%d.log", tool, id, check, n)), out, 0o600)
+		_ = os.WriteFile(filepath.Join("logs", fmt.Sprintf("%s-%s-%s-%d.log", tool, id, check, n)), slices.Concat(page, messages), 0o600)
 	}
 }
 
 // containers numbers the containers of this process.
 var containers atomic.Int64
 
-// try runs every check of a site once, each in a new container, and hands the
-// raw outputs to keep.
-func try(ctx context.Context, image, id string, cmds, checks map[string][]string, keep func(check string, out []byte)) attempt {
+// try runs every check of a site once, each in a new container, and hands keep
+// what the tool printed: the page, then its own messages.
+func try(ctx context.Context, image, id string, cmds, checks map[string][]string, keep func(check string, page, messages []byte)) attempt {
 	a := attempt{Outcome: "pass"}
 	start := time.Now()
 	for _, check := range slices.Sorted(maps.Keys(cmds)) {
 		ctx, cancel := context.WithTimeout(ctx, checkTimeout)
 		name := fmt.Sprintf("dis-%d-%d", os.Getpid(), containers.Add(1))
-		var out bytes.Buffer
-		err := docker(ctx, &out, append([]string{"run", "--rm", "--name", name,
+		var out, messages bytes.Buffer
+		err := dockerTo(ctx, &out, &messages, append([]string{"run", "--rm", "--name", name,
 			"--cap-drop", "ALL", "--security-opt", "no-new-privileges",
 			"--memory", "2g", "--pids-limit", "256", image}, cmds[check]...)...)
 		timedOut := ctx.Err() != nil
@@ -259,7 +259,8 @@ func try(ctx context.Context, image, id string, cmds, checks map[string][]string
 		if timedOut { // killing the docker client leaves the container running
 			_ = docker(context.Background(), nil, "rm", "-f", name)
 		}
-		keep(check, out.Bytes())
+		keep(check, out.Bytes(), messages.Bytes())
+		out.Write(messages.Bytes()) // a series looks for its facts, and for walls, in both
 
 		var missing []string
 		if check == searchCheck {
@@ -379,6 +380,10 @@ func (c capped) Write(p []byte) (int, error) {
 }
 
 func docker(ctx context.Context, out *bytes.Buffer, args ...string) error {
+	return dockerTo(ctx, out, out, args...)
+}
+
+func dockerTo(ctx context.Context, out, messages *bytes.Buffer, args ...string) error {
 	vm, err := vmDir()
 	if err != nil {
 		return err
@@ -387,8 +392,7 @@ func docker(ctx context.Context, out *bytes.Buffer, args ...string) error {
 	// Always our own VM, whatever Docker context the user has active.
 	cmd.Env = append(os.Environ(), "DOCKER_HOST=unix://"+filepath.Join(vm, "docker.sock"))
 	if out != nil {
-		w := capped{out}
-		cmd.Stdout, cmd.Stderr = w, w
+		cmd.Stdout, cmd.Stderr = capped{out}, capped{messages} // equal when both are the same buffer: Go then writes to it from one place
 	}
 	return cmd.Run()
 }
