@@ -15,14 +15,14 @@
 
 <!-- All four are 1270 x 919 windows, so the rows line up. -->
 <p align="center">
-  <img src="docs/home.png" width="48%" alt="The home page after a test of crawl4ai: eight sites drawn as small spheres around the scraper. Seven are green and unlocked, the Cloudflare demo is blocked.">
+  <img src="docs/home.png" width="48%" alt="The home page after a test of crawl4ai: ten sites drawn as small spheres around the scraper. Nine are green and unlocked, the Cloudflare demo is blocked.">
   &nbsp;
   <img src="docs/site.png" width="48%" alt="The view of one site, scrapling on the Cloudflare demo: it works, 5 of 5 attempts, with the sentence it brought back, the command and the time of each attempt.">
 </p>
 <p align="center">
   <img src="docs/scraper.png" width="48%" alt="The view of one scraper, agent-reach: a list of sites on the left, each logo in the colour of its result, the result for Amazon on the right, and below it a link to scrape with the command to copy.">
   &nbsp;
-  <img src="docs/run.png" width="48%" alt="A real run on the local page: crawl4ai opens this project's GitHub page in 4.5 seconds, the text it brought back is on the right, and the three other scrapers were not needed.">
+  <img src="docs/run.png" width="48%" alt="A real run on the local page: crawl4ai opens this project's GitHub page in 6.4 seconds, the expected data came back, the text it brought back is on the right, and the three other scrapers were not needed.">
 </p>
 
 ## Thanks
