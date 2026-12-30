@@ -62,10 +62,14 @@ type result struct {
 	Attempts []attempt `json:"attempts"`
 }
 
-const (
+var ( // the tests shorten them
 	checkTimeout = 150 * time.Second // agent-reach needs up to 85 s to try all its Reddit paths
 	pause        = 4 * time.Second   // between attempts: we test sites, we don't hammer them
 )
+
+// The largest real answer so far is 1.5 MB. A scraper runs unknown code: without
+// a limit, one that never stops printing would fill the memory of the host.
+const maxOutput = 20 << 20
 
 var toolName = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)
 
@@ -364,6 +368,16 @@ func vmDir() (string, error) {
 	return filepath.Join(home, ".colima", "does-it-scrape"), err
 }
 
+// capped keeps the first maxOutput bytes and drops the rest. It never fails: an
+// error would stop the docker client and leave its container running. The buffer
+// is not embedded: io.Copy would find its ReadFrom and go around the limit.
+type capped struct{ kept *bytes.Buffer }
+
+func (c capped) Write(p []byte) (int, error) {
+	c.kept.Write(p[:min(len(p), max(0, maxOutput-c.kept.Len()))])
+	return len(p), nil
+}
+
 func docker(ctx context.Context, out *bytes.Buffer, args ...string) error {
 	vm, err := vmDir()
 	if err != nil {
@@ -373,7 +387,8 @@ func docker(ctx context.Context, out *bytes.Buffer, args ...string) error {
 	// Always our own VM, whatever Docker context the user has active.
 	cmd.Env = append(os.Environ(), "DOCKER_HOST=unix://"+filepath.Join(vm, "docker.sock"))
 	if out != nil {
-		cmd.Stdout, cmd.Stderr = out, out
+		w := capped{out}
+		cmd.Stdout, cmd.Stderr = w, w
 	}
 	return cmd.Run()
 }
