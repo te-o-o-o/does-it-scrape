@@ -103,7 +103,7 @@ func chain(ctx context.Context, run runner, tools []string, link string, step, f
 	return trial{}, nil, errNoneLeft
 }
 
-// problem says why a chain should go on, or "". On a page we don't know, a
+// problem says why a chain should go on, or "". On a page we don't know, a long
 // refusal we have never met still looks like a success.
 func (t trial) problem() string {
 	switch {
@@ -113,6 +113,8 @@ func (t trial) problem() string {
 		return t.says()
 	case strings.TrimSpace(t.Text) == "":
 		return "Nothing came back."
+	case !t.Judged:
+		return hidden(t.Text)
 	}
 	return ""
 }

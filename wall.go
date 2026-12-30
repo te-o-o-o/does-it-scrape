@@ -12,6 +12,8 @@ var walls = []struct {
 	{regexp.MustCompile(`Prove your humanity`), "The site answered with a captcha: “Prove your humanity”.", false},
 	{regexp.MustCompile(`blocked by network security`), "The site refused the connection: “blocked by network security”.", false},
 	{regexp.MustCompile(`captcha-delivery\.com`), "The site answered with a captcha from DataDome, a service that blocks bots.", false},
+	{regexp.MustCompile(`errors(\.|&#46;)edgesuite(\.|&#46;)net`), "The site refused access through Akamai, a service that blocks bots.", false},
+	{regexp.MustCompile(`Powered and protected by\s+(!\[Akamai\]|<img[^>]*akamai)`), "The site kept it on the waiting page of Akamai, a service that blocks bots.", false},
 	{regexp.MustCompile(`Not logged into`), "The tool stopped before reading the page: it wants a browser logged in to the site.", true},
 	{regexp.MustCompile(`None of the sources in --search can run here`), "The tool refused to start: it wants an account or a key for this site.", true},
 	{regexp.MustCompile(`site search is blocked for this network`), "Reddit refused its searches: “HTTP 403: Blocked”.", false},
