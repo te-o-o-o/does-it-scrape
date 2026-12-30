@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -56,5 +57,35 @@ func TestCauseKnowsParts(t *testing.T) {
 	}
 	if got := cause("v1", "v2", "works", "blocked", "works", moved(was, now)); !strings.Contains(got, "or one of its parts") {
 		t.Errorf("a new version is not the only suspect: %s", got)
+	}
+}
+
+// Too many browsers at once starve the VM, and the scraper takes the blame.
+func TestSeriesLeavesRoom(t *testing.T) {
+	f := project(t)
+	rec := recipe{Version: "v1.0", Sites: map[string]map[string][]string{}}
+	var known, keys []string
+	for i := range 10 {
+		id := fmt.Sprintf("s%d", i)
+		known, keys = append(known, fmt.Sprintf(`"%s": {"checks": {"page": ["hello"]}}`, id)), append(keys, id)
+		rec.Sites[id] = map[string][]string{"page": {"demo"}}
+	}
+	f.write("sites.json", "{"+strings.Join(known, ",")+"}")
+	f.runs(`echo + >> "$HOME/running"; sleep 0.1; echo - >> "$HOME/running"; echo hello`)
+	if rs, err := series("demo", rec, keys, 2, false); err != nil || len(rs) != len(keys) {
+		t.Fatalf("%d results, %v", len(rs), err)
+	}
+	now, most := 0, 0
+	for _, c := range f.reads(filepath.Join(f.home, "running")) {
+		switch c {
+		case '+':
+			now++
+		case '-':
+			now--
+		}
+		most = max(most, now)
+	}
+	if most > atOnce || most < 2 {
+		t.Errorf("%d containers at once, want up to %d", most, atOnce)
 	}
 }

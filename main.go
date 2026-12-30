@@ -82,6 +82,10 @@ var ( // the tests shorten them
 // a limit, one that never stops printing would fill the memory of the host.
 const maxOutput = 20 << 20
 
+// A browser on a heavy page takes about 1 GB and the VM has 4. Ten at once left
+// it no memory: every attempt timed out, and the scraper took the blame.
+const atOnce = 3
+
 var toolName = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)
 
 func main() {
@@ -232,6 +236,7 @@ func series(tool string, rec recipe, keys []string, n int, fresh bool) ([]result
 	}
 
 	// Sites are independent, so they run side by side; attempts on one site never do.
+	room := make(chan struct{}, atOnce)
 	var wg sync.WaitGroup
 	var mu sync.Mutex
 	var errs []error
@@ -254,7 +259,9 @@ func series(tool string, rec recipe, keys []string, n int, fresh bool) ([]result
 					if i > 0 {
 						time.Sleep(pause)
 					}
+					room <- struct{}{}
 					r.Attempts = append(r.Attempts, try(context.Background(), image, id, map[string][]string{j.check: j.cmd}, sites[id], writeLog(tool+"-"+rec.Version, id, i+1)))
+					<-room
 				}
 				r.Verdict = verdict(r.Attempts, slices.Contains(rec.Login, id), slices.Contains(rec.Unnamed, id))
 				mu.Lock()
