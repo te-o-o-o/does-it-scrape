@@ -83,9 +83,13 @@ func line(input string, tried []string) ([]string, error) {
 	return slices.DeleteFunc(strongest(data.Tools, siteOf(link)), func(t string) bool { return slices.Contains(tried, t) }), nil
 }
 
-// chain sends one scraper after the other and stops at the first that brings
-// something back. left are those it did not need.
+const unproven = "Nothing shows that it is the right page."
+
+// chain sends one scraper after the other and stops at the first that gets the
+// page. left are those it did not need. When an answer does not match the
+// address it goes on, and comes back to the first of those if nobody does better.
 func chain(ctx context.Context, run runner, tools []string, link string, step, failed func(tool, s string)) (t trial, left []string, err error) {
+	var spare *trial
 	for i, tool := range tools {
 		t, err := run(ctx, tool, link, "", func(s string) { step(tool, s) })
 		if err != nil && (ctx.Err() != nil || !errors.Is(err, errInstall)) {
@@ -95,10 +99,16 @@ func chain(ctx context.Context, run runner, tools []string, link string, step, f
 		if err == nil {
 			why = t.problem()
 		}
+		if why == "" && t.Unsure && len(subject(link)) > 0 { // without words in the address, nobody could do better
+			why, spare = unproven, cmp.Or(spare, &t)
+		}
 		if why == "" {
 			return t, tools[i+1:], nil
 		}
 		failed(tool, why)
+	}
+	if spare != nil {
+		return *spare, nil, nil
 	}
 	return trial{}, nil, errNoneLeft
 }

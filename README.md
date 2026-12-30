@@ -124,9 +124,9 @@ Or without the page:
 ./does-it-scrape try all https://example.com                 # one after the other, until one gets the page
 ```
 
-One attempt, in the same sandbox, with the command we use for that site. You get everything the scraper printed, the time, the size, and what stood in the way when we recognise it. On the page, the scraper gets **Works** when something came back without any refusal we recognise, and **Blocked** otherwise, with the reason. We don't know your page, so check the text. Nothing is saved: these never change the published results.
+One attempt, in the same sandbox, with the command we use for that site. You get the page as the scraper printed it, the time, the size, and what stood in the way when we recognise it. On the page, the scraper gets **Works** when the text matches the words of the address, **To check** when nothing shows that it is the right page, and **Blocked** when it was refused or came back empty, with the reason. We don't know your page, so check that nothing is missing. Nothing is saved: these never change the published results.
 
-`try all`, or **Each in turn** on the page, starts with the scrapers that work on that site in our tests, then goes by how many sites each one works on. It moves on after an error, a timeout, an empty answer or a refusal we recognise. A refusal we have never met looks like a success, so the page also has a button to try the next one.
+`try all`, or **Each in turn** on the page, starts with the scrapers that work on that site in our tests, then goes by how many sites each one works on. It moves on after an error, a timeout, an empty answer, a refusal, or a text that does not match the address. That last one is kept, and shown if no other scraper does better. An address without words, like a home page, leaves nothing to compare: the first answer is shown, to check, with a button to try the next one.
 
 Use public links only: some scrapers send them to an outside service, like agent-reach with Jina Reader.
 

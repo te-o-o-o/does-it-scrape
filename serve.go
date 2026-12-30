@@ -108,7 +108,7 @@ func handler(stopped context.Context, running *sync.WaitGroup, run runner) http.
 				t, left, err = chain(ctx, run, left, in.Input,
 					func(tool, s string) { send(map[string]string{"tool": tool, "step": s}) },
 					func(tool, why string) {
-						send(map[string]any{"tool": tool, "failed": why, "ran": why != errInstall.Error()})
+						send(map[string]any{"tool": tool, "failed": why, "ran": why != errInstall.Error(), "unsure": why == unproven})
 					})
 			}
 		} else {

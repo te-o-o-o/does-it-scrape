@@ -127,7 +127,7 @@ func TestTry(t *testing.T) {
 	var kept string
 	send := func(script string) attempt {
 		f.runs(script)
-		return try(context.Background(), "dis/demo:v1.0", "control", cmds, facts, func(_ string, out []byte) { kept = string(out) })
+		return try(context.Background(), "dis/demo:v1.0", "control", cmds, facts, func(_ string, page, messages []byte) { kept = string(page) + string(messages) })
 	}
 	for script, want := range map[string]attempt{
 		"echo Teapot; echo COFFEE >&2":    {Outcome: "pass"},
@@ -271,6 +271,14 @@ func TestRunTrial(t *testing.T) {
 	}
 	if got := send("https://control.test/"); !got.Judged || got.problem() != "" {
 		t.Errorf("our own page: %+v", got)
+	}
+	f.runs(`echo "An ad from the scraper" >&2; echo "All about teapots, how to pour the tea and how to keep it warm for many hours"`)
+	if got := send("https://example.com/teapots"); got.problem() != "" || got.Unsure || strings.Contains(got.Text, "ad from") {
+		t.Errorf("the page must be judged without what the scraper says: %+v", got)
+	}
+	f.runs(`echo "INFO: Fetched (403)" >&2; echo "All about teapots, how to pour the tea and how to keep it warm for many hours"`)
+	if got := send("https://example.com/teapots"); got.problem() == "" {
+		t.Error("a refusal in the scraper's messages must count")
 	}
 	f.runs(`printf 'Just a moment...\033[31m\007'`)
 	got := send("https://example.com/")

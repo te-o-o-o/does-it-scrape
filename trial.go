@@ -26,6 +26,7 @@ type trial struct {
 	Site     string   `json:"site"` // empty when the page is on none of our sites
 	Commands []string `json:"commands"`
 	Judged   bool     `json:"judged"` // we know what this page must contain
+	Unsure   bool     `json:"unsure"` // nothing shows that this is the page asked for
 	attempt
 	Text string `json:"text"`
 }
@@ -181,14 +182,18 @@ func runTrial(ctx context.Context, tool, input, site string, step func(string)) 
 	if known {
 		facts = sites[id].Checks
 	}
-	var text strings.Builder
-	t.attempt = try(ctx, image, id, cmds, facts, func(_ string, out []byte) { text.Write(out) })
+	var text, messages strings.Builder
+	t.attempt = try(ctx, image, id, cmds, facts, func(_ string, page, said []byte) { text.Write(page); messages.Write(said) })
 	if ctx.Err() != nil {
 		return t, ctx.Err()
 	}
 	t.Text = printable(text.String())
-	if !known {
-		t.Wall = wall(t.Text) // nobody checked this page: a refusal must still be visible
+	if !known { // nobody checked this page: a refusal must still be visible
+		t.Wall = wall(t.Text + "\n" + messages.String())
+		t.Unsure = !mentions(t.Text, linkOf(slices.Collect(maps.Values(cmds))[0]))
+	}
+	if t.Outcome == "error" || t.Outcome == "timeout" { // what the scraper said is then all there is to read
+		t.Text += printable(messages.String())
 	}
 	return t, nil
 }
@@ -218,7 +223,10 @@ func (t trial) says() string {
 	case !t.Judged && t.problem() != "":
 		return t.problem()
 	case !t.Judged:
-		return "Something came back, without any refusal we recognise. We don't know this page, so check the text."
+		if t.Unsure {
+			return "Something came back, but nothing shows that it is the right page. Check the text."
+		}
+		return "The text matches the address. We don't know this page, so check that nothing is missing."
 	case t.Outcome == "pass":
 		return "The expected data came back."
 	case t.Outcome == "partial":
