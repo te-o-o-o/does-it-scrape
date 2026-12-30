@@ -3,7 +3,7 @@
   "promise": "The #1 agentic social search engine.",
   "notes": [
     "It searches instead of reading a given page. An attempt passes when the site itself confirms one of its results.",
-    "On X, Amazon and TikTok, it wants an account or a key. We test without one.",
+    "On X, Amazon, TikTok, Instagram and LinkedIn, it wants an account or a key. We test without one.",
     "Its README says Reddit is free, but Reddit refused its searches from our connection."
   ],
   "how": {
@@ -11,6 +11,8 @@
     "youtube": "Searches with yt-dlp, a separate open-source tool.",
     "reddit": "Asks Reddit's own search, then free web search engines.",
     "tiktok": "Without a key, looks for videos through free web search engines.",
+    "instagram": "Without a key, looks for videos through free web search engines.",
+    "linkedin": "Needs a key for a paid outside service. Without one, it does not start.",
     "x": "Needs a logged-in browser or a key. Without one, it does not start.",
     "amazon": "Needs a paid outside service. Without one, it does not start."
   }

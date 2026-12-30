@@ -77,5 +77,23 @@
         "Scout, Suki & Stella"
       ]
     }
+  },
+  "instagram": {
+    "name": "Instagram",
+    "checks": {
+      "post": [
+        "set a world record together and get the most liked post",
+        "world_record_egg"
+      ]
+    }
+  },
+  "linkedin": {
+    "name": "LinkedIn",
+    "checks": {
+      "company": [
+        "As the global home for all developers",
+        "San Francisco"
+      ]
+    }
   }
 }

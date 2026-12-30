@@ -1,0 +1,37 @@
+{
+  "tool": "scrapling",
+  "version": "v0.5.4",
+  "site": "linkedin",
+  "date": "2026-12-30T13:26:43Z",
+  "checks": [
+    "company"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 5.812,
+      "bytes": 51642
+    },
+    {
+      "outcome": "pass",
+      "seconds": 7.044,
+      "bytes": 51643
+    },
+    {
+      "outcome": "pass",
+      "seconds": 6.38,
+      "bytes": 50042
+    },
+    {
+      "outcome": "pass",
+      "seconds": 6.002,
+      "bytes": 50042
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.5,
+      "bytes": 51642
+    }
+  ]
+}

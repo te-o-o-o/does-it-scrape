@@ -4,7 +4,7 @@
   "notes": [
     "Our yardstick. One command, born in 1998: no AI, no stealth mode, no launch video.",
     "One of the tools the internet is built on, running on billions of devices. When it gets the page, that door was already open.",
-    "It asked Reddit, X, Amazon and Cloudflare politely. It was shown the door."
+    "It asked Reddit, X, Amazon, LinkedIn and Cloudflare politely. It was shown the door."
   ],
   "how": {
     "*": "One plain HTTP request. No browser, so no JavaScript runs."

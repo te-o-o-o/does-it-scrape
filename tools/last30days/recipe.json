@@ -1,7 +1,7 @@
 {
   "repo": "https://github.com/mvanhorn/last30days-skill",
   "version": "v5.1.2",
-  "login": ["x", "amazon", "tiktok"],
+  "login": ["x", "amazon", "tiktok", "instagram", "linkedin"],
   "sites": {
     "github": {
       "search": ["python3", "skill/skills/last30days/scripts/last30days.py", "Claude Code", "--search", "github", "--emit", "json", "--no-browser-cookies"]
@@ -20,6 +20,12 @@
     },
     "amazon": {
       "search": ["python3", "skill/skills/last30days/scripts/last30days.py", "Claude Code", "--search", "amazon", "--emit", "json", "--no-browser-cookies"]
+    },
+    "instagram": {
+      "search": ["python3", "skill/skills/last30days/scripts/last30days.py", "Claude Code", "--search", "instagram", "--emit", "json", "--no-browser-cookies"]
+    },
+    "linkedin": {
+      "search": ["python3", "skill/skills/last30days/scripts/last30days.py", "Claude Code", "--search", "linkedin", "--emit", "json", "--no-browser-cookies"]
     }
   }
 }

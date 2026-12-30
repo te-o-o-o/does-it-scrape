@@ -17,6 +17,10 @@ var (
 	tweet      = regexp.MustCompile(`(?s)<p[^>]*>(.*?)</p>`)
 	repository = regexp.MustCompile(`^https://(?:www\.)?github\.com/[\w.-]+/[\w.-]+/?$`)
 	repoTitle  = regexp.MustCompile(`<title>GitHub - [\w.-]+/[\w.-]+: (.*?) · GitHub</title>`)
+	caption    = regexp.MustCompile(`(?s)property="og:description" content="[^"]*? - (\S+) on [^":]*: &quot;(.*?)&quot;`)
+	company    = regexp.MustCompile(`(?s)property="og:description" content="[^"]*? followers on LinkedIn\. ([^"|]*)`)
+	jobSearch  = regexp.MustCompile(`linkedin\.com/jobs/(?:search|[\w%-]+-jobs)`)
+	jobLink    = regexp.MustCompile(`linkedin\.com/jobs/view/[^\s)"?]*?(\d{6,})`)
 	productID  = regexp.MustCompile(`/(?:dp|gp/product)/(\w{10})(?:[/?]|$)`)
 )
 
@@ -52,6 +56,28 @@ var proofs = map[string]func(link string) ([]string, error){
 			return nil, err
 		}
 		about := repoTitle.FindSubmatch(b)
+		if about == nil {
+			return nil, errNoProof
+		}
+		return []string{html.UnescapeString(string(about[1]))}, nil
+	},
+	"instagram": func(link string) ([]string, error) {
+		b, err := get(link)
+		if err != nil {
+			return nil, err
+		}
+		post := caption.FindSubmatch(b)
+		if post == nil {
+			return nil, errNoProof
+		}
+		return []string{html.UnescapeString(string(post[2])), html.UnescapeString(string(post[1]))}, nil
+	},
+	"linkedin": func(link string) ([]string, error) {
+		b, err := get(link)
+		if err != nil {
+			return nil, err
+		}
+		about := company.FindSubmatch(b)
 		if about == nil {
 			return nil, errNoProof
 		}
@@ -99,6 +125,9 @@ func letters(s string) string {
 // proven tells whether an output holds what the site says about this page. It is
 // false too when the site told us nothing we can use.
 func proven(site, link, out string) bool {
+	if jobSearch.MatchString(link) {
+		return listsJobs(link, out)
+	}
 	facts, err := proofs[site](link)
 	if err != nil || len([]rune(letters(facts[0]))) < 8 { // “Hi” is on every page
 		return false
@@ -107,6 +136,26 @@ func proven(site, link, out string) bool {
 	for _, fact := range facts {
 		f := []rune(letters(fact))
 		if !strings.Contains(out, string(f[:min(len(f), 40)])) { // tools shorten long titles
+			return false
+		}
+	}
+	return true
+}
+
+// listsJobs is for a LinkedIn search, whose results change all day: it must hold
+// several job offers, with their links, and the words searched for.
+func listsJobs(link, out string) bool {
+	offers := map[string]bool{}
+	for _, m := range jobLink.FindAllStringSubmatch(out, -1) {
+		offers[m[1]] = true
+	}
+	u, err := url.Parse(link)
+	if err != nil || len(offers) < 3 {
+		return false
+	}
+	text := plain(visible(out))
+	for _, word := range strings.Fields(plain(u.Query().Get("keywords"))) {
+		if !strings.Contains(text, word) {
 			return false
 		}
 	}

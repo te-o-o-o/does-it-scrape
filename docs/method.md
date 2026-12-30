@@ -34,9 +34,9 @@ We test a tool again when it has a new release, or when its results are more tha
 
 - **curl**: one HTTP request, no browser. It is our yardstick: if curl gets the page, the site is easy.
 - **agent-reach**: GitHub's API, yt-dlp for YouTube, its own browser for Reddit and X, and Jina Reader, an outside service, for the rest.
-- **crawl4ai**: a headless browser. On Reddit, X, Amazon, TikTok and Cloudflare, we turned on its stealth and "magic" options and an 8-second wait.
+- **crawl4ai**: a headless browser. On Reddit, X, Amazon, TikTok, Instagram and Cloudflare, we turned on its stealth and "magic" options and an 8-second wait.
 - **scrapling**: an HTTP request that imitates a browser for the control page and GitHub, a stealth browser for the others. We waited for the network to go quiet, or used its Cloudflare option on the Cloudflare demo.
-- **last30days**: GitHub's API, yt-dlp for YouTube, Reddit's own search then free web search engines, and those same engines for TikTok when it has no key. On X and Amazon it does not start without an account, a key or a paid service.
+- **last30days**: GitHub's API, yt-dlp for YouTube, Reddit's own search then free web search engines, and those same engines for TikTok and Instagram when it has no key. On X, Amazon and LinkedIn it does not start without an account, a key or a paid service.
 
 The commands are in the [README](../README.md#how-we-test), and on the page when you click a site.
 
@@ -53,7 +53,7 @@ We do not publish the pages the tools bring back. Only the verdicts, the times, 
 - **They are a snapshot.** One computer, one internet connection, a few days. From another connection, a site may answer differently.
 - **One page per site, or two.** "Works on Reddit" means it read our Reddit thread, not all of Reddit. We did not test large volumes.
 - **We are not experts in every tool.** Another option might get through where ours did not. The settings are not identical either, since each tool has its own.
-- **last30days is tested on six sites, not eight.** It searches, so the control page and the Cloudflare demo make no sense for it. Its README says Reddit is free, but Reddit refused its searches from our connection: from another one, it may work.
+- **last30days is tested on eight sites, not ten.** It searches, so the control page and the Cloudflare demo make no sense for it. Its README says Reddit is free, but Reddit refused its searches from our connection: from another one, it may work.
 
 ## Check it yourself
 

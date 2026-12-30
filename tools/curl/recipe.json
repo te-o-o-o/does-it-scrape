@@ -1,7 +1,7 @@
 {
   "repo": "https://github.com/curl/curl",
   "version": "8.24.0",
-  "unnamed": ["control", "github", "youtube", "reddit", "x", "amazon", "tiktok", "cloudflare"],
+  "unnamed": ["control", "github", "youtube", "reddit", "x", "amazon", "tiktok", "cloudflare", "instagram", "linkedin"],
   "sites": {
     "control": {
       "page": ["curl", "-sL", "--compressed", "https://www.rfc-editor.org/rfc/rfc2324.html"]
@@ -26,6 +26,12 @@
     },
     "cloudflare": {
       "page": ["curl", "-sL", "--compressed", "https://www.scrapingcourse.com/cloudflare-challenge"]
+    },
+    "instagram": {
+      "post": ["curl", "-sL", "--compressed", "https://www.instagram.com/p/BsOGulcndj-/"]
+    },
+    "linkedin": {
+      "company": ["curl", "-sL", "--compressed", "https://www.linkedin.com/company/github"]
     }
   }
 }

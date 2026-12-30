@@ -23,6 +23,8 @@ var walls = []struct {
 	{regexp.MustCompile(`JavaScript is not available`), "The site sent an empty shell: “JavaScript is not available”.", false},
 	{regexp.MustCompile(`amazon\.com/error/500`), "The site sent it to an error page instead of the product.", false},
 	{regexp.MustCompile(`Click the button below to continue shopping|Cliquez sur le bouton ci-dessous pour continuer vos achats`), "Amazon asked for a click before showing the page.", false},
+	{regexp.MustCompile(`/authwall\?trk=`), "LinkedIn sent it to its sign-in page.", false},
+	{regexp.MustCompile(`Login • Instagram`), "Instagram showed its login page instead of the post.", false},
 	{regexp.MustCompile(`namedItem\("solution"\)`), "The site sent a JavaScript puzzle, which takes a browser to solve.", false},
 	{regexp.MustCompile(`"ok": true.*"text": null`), "The tool reported success, but the text it returned was empty.", true},
 	{regexp.MustCompile(`Fetched \([45]\d\d\)`), "The site answered with an error instead of the page.", false}, // scrapling saves that page and calls it a success

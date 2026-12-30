@@ -27,8 +27,11 @@
     },
     "tiktok": {
       "video": ["agent-reach", "read", "https://www.tiktok.com/@scout2015/video/6718335390845095173"]
+    },
+    "instagram": {
+      "post": ["agent-reach", "read", "https://www.instagram.com/p/BsOGulcndj-/"]
     }
   },
-  "login": ["reddit", "x"],
+  "login": ["reddit", "x", "instagram"],
   "unnamed": ["amazon", "tiktok", "cloudflare"]
 }
