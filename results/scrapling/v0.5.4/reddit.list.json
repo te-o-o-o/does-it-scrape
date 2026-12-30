@@ -1,0 +1,58 @@
+{
+  "tool": "scrapling",
+  "version": "v0.5.4",
+  "site": "reddit",
+  "case": "list",
+  "date": "2026-12-30T15:15:22Z",
+  "checks": [
+    "list"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 3.782,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 12173,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 3.833,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 12173,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 3.641,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 12173,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 3.57,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 12173,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 3.873,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 12173,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    }
+  ]
+}

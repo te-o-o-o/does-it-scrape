@@ -99,6 +99,7 @@ go build
 ```sh
 ./does-it-scrape run scrapling                  # every site, 5 attempts each
 ./does-it-scrape run scrapling -site reddit     # one site
+./does-it-scrape run scrapling -site reddit -cases  # and its harder cases: comments, lists
 ./does-it-scrape run scrapling -site x -n 1     # a quick try, left out of the page
 ./does-it-scrape page                           # write index.html from the results
 open index.html
@@ -144,7 +145,7 @@ It then removes the images we no longer test from the project's own VM. Your oth
 ## Add a scraper
 
 1. `tools/<name>/Dockerfile` installs it, following its own README.
-2. `tools/<name>/recipe.json` gives the repo, the version and the command for each site.
+2. `tools/<name>/recipe.json` gives the repo, the version and the command for each site. Harder cases go in `cases`; an empty command means the tool was never made for it.
 3. `web/cards/<name>.json` holds its stars, its promise and our notes.
 4. Thank it in this README. The page does it by itself.
 

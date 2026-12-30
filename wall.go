@@ -14,7 +14,7 @@ var walls = []struct {
 	{regexp.MustCompile(`captcha-delivery\.com`), "The site answered with a captcha from DataDome, a service that blocks bots.", false},
 	{regexp.MustCompile(`errors(\.|&#46;)edgesuite(\.|&#46;)net`), "The site refused access through Akamai, a service that blocks bots.", false},
 	{regexp.MustCompile(`Powered and protected by\s+(!\[Akamai\]|<img[^>]*akamai)`), "The site kept it on the waiting page of Akamai, a service that blocks bots.", false},
-	{regexp.MustCompile(`Not logged into`), "The tool stopped before reading the page: it wants a browser logged in to the site.", true},
+	{regexp.MustCompile(`Not logged in ?to`), "The tool stopped before reading the page: it wants a browser logged in to the site.", true},
 	{regexp.MustCompile(`None of the sources in --search can run here`), "The tool refused to start: it wants an account or a key for this site.", true},
 	{regexp.MustCompile(`site search is blocked for this network`), "Reddit refused its searches: “HTTP 403: Blocked”.", false},
 	{regexp.MustCompile(`OSS discovery via none: 0 urls`), "Without a key, it found no web search to use and brought back no video.", true},
@@ -24,7 +24,7 @@ var walls = []struct {
 	{regexp.MustCompile(`amazon\.com/error/500`), "The site sent it to an error page instead of the product.", false},
 	{regexp.MustCompile(`Click the button below to continue shopping|Cliquez sur le bouton ci-dessous pour continuer vos achats`), "Amazon asked for a click before showing the page.", false},
 	{regexp.MustCompile(`/authwall\?trk=`), "LinkedIn sent it to its sign-in page.", false},
-	{regexp.MustCompile(`Login • Instagram`), "Instagram showed its login page instead of the post.", false},
+	{regexp.MustCompile(`Login • Instagram|Log into Instagram`), "Instagram showed its login page instead of the content.", false},
 	{regexp.MustCompile(`namedItem\("solution"\)`), "The site sent a JavaScript puzzle, which takes a browser to solve.", false},
 	{regexp.MustCompile(`"ok": true.*"text": null`), "The tool reported success, but the text it returned was empty.", true},
 	{regexp.MustCompile(`Fetched \([45]\d\d\)`), "The site answered with an error instead of the page.", false}, // scrapling saves that page and calls it a success

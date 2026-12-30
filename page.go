@@ -31,8 +31,19 @@ type pageTool struct {
 	Version string   `json:"version"`
 	Unnamed []string `json:"unnamed"` // sites its README never names
 	card
-	Commands map[string][]string `json:"commands"` // site -> what we ran
-	Results  map[string]result   `json:"results"`  // site -> its series; a site without one was not tested
+	Commands map[string][]string   `json:"commands"` // site -> what we ran
+	Results  map[string]result     `json:"results"`  // site -> its series; a site without one was not tested
+	Cases    map[string][]pageCase `json:"cases"`    // site -> all its cases in order, the one behind Results included
+}
+
+// pageCase is one line of a site: what we ask of the tool, and how it went.
+type pageCase struct {
+	ID       string   `json:"id"`
+	Name     string   `json:"name"`
+	NotMeant bool     `json:"notMeant,omitempty"` // the tool was never made for it: not a failure
+	Facts    []string `json:"facts,omitempty"`    // what must come back
+	Command  string   `json:"command,omitempty"`
+	Result   *result  `json:"result,omitempty"` // none: not tested
 }
 
 type pageData struct {
@@ -106,31 +117,33 @@ func loadPage() (pageData, error) {
 	if err != nil {
 		return data, err
 	}
+	var sites map[string]site
+	if err := readJSON("sites.json", &sites); err != nil {
+		return data, err
+	}
 	tested := map[string]int{}
 	for _, path := range recipes {
 		var rec recipe
 		if err := readJSON(path, &rec); err != nil {
 			return data, err
 		}
-		t := pageTool{Name: filepath.Base(filepath.Dir(path)), Repo: rec.Repo, Version: rec.Version, Unnamed: rec.Unnamed, Commands: map[string][]string{}, Results: map[string]result{}}
+		t := pageTool{Name: filepath.Base(filepath.Dir(path)), Repo: rec.Repo, Version: rec.Version, Unnamed: rec.Unnamed, Commands: map[string][]string{}, Results: map[string]result{}, Cases: map[string][]pageCase{}}
 		if err := readJSON(filepath.Join("web", "cards", t.Name+".json"), &t.card); err != nil {
 			return data, err
 		}
 		// Only the version in the recipe: an older series says nothing about this one.
 		for id := range rec.Sites {
-			var r result
-			err := readJSON(filepath.Join("results", t.Name, rec.Version, id+".json"), &r)
-			if errors.Is(err, fs.ErrNotExist) {
-				continue
-			}
+			r, err := shownResult(t.Name, rec.Version, id)
 			if err != nil {
 				return data, err
 			}
-			if len(r.Attempts) < minAttempts {
-				fmt.Fprintf(os.Stderr, "left out: %s on %s, %d of %d attempts\n", t.Name, id, len(r.Attempts), minAttempts)
+			if r == nil {
 				continue
 			}
-			t.Results[id] = r
+			t.Results[id] = *r
+			if t.Cases[id], err = casesOf(t.Name, rec, id, sites); err != nil {
+				return data, err
+			}
 			for _, check := range r.Checks {
 				t.Commands[id] = append(t.Commands[id], shown(rec.Sites[id][check]))
 			}
@@ -144,10 +157,6 @@ func loadPage() (pageData, error) {
 	}
 	slices.SortFunc(data.Tools, func(a, b pageTool) int { return b.Stars - a.Stars })
 
-	var sites map[string]site
-	if err := readJSON("sites.json", &sites); err != nil {
-		return data, err
-	}
 	for id, s := range sites {
 		if tested[id] > 0 {
 			data.Sites = append(data.Sites, pageSite{id, s})
@@ -160,4 +169,60 @@ func loadPage() (pageData, error) {
 		return strings.Compare(a.ID, b.ID)
 	})
 	return data, nil
+}
+
+// shownResult is nil when there is no series, or one too short to publish.
+func shownResult(tool, version, key string) (*result, error) {
+	var r result
+	err := readJSON(filepath.Join("results", tool, version, key+".json"), &r)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if len(r.Attempts) < minAttempts {
+		fmt.Fprintf(os.Stderr, "left out: %s on %s, %d of %d attempts\n", tool, key, len(r.Attempts), minAttempts)
+		return nil, nil
+	}
+	return &r, nil
+}
+
+func casesOf(tool string, rec recipe, id string, sites map[string]site) ([]pageCase, error) {
+	jobs, s := plan(rec, sites), sites[id]
+	list := s.Cases
+	if rec.Sites[id][searchCheck] != nil {
+		list = append([]siteCase{{searchCheck, "Search a topic"}}, list...)
+	}
+	cases := make([]pageCase, 0, len(list))
+	for _, c := range list {
+		p := pageCase{ID: c.ID, Name: c.Name}
+		cmd, listed := rec.Cases[id][c.ID]
+		p.NotMeant = listed && len(cmd) == 0 || searches(rec) && c.ID != searchCheck
+		for _, key := range []string{id, id + "." + c.ID} {
+			j, ok := jobs[key]
+			if !ok || j.check != c.ID {
+				continue
+			}
+			r, err := shownResult(tool, rec.Version, key)
+			if err != nil {
+				return nil, err
+			}
+			p.Facts, p.Command, p.Result = s.wants(c.ID), shown(j.cmd), r
+		}
+		cases = append(cases, p)
+	}
+	return cases, nil
+}
+
+// wants lists what a check must bring back, in the words of attempt.Missing.
+func (s site) wants(check string) []string {
+	if check == searchCheck {
+		return []string{"a search result the site confirms"}
+	}
+	facts := slices.Clone(s.Checks[check])
+	if s.Links[check] != "" {
+		facts = append(facts, severalLinks)
+	}
+	return facts
 }

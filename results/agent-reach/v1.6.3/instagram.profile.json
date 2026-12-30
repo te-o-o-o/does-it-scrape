@@ -1,0 +1,43 @@
+{
+  "tool": "agent-reach",
+  "version": "v1.6.3",
+  "site": "instagram",
+  "case": "profile",
+  "date": "2026-12-30T15:12:42Z",
+  "checks": [
+    "profile"
+  ],
+  "verdict": "needs-login",
+  "attempts": [
+    {
+      "outcome": "error",
+      "seconds": 6.586,
+      "bytes": 716,
+      "wall": "The tool stopped before reading the page: it wants a browser logged in to the site."
+    },
+    {
+      "outcome": "error",
+      "seconds": 95.83,
+      "bytes": 717,
+      "wall": "The tool stopped before reading the page: it wants a browser logged in to the site."
+    },
+    {
+      "outcome": "error",
+      "seconds": 95.835,
+      "bytes": 717,
+      "wall": "The tool stopped before reading the page: it wants a browser logged in to the site."
+    },
+    {
+      "outcome": "error",
+      "seconds": 7.697,
+      "bytes": 716,
+      "wall": "The tool stopped before reading the page: it wants a browser logged in to the site."
+    },
+    {
+      "outcome": "error",
+      "seconds": 5.599,
+      "bytes": 716,
+      "wall": "The tool stopped before reading the page: it wants a browser logged in to the site."
+    }
+  ]
+}

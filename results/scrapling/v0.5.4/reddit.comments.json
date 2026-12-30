@@ -1,0 +1,63 @@
+{
+  "tool": "scrapling",
+  "version": "v0.5.4",
+  "site": "reddit",
+  "case": "comments",
+  "date": "2026-12-30T15:14:43Z",
+  "checks": [
+    "comments"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 4.371,
+      "missing": [
+        "comments: I am Barack Obama, President of the United States -- AMA",
+        "comments: truthfully the main thing other than work"
+      ],
+      "bytes": 12227,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 3.83,
+      "missing": [
+        "comments: I am Barack Obama, President of the United States -- AMA",
+        "comments: truthfully the main thing other than work"
+      ],
+      "bytes": 12227,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 5.314,
+      "missing": [
+        "comments: I am Barack Obama, President of the United States -- AMA",
+        "comments: truthfully the main thing other than work"
+      ],
+      "bytes": 12227,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 4.726,
+      "missing": [
+        "comments: I am Barack Obama, President of the United States -- AMA",
+        "comments: truthfully the main thing other than work"
+      ],
+      "bytes": 12227,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 3.696,
+      "missing": [
+        "comments: I am Barack Obama, President of the United States -- AMA",
+        "comments: truthfully the main thing other than work"
+      ],
+      "bytes": 12227,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    }
+  ]
+}

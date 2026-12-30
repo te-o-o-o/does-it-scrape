@@ -153,7 +153,7 @@ func aim(rec recipe, input, site string) (id string, cmds map[string][]string, k
 }
 
 // runTrial tells step what it is doing: starting, installing, then running.
-func runTrial(ctx context.Context, tool, input, site string, step func(string)) (trial, error) {
+func runTrial(ctx context.Context, tool, input, where string, step func(string)) (trial, error) {
 	t := trial{Tool: tool}
 	if !toolName.MatchString(tool) {
 		return t, fmt.Errorf("invalid tool name %q", tool)
@@ -162,11 +162,11 @@ func runTrial(ctx context.Context, tool, input, site string, step func(string)) 
 	if err := readJSON(filepath.Join("tools", tool, "recipe.json"), &rec); err != nil {
 		return t, err
 	}
-	var sites map[string]struct{ Checks map[string][]string }
+	var sites map[string]site
 	if err := readJSON("sites.json", &sites); err != nil {
 		return t, err
 	}
-	id, cmds, known, err := aim(rec, input, site)
+	id, cmds, known, err := aim(rec, input, where)
 	if err != nil {
 		return t, err
 	}
@@ -180,9 +180,9 @@ func runTrial(ctx context.Context, tool, input, site string, step func(string)) 
 	}
 	defer unlock()
 	step("running")
-	var facts map[string][]string
+	var facts site
 	if known {
-		facts = sites[id].Checks
+		facts = sites[id]
 	}
 	var text, messages strings.Builder
 	t.attempt = try(ctx, image, id, cmds, facts, func(_ string, page, said []byte) { text.Write(page); messages.Write(said) })

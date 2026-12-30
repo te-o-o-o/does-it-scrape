@@ -19,7 +19,11 @@
       "subtitles": [
         "no strangers to love"
       ]
-    }
+    },
+    "cases": [
+      {"id": "info", "name": "Read a video page"},
+      {"id": "subtitles", "name": "Get the subtitles"}
+    ]
   },
   "github": {
     "name": "GitHub",
@@ -32,7 +36,11 @@
         "gavinandresen",
         "I offer 1 BTC bounty"
       ]
-    }
+    },
+    "cases": [
+      {"id": "thread", "name": "Read an issue and its comments"},
+      {"id": "repo", "name": "Read a repository"}
+    ]
   },
   "reddit": {
     "name": "Reddit",
@@ -41,8 +49,20 @@
         "I am Barack Obama, President of the United States -- AMA",
         "PresidentObama",
         "taking your questions for half an hour"
+      ],
+      "comments": [
+        "I am Barack Obama, President of the United States -- AMA",
+        "truthfully the main thing other than work"
       ]
-    }
+    },
+    "links": {
+      "list": "/r/IAmA/comments/\\w+"
+    },
+    "cases": [
+      {"id": "post", "name": "Read a post"},
+      {"id": "comments", "name": "Read its comments"},
+      {"id": "list", "name": "List the top posts of a subreddit"}
+    ]
   },
   "cloudflare": {
     "name": "Cloudflare demo",
@@ -84,8 +104,20 @@
       "post": [
         "set a world record together and get the most liked post",
         "world_record_egg"
+      ],
+      "comments": [
+        "set a world record together and get the most liked post"
       ]
-    }
+    },
+    "links": {
+      "comments": "/p/BsOGulcndj-/c/\\d+",
+      "profile": "/(?:p|reel)/[\\w-]{8,}"
+    },
+    "cases": [
+      {"id": "post", "name": "Read a post"},
+      {"id": "comments", "name": "Read its comments"},
+      {"id": "profile", "name": "List the posts of a profile"}
+    ]
   },
   "linkedin": {
     "name": "LinkedIn",

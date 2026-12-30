@@ -214,24 +214,27 @@ function render() {
   $('history').replaceChildren(thead, body);
 }
 const MARK = {pass: 'M7.5 12.5l3 3 6-7', partial: 'M7.5 12h9', missing: 'M8.5 8.5l7 7M15.5 8.5l-7 7', error: 'M8.5 8.5l7 7M15.5 8.5l-7 7', timeout: 'M12 7.5V12l3 2'};
-const KIND = {page: 'A page', post: 'A post', thread: 'A long discussion', repo: 'A repository', info: 'A video', video: 'A video', subtitles: 'Its subtitles', product: 'A product', company: 'A company page', search: 'A search'};
-/* What we asked of this site. The first test gives the verdict. Harder ones come from `cases` in its result, when there are
-   any: {name, facts, commands, attempts, date}, with no attempts when the scraper was never made for it. */
+/* What we asked of this site, in order. The first test gives the site its verdict; a harder one never changes it. A site with
+   no list of cases has that first test only. */
 let trials = [], picked = 0;
+const SAID = {'3 different links': 'At least 3 of them, each with its link', 'a search result the site confirms': 'A search result the site confirms'};
 function tests(site) {
   const r = tool.results[site.id]; if (!r) return [];
   // An attempt that failed outright may list nothing as missing: only a pass, or a partial answer without this fact in its list, counts.
   const got = (runs, key) => runs.filter(t => t.outcome === 'pass' || t.outcome === 'partial' && !(t.missing ?? []).includes(key)).length;
-  const first = {name: [...new Set(r.checks.map(c => KIND[c] ?? c))].join(', '), commands: tool.commands[site.id], attempts: r.attempts, date: r.date, facts: r.checks.flatMap(c => c === 'search' ? [{text: 'a search result the site confirms', got: got(r.attempts, 'search')}] : site.checks[c].map(f => ({text: `“${f}”`, got: got(r.attempts, `${c}: ${f}`)})))};
-  return [first, ...(r.cases ?? []).map(c => ({...c, facts: c.facts.map(f => ({text: f, got: got(c.attempts, f)}))}))].map(t => { const n = t.attempts.length, ok = t.attempts.filter(a => a.outcome === 'pass').length; return {...t, ok, v: !n ? 'none' : ok === n ? 'pass' : ok ? 'flaky' : 'fail'}; });
+  const list = tool.cases[site.id]?.length ? tool.cases[site.id] : r.checks.map(id => ({id, name: id, facts: site.checks[id], command: tool.commands[site.id].join('\n'), result: r}));
+  return list.map(({id, name, facts = [], command, result, notMeant}) => {
+    const attempts = result?.attempts ?? [], ok = attempts.filter(a => a.outcome === 'pass').length, part = result?.verdict === 'incomplete', v = part ? 'flaky' : VERDICT[result?.verdict] ?? 'none';
+    return {name, command, attempts, ok, part, v, date: result?.date, said: v === 'none' ? notMeant ? 'Not made for this' : 'Not tested yet' : v === 'pass' ? 'Passed' : part ? 'Incomplete' : v === 'flaky' ? `${ok} of ${attempts.length}` : v === 'fail' ? 'Failed' : LABEL[v], facts: facts.map(f => ({text: SAID[f] ?? `“${f}”`, got: got(attempts, `${id}: ${f}`)}))};
+  });
 }
-const stamped = (d, ring) => svg(`<svg viewBox="0 0 24 24" aria-hidden="true">${ring ? '<circle cx="12" cy="12" r="11"/>' : ''}<path d="${d}"/></svg>`), signOf = t => t.v === 'none' ? MARK.partial : MARK[t.ok ? 'pass' : 'missing'];
+const stamped = (d, ring) => svg(`<svg viewBox="0 0 24 24" aria-hidden="true">${ring ? '<circle cx="12" cy="12" r="11"/>' : ''}<path d="${d}"/></svg>`), signOf = t => t.v === 'none' || t.part ? MARK.partial : MARK[t.ok ? 'pass' : 'missing'];
 function evidence(i) {
   const site = SITES[i], r = tool.results[site.id], v = verdict(tool, site), many = (trials = tests(site)).length > 1; picked = 0;
   $('evTitle').textContent = tool.name + ' on ' + site.name; $('evVerdict').className = $('kanji').className = v; $('kanji').textContent = KANJI[v]; $('dive').classList.toggle('many', many); $('evidence').style.minHeight = '';
   $('evVerdict').textContent = many ? `${LABEL[v]}, ${trials.filter(t => t.v === 'pass').length} of ${trials.filter(t => t.v !== 'none').length} tests` : r ? `${LABEL[v]}, ${trials[0].ok} of ${r.attempts.length} attempts` : status(tool, v);
   $('attempts').replaceChildren(...many ? trials.map((t, n) => {
-    const li = el('li', t.v), b = el('button', 'case'), said = el('small', '', t.v === 'none' ? 'Not made for this' : t.v === 'pass' ? 'Passed' : t.v === 'fail' ? 'Failed' : `${t.ok} of ${t.attempts.length}`), pips = el('span', 'pips');
+    const li = el('li', t.v), b = el('button', 'case'), said = el('small', '', t.said), pips = el('span', 'pips');
     pips.append(...t.attempts.map(a => el('i', tone(a.outcome)))); said.append(pips); b.type = 'button'; b.append(stamped(signOf(t), true), el('b', '', t.name), said); b.onclick = () => { detail(site, n); if (narrow()) $('evidence').scrollIntoView({block: 'nearest', behavior: calm ? 'auto' : 'smooth'}); if (calm) draw(STILL); }; li.append(b); return li;
   }) : tries(tool, site).map((t, n) => { const li = el('li', tone(t.outcome)); li.append(stamped(MARK[t.outcome], true), el('b', '', OUTCOME[t.outcome]), el('small', '', `Attempt ${n + 1}, ${secs(t.seconds)}`)); return li; }));
   detail(site, 0);
@@ -248,10 +251,11 @@ function detail(site, n) {
     row(t.v === 'pass' ? 'What it brought back' : 'What we looked for', facts);
     if (many && all) { const runs = el('ul', 'runs'); runs.append(...t.attempts.map(a => { const li = el('li', tone(a.outcome)), s = stamped(MARK[a.outcome]); s.firstChild.setAttribute('aria-label', OUTCOME[a.outcome]); s.firstChild.setAttribute('role', 'img'); s.firstChild.removeAttribute('aria-hidden'); li.append(s, secs(a.seconds)); return li; })); row('Its attempts', runs); }
     row('How it reads this site', tool.how[site.id] ?? tool.how['*']);
+    if (t.part) row('Why this verdict', 'The page came back, without this part.');
     if (!n && WHY[v]) row('Why this verdict', v === 'blocked' && !tool.unnamed?.includes(site.id) ? 'Its README promises this site, but the site refused every attempt.' : WHY[v]);
     if (all) { row('Tested on ' + tool.version, day(t.date), true); row('Size of its answer', weight(median(t.attempts.map(a => ({seconds: a.bytes})))), true); }
   } else row('Result', `We have none for ${tool.name} on this site yet.`);
-  $('evidence').replaceChildren(...many ? [el('h3', '', t.name)] : [], dl, ...t?.commands?.length ? [el('pre', '', t.commands.join('\n'))] : []);
+  $('evidence').replaceChildren(...many ? [el('h3', '', t.name)] : [], dl, ...t?.command ? [el('pre', '', t.command)] : []);
 }
 /* The clicked bubble leaves its place in the graph, grows to the centre, and flies back when the dive ends. */
 function dive(i) {
@@ -525,7 +529,7 @@ function plunge(now, T) {
   const {i, at: t0, out} = deep, p = spots[i], o = $('stage').getBoundingClientRect(), c = $('orb').getBoundingClientRect(), W = innerWidth, H = innerHeight;
   const q = out ? Math.min(1, (now - out) / 620) : 0; if (q >= 1) { $('dive').close(); return; }
   const k = calm ? 1 : out ? 1 - (q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2) : ease(now, t0, 1100), there = calm ? 1 : out ? Math.max(0, 1 - q * 3) : 1;
-  const bands = calm ? null : slip(now), g = deep.slip, many = trials.length > 1, codes = many ? trials.map(t => t.v === 'fail' ? 'missing' : 'pass') : tries(tool, SITES[i]).map(t => t.outcome), cuts = codes.map((code, n) => code === 'pass' || calm ? [] : [t0 + 840 + deep.order[n] * 90, ...(g.at > t0 + 2000 && !out && Math.floor(g.at) % codes.length === n ? [g.at] : [])]); // when each cut wire sparks: once at first, then one of them with each glitch
+  const bands = calm ? null : slip(now), g = deep.slip, many = trials.length > 1, codes = many ? trials.map(t => ['pass', 'flaky', 'none'].includes(t.v) ? 'pass' : 'missing') : tries(tool, SITES[i]).map(t => t.outcome), cuts = codes.map((code, n) => code === 'pass' || calm ? [] : [t0 + 840 + deep.order[n] * 90, ...(g.at > t0 + 2000 && !out && Math.floor(g.at) % codes.length === n ? [g.at] : [])]); // when each cut wire sparks: once at first, then one of them with each glitch
   const kick = out ? 0 : cuts.flat().reduce((sum, t) => sum + fade(now, t, 130), 0); let glow = 0; decode(now); twitch(now, !!bands);
   const X = mix(o.left + p.x, c.left + c.width / 2, k) - kick * (2.5 + Math.sin(now * .11) * 1.5), Y = mix(o.top + p.y, c.top + c.height / 2, k), R = mix(p.r, c.width / 2, k); cx = front; cx.clearRect(0, 0, W, H);
   cx.globalAlpha = k; cx.fillStyle = C.ground; cx.fillRect(0, 0, W, H); cx.globalAlpha = 1;
@@ -537,7 +541,7 @@ function plunge(now, T) {
     if (many && trials[n].v === 'none') stroke(part(0, go), C.wire, .7, (lit ? 1 : .6) * there, [2, 5]);
     else if (ok) { stroke(part(0, go), many ? C[trials[n].v] : C.pass, lit ? 1.3 : .8, (lit ? 1 : .6 * dim) * there); if (!calm) for (let j = 0; j < 3; j++) { // data coming in: the bubble lights up a little as each grain lands
       const f = (T * .2 + n * .37 + j * .29) % 1, on = there * ease(now, t0 + 1400, 1500), [u, v] = at(P, 1 - f), land = Math.exp(-f * 22) * on; disc(u, v, 1.2, C.text, Math.min(1, f * 6, (1 - f) * 5) * .85 * on); disc(...s, 1 + land * 2, C.text, land); glow += land * .3; } }
-    else { stroke(part(0, go * .46), C.fail, lit ? 1.3 : .8, (lit ? 1 : .7 * dim) * there); stroke(part(.56, .56 + go * .44), C.fail, .7, .3 * there, [2, 5]); const [u, v] = at(P, go * .46); disc(u, v, 1.8, C.fail, there); if (!out) cuts[n].forEach(t => spark(u, v, now - t, n)); }
+    else { const cut = many ? C[trials[n].v] : C.fail; stroke(part(0, go * .46), cut, lit ? 1.3 : .8, (lit ? 1 : .7 * dim) * there); stroke(part(.56, .56 + go * .44), cut, .7, .3 * there, [2, 5]); const [u, v] = at(P, go * .46); disc(u, v, 1.8, cut, there); if (!out) cuts[n].forEach(t => spark(u, v, now - t, n)); }
   });
   orb(now, i, X, Y, R, mix(p.turn, p.turn > 0 ? Math.PI : -Math.PI, k), k, bands, Math.min(.6, glow)); specks(now, i, X, Y, R); cx = main;
 }

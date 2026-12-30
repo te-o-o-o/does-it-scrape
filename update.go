@@ -13,7 +13,10 @@ import (
 	"time"
 )
 
-const staleAfter = 7 * 24 * time.Hour
+const (
+	staleAfter      = 7 * 24 * time.Hour
+	casesStaleAfter = 30 * 24 * time.Hour // many more visits: not every week
+)
 
 // review is a series kept aside in pending/ because a verdict changed: a wrong
 // one hurts someone's project, so a person reads the logs first.
@@ -52,10 +55,14 @@ func updateTool(tool string) error {
 	if err := readJSON(filepath.Join("tools", tool, "recipe.json"), &rec); err != nil {
 		return err
 	}
-	// Only the sites already published: the first series on a site is done by hand.
+	var sites map[string]site
+	if err := readJSON("sites.json", &sites); err != nil {
+		return err
+	}
+	// Only what is already published: a first series is done by hand.
 	old := map[string]result{}
 	var ids []string
-	for id := range rec.Sites {
+	for id := range plan(rec, sites) {
 		var r result
 		err := readJSON(filepath.Join("results", tool, rec.Version, id+".json"), &r)
 		if errors.Is(err, fs.ErrNotExist) {
@@ -81,6 +88,11 @@ func updateTool(tool string) error {
 		fmt.Printf("%s: %s is up to date\n", tool, latest)
 		return nil
 	}
+	if latest == rec.Version { // a new version tests everything again
+		ids = slices.DeleteFunc(ids, func(key string) bool {
+			return old[key].Case != "" && !stale(map[string]result{key: old[key]}, time.Now())
+		})
+	}
 	fmt.Printf("%s: testing %s (published: %s)\n", tool, latest, rec.Version)
 	next := rec
 	next.Version = latest
@@ -94,8 +106,8 @@ func updateTool(tool string) error {
 
 	var changed []string
 	for _, r := range results {
-		if r.Verdict != old[r.Site].Verdict {
-			changed = append(changed, r.Site)
+		if r.Verdict != old[r.key()].Verdict {
+			changed = append(changed, r.key())
 		}
 	}
 	again := map[string]string{}
@@ -106,15 +118,15 @@ func updateTool(tool string) error {
 			fmt.Fprintln(os.Stderr, tool+":", err)
 		}
 		for _, r := range before {
-			again[r.Site] = r.Verdict
+			again[r.key()] = r.Verdict
 		}
 	}
 	rev := review{Previous: rec.Version, Version: latest, Results: results}
 	for _, r := range results {
-		if was := old[r.Site].Verdict; r.Verdict != was {
-			rev.Changes = append(rev.Changes, fmt.Sprintf("%s: %s -> %s, %s", r.Site, was, r.Verdict, cause(rec.Version, latest, was, r.Verdict, again[r.Site])))
+		if was := old[r.key()].Verdict; r.Verdict != was {
+			rev.Changes = append(rev.Changes, fmt.Sprintf("%s: %s -> %s, %s", r.key(), was, r.Verdict, cause(rec.Version, latest, was, r.Verdict, again[r.key()])))
 		} else if why := unready(r); why != "" {
-			rev.Changes = append(rev.Changes, r.Site+": "+why)
+			rev.Changes = append(rev.Changes, r.key()+": "+why)
 		}
 	}
 	if len(rev.Changes) == 0 {
@@ -131,7 +143,11 @@ func updateTool(tool string) error {
 func stale(rs map[string]result, now time.Time) bool {
 	for _, r := range rs {
 		t, err := time.Parse(time.RFC3339, r.Date)
-		if err != nil || now.Sub(t) > staleAfter {
+		limit := staleAfter
+		if r.Case != "" {
+			limit = casesStaleAfter
+		}
+		if err != nil || now.Sub(t) > limit {
 			return true
 		}
 	}
@@ -156,6 +172,9 @@ func cause(from, to, was, now, again string) string {
 
 // unready says why a result cannot go on the page yet, or "".
 func unready(r result) string {
+	if r.Case != "" && r.Verdict == "incomplete" {
+		return "" // the page came back without the harder part: that is the answer
+	}
 	if r.Verdict == "incomplete" {
 		return "the page cannot show the verdict incomplete yet"
 	}
@@ -179,7 +198,7 @@ func approve(tool string) error {
 	}
 	for _, r := range rev.Results {
 		if why := unready(r); why != "" {
-			return fmt.Errorf("%s: %s", r.Site, why)
+			return fmt.Errorf("%s: %s", r.key(), why)
 		}
 	}
 	if err := publish(tool, rev); err != nil {

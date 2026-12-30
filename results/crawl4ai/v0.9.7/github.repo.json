@@ -1,0 +1,38 @@
+{
+  "tool": "crawl4ai",
+  "version": "v0.9.7",
+  "site": "github",
+  "case": "repo",
+  "date": "2026-12-30T15:15:06Z",
+  "checks": [
+    "repo"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 6.427,
+      "bytes": 31129
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.777,
+      "bytes": 31578
+    },
+    {
+      "outcome": "pass",
+      "seconds": 6.28,
+      "bytes": 115187
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.129,
+      "bytes": 31578
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.365,
+      "bytes": 31129
+    }
+  ]
+}

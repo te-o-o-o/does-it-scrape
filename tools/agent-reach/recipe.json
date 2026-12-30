@@ -33,5 +33,15 @@
     }
   },
   "login": ["reddit", "x", "instagram"],
-  "unnamed": ["amazon", "tiktok", "cloudflare"]
+  "unnamed": ["amazon", "tiktok", "cloudflare"],
+  "cases": {
+    "reddit": {
+      "comments": ["agent-reach", "reddit", "read", "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/"],
+      "list": ["agent-reach", "reddit", "subreddit", "IAmA"]
+    },
+    "instagram": {
+      "comments": ["agent-reach", "read", "https://www.instagram.com/p/BsOGulcndj-/"],
+      "profile": ["agent-reach", "instagram", "posts", "world_record_egg"]
+    }
+  }
 }
