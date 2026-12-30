@@ -25,7 +25,7 @@ type trial struct {
 	Version  string   `json:"version"`
 	Site     string   `json:"site"` // empty when the page is on none of our sites
 	Commands []string `json:"commands"`
-	Judged   bool     `json:"judged"` // we know what this page must contain
+	Judged   bool     `json:"judged"` // we knew what this page must contain, or the site told us
 	Unsure   bool     `json:"unsure"` // nothing shows that this is the page asked for
 	attempt
 	Text string `json:"text"`
@@ -190,7 +190,14 @@ func runTrial(ctx context.Context, tool, input, site string, step func(string)) 
 	t.Text = printable(text.String())
 	if !known { // nobody checked this page: a refusal must still be visible
 		t.Wall = wall(t.Text + "\n" + messages.String())
-		t.Unsure = !mentions(t.Text, linkOf(slices.Collect(maps.Values(cmds))[0]))
+		link := linkOf(slices.Collect(maps.Values(cmds))[0])
+		t.Unsure = !mentions(t.Text, link)
+		if proofs[id] != nil && t.Outcome == "pass" { // on these the words of the address are not enough: a menu can hold them
+			t.Unsure = !proven(id, link, t.Text)
+			if !t.Unsure { // a page about captchas is not a captcha
+				t.Judged, t.Wall = true, ""
+			}
+		}
 	}
 	if t.Outcome == "error" || t.Outcome == "timeout" { // what the scraper said is then all there is to read
 		t.Text += printable(messages.String())
