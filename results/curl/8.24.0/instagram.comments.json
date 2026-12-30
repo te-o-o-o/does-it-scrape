@@ -1,0 +1,53 @@
+{
+  "tool": "curl",
+  "version": "8.24.0",
+  "site": "instagram",
+  "case": "comments",
+  "date": "2026-12-30T15:16:03Z",
+  "checks": [
+    "comments"
+  ],
+  "verdict": "incomplete",
+  "attempts": [
+    {
+      "outcome": "partial",
+      "seconds": 1,
+      "missing": [
+        "comments: 3 different links"
+      ],
+      "bytes": 603971
+    },
+    {
+      "outcome": "partial",
+      "seconds": 1.15,
+      "missing": [
+        "comments: 3 different links"
+      ],
+      "bytes": 603979
+    },
+    {
+      "outcome": "partial",
+      "seconds": 1.081,
+      "missing": [
+        "comments: 3 different links"
+      ],
+      "bytes": 603975
+    },
+    {
+      "outcome": "partial",
+      "seconds": 1.593,
+      "missing": [
+        "comments: 3 different links"
+      ],
+      "bytes": 603954
+    },
+    {
+      "outcome": "partial",
+      "seconds": 1.13,
+      "missing": [
+        "comments: 3 different links"
+      ],
+      "bytes": 604429
+    }
+  ]
+}

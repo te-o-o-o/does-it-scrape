@@ -1,0 +1,58 @@
+{
+  "tool": "curl",
+  "version": "8.24.0",
+  "site": "reddit",
+  "case": "list",
+  "date": "2026-12-30T15:16:22Z",
+  "checks": [
+    "list"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 0.326,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 8408,
+      "wall": "The site sent a JavaScript puzzle, which takes a browser to solve."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.354,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 8408,
+      "wall": "The site sent a JavaScript puzzle, which takes a browser to solve."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.317,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 8408,
+      "wall": "The site sent a JavaScript puzzle, which takes a browser to solve."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.403,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 8408,
+      "wall": "The site sent a JavaScript puzzle, which takes a browser to solve."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.332,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 8408,
+      "wall": "The site sent a JavaScript puzzle, which takes a browser to solve."
+    }
+  ]
+}

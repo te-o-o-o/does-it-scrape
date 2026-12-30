@@ -2,37 +2,36 @@
   "tool": "agent-reach",
   "version": "v1.6.3",
   "site": "github",
-  "date": "2026-12-28T17:31:33Z",
+  "date": "2026-12-30T15:17:53Z",
   "checks": [
-    "repo",
     "thread"
   ],
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 4.555,
-      "bytes": 6343
+      "seconds": 2.97,
+      "bytes": 1526
     },
     {
       "outcome": "pass",
-      "seconds": 2.518,
-      "bytes": 6341
+      "seconds": 2.611,
+      "bytes": 1526
     },
     {
       "outcome": "pass",
-      "seconds": 2.154,
-      "bytes": 6341
+      "seconds": 2.23,
+      "bytes": 1526
     },
     {
       "outcome": "pass",
-      "seconds": 2.314,
-      "bytes": 6341
+      "seconds": 2.125,
+      "bytes": 1526
     },
     {
       "outcome": "pass",
-      "seconds": 2.789,
-      "bytes": 6341
+      "seconds": 2.255,
+      "bytes": 1526
     }
   ]
 }

@@ -1,7 +1,7 @@
 // does-it-scrape runs open-source scrapers in throwaway containers and checks
 // that they bring back the facts we already know are on the page.
 //
-//	does-it-scrape run <tool> [-site youtube] [-n 5]
+//	does-it-scrape run <tool> [-site youtube] [-cases] [-n 5]
 //	does-it-scrape try <tool> <url>  send a scraper to any page, once
 //	does-it-scrape try all <url>     send one after the other until one gets the page
 //	does-it-scrape serve             open the page with scrapers it can really run
@@ -33,13 +33,21 @@ import (
 
 type site struct {
 	Name   string              `json:"name"`
-	Checks map[string][]string `json:"checks"` // check name -> facts its output must contain
+	Checks map[string][]string `json:"checks"`          // check name -> facts its output must contain
+	Links  map[string]string   `json:"links,omitempty"` // check name -> what the link of one item looks like, for lists that change: enoughLinks of them must be there
+	Cases  []siteCase          `json:"cases,omitempty"` // the checks in the order we show them; the first one gives the site its verdict
+}
+
+type siteCase struct {
+	ID   string `json:"id"` // a check name
+	Name string `json:"name"`
 }
 
 type recipe struct {
 	Repo    string                         `json:"repo"`
 	Version string                         `json:"version"`
 	Sites   map[string]map[string][]string `json:"sites"`   // site -> check name -> command
+	Cases   map[string]map[string][]string `json:"cases"`   // same, for harder checks a visitor's link never goes through; an empty command: the tool was never made for it
 	Login   []string                       `json:"login"`   // sites the README says need an account
 	Unnamed []string                       `json:"unnamed"` // sites the README never names: a failure is not a broken promise
 }
@@ -56,6 +64,7 @@ type result struct {
 	Tool     string    `json:"tool"`
 	Version  string    `json:"version"`
 	Site     string    `json:"site"`
+	Case     string    `json:"case,omitempty"` // empty for the check that gives the site its verdict
 	Date     string    `json:"date"`
 	Checks   []string  `json:"checks"`  // what was asked, since not every tool promises everything
 	Verdict  string    `json:"verdict"` // works, unreliable, incomplete, needs-login, blocked or broken
@@ -95,7 +104,7 @@ func run(args []string) error {
 	}
 	approving := len(args) == 2 && args[0] == "approve"
 	if !approving && (len(args) < 2 || args[0] != "run") {
-		return errors.New("usage: does-it-scrape run <tool> [-site name] [-n attempts]\n       does-it-scrape try <tool> <url or topic> [-site name]\n       does-it-scrape try all <url>\n       does-it-scrape serve\n       does-it-scrape update\n       does-it-scrape approve <tool>\n       does-it-scrape page")
+		return errors.New("usage: does-it-scrape run <tool> [-site name] [-cases] [-n attempts]\n       does-it-scrape try <tool> <url or topic> [-site name]\n       does-it-scrape try all <url>\n       does-it-scrape serve\n       does-it-scrape update\n       does-it-scrape approve <tool>\n       does-it-scrape page")
 	}
 	tool := args[1]
 	if !toolName.MatchString(tool) {
@@ -106,7 +115,8 @@ func run(args []string) error {
 	}
 	fs := flag.NewFlagSet("run", flag.ContinueOnError)
 	only := fs.String("site", "", "test this site only")
-	n := fs.Int("n", 5, "attempts per site")
+	cases := fs.Bool("cases", false, "test every case of the site, not only the first one")
+	n := fs.Int("n", 5, "attempts per case")
 	if err := fs.Parse(args[2:]); err != nil {
 		return err
 	}
@@ -118,28 +128,75 @@ func run(args []string) error {
 	if err := readJSON(filepath.Join("tools", tool, "recipe.json"), &rec); err != nil {
 		return err
 	}
-	ids := slices.Sorted(maps.Keys(rec.Sites))
-	if *only != "" {
-		if rec.Sites[*only] == nil {
-			return fmt.Errorf("%s has no recipe for site %q", tool, *only)
-		}
-		ids = []string{*only}
+	var sites map[string]site
+	if err := readJSON("sites.json", &sites); err != nil {
+		return err
 	}
-	results, err := series(tool, rec, ids, *n)
+	var keys []string
+	for key := range plan(rec, sites) {
+		id, name, _ := strings.Cut(key, ".")
+		if *only == key || (*only == "" || *only == id) && (name == "" || *cases) {
+			keys = append(keys, key)
+		}
+	}
+	if len(keys) == 0 {
+		return fmt.Errorf("%s has no recipe for site %q", tool, *only)
+	}
+	results, err := series(tool, rec, keys, *n)
 	return errors.Join(err, save(results))
 }
 
 func save(results []result) error {
 	var errs []error
 	for _, r := range results {
-		errs = append(errs, writeJSON(filepath.Join("results", r.Tool, r.Version, r.Site+".json"), r))
+		errs = append(errs, writeJSON(filepath.Join("results", r.Tool, r.Version, r.key()+".json"), r))
 	}
 	return errors.Join(errs...)
 }
 
-// series tests a tool n times on each site, at the version in rec. It saves
-// nothing. A site we could not check gives an error and no result.
-func series(tool string, rec recipe, ids []string, n int) ([]result, error) {
+// key names a result and its file: "reddit", or "reddit.comments" for a case
+// other than the first one.
+func (r result) key() string { return strings.TrimSuffix(r.Site+"."+r.Case, ".") }
+
+type job struct {
+	site, check string
+	cmd         []string
+}
+
+// plan gives each check of a recipe its own series, by the key of its result.
+func plan(rec recipe, sites map[string]site) map[string]job {
+	jobs := map[string]job{}
+	for id, cmds := range rec.Sites {
+		first := firstCheck(cmds, sites[id])
+		for check, cmd := range cmds {
+			key := id
+			if check != first {
+				key += "." + check
+			}
+			jobs[key] = job{id, check, cmd}
+		}
+		for check, cmd := range rec.Cases[id] {
+			if len(cmd) > 0 {
+				jobs[id+"."+check] = job{id, check, cmd}
+			}
+		}
+	}
+	return jobs
+}
+
+// firstCheck is the one that gives the site its verdict.
+func firstCheck(cmds map[string][]string, s site) string {
+	for _, c := range s.Cases {
+		if cmds[c.ID] != nil {
+			return c.ID
+		}
+	}
+	return slices.Min(slices.Collect(maps.Keys(cmds)))
+}
+
+// series tests a tool n times on each key of its plan, at the version in rec.
+// It saves nothing. What we could not check gives an error and no result.
+func series(tool string, rec recipe, keys []string, n int) ([]result, error) {
 	var sites map[string]site
 	if err := readJSON("sites.json", &sites); err != nil {
 		return nil, err
@@ -148,13 +205,17 @@ func series(tool string, rec recipe, ids []string, n int) ([]result, error) {
 		if len(cmds) == 0 {
 			return nil, fmt.Errorf("recipe %s: site %s has no command", tool, id)
 		}
-		for check := range cmds { // a check without facts would pass everything
-			if check != searchCheck && len(sites[id].Checks[check]) == 0 {
-				return nil, fmt.Errorf("sites.json has no facts for %s, check %q", id, check)
-			}
-			if check == searchCheck && searchable[id].url == nil {
-				return nil, fmt.Errorf("search results on %s cannot be confirmed", id)
-			}
+	}
+	jobs, bySite := plan(rec, sites), map[string][]string{}
+	for key, j := range jobs { // a check without facts would pass everything
+		if len(sites[j.site].wants(j.check)) == 0 {
+			return nil, fmt.Errorf("sites.json has no facts for %s, check %q", j.site, j.check)
+		}
+		if j.check == searchCheck && searchable[j.site].url == nil {
+			return nil, fmt.Errorf("search results on %s cannot be confirmed", j.site)
+		}
+		if slices.Contains(keys, key) {
+			bySite[j.site] = append(bySite[j.site], key)
 		}
 	}
 	image, unlock, err := prepare(context.Background(), tool, rec.Version, func(string) {})
@@ -168,33 +229,40 @@ func series(tool string, rec recipe, ids []string, n int) ([]result, error) {
 	var mu sync.Mutex
 	var errs []error
 	var results []result
-	for _, id := range ids {
+	for id, keys := range bySite {
+		slices.Sort(keys)
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			r := result{Tool: tool, Version: rec.Version, Site: id, Date: time.Now().UTC().Format(time.RFC3339),
-				Checks: slices.Sorted(maps.Keys(rec.Sites[id]))}
-			for i := 0; i < n; i++ {
+			for i, key := range keys {
 				if i > 0 {
 					time.Sleep(pause)
 				}
-				r.Attempts = append(r.Attempts, try(context.Background(), image, id, rec.Sites[id], sites[id].Checks, writeLog(tool+"-"+rec.Version, id, i+1)))
-			}
-			r.Verdict = verdict(r.Attempts, slices.Contains(rec.Login, id), slices.Contains(rec.Unnamed, id))
-			if slices.ContainsFunc(r.Attempts, func(a attempt) bool { return a.Outcome == "unchecked" }) {
+				j := jobs[key]
+				r := result{Tool: tool, Version: rec.Version, Site: id, Date: time.Now().UTC().Format(time.RFC3339), Checks: []string{j.check}}
+				if key != id {
+					r.Case = j.check
+				}
+				for i := range n {
+					if i > 0 {
+						time.Sleep(pause)
+					}
+					r.Attempts = append(r.Attempts, try(context.Background(), image, id, map[string][]string{j.check: j.cmd}, sites[id], writeLog(tool+"-"+rec.Version, id, i+1)))
+				}
+				r.Verdict = verdict(r.Attempts, slices.Contains(rec.Login, id), slices.Contains(rec.Unnamed, id))
 				mu.Lock()
-				defer mu.Unlock()
-				errs = append(errs, fmt.Errorf("%s: some attempts could not be checked, so there is no result", id))
-				return
+				if slices.ContainsFunc(r.Attempts, func(a attempt) bool { return a.Outcome == "unchecked" }) {
+					errs = append(errs, fmt.Errorf("%s: some attempts could not be checked, so there is no result", key))
+				} else {
+					results = append(results, r)
+					fmt.Printf("%-19s %-12s", key, r.Verdict)
+					for _, a := range r.Attempts {
+						fmt.Printf("  %s %.1fs", a.Outcome, a.Seconds)
+					}
+					fmt.Println()
+				}
+				mu.Unlock()
 			}
-			mu.Lock()
-			defer mu.Unlock()
-			results = append(results, r)
-			fmt.Printf("%-10s %-12s", id, r.Verdict)
-			for _, a := range r.Attempts {
-				fmt.Printf("  %s %.1fs", a.Outcome, a.Seconds)
-			}
-			fmt.Println()
 		}()
 	}
 	wg.Wait()
@@ -244,7 +312,7 @@ var containers atomic.Int64
 
 // try runs every check of a site once, each in a new container, and hands keep
 // what the tool printed: the page, then its own messages.
-func try(ctx context.Context, image, id string, cmds, checks map[string][]string, keep func(check string, page, messages []byte)) attempt {
+func try(ctx context.Context, image, id string, cmds map[string][]string, s site, keep func(check string, page, messages []byte)) attempt {
 	a := attempt{Outcome: "pass"}
 	start := time.Now()
 	for _, check := range slices.Sorted(maps.Keys(cmds)) {
@@ -274,7 +342,10 @@ func try(ctx context.Context, image, id string, cmds, checks map[string][]string
 				}
 			}
 		} else {
-			missing = missingFacts(out.String(), checks[check])
+			missing = missingFacts(out.String(), s.Checks[check])
+			if s.Links[check] != "" && !manyLinks(out.String(), s.Links[check]) {
+				missing = append(missing, severalLinks)
+			}
 		}
 		switch {
 		case timedOut:
@@ -284,7 +355,7 @@ func try(ctx context.Context, image, id string, cmds, checks map[string][]string
 		case len(missing) > 0:
 			if a.Outcome == "pass" {
 				a.Outcome = "missing"
-				if check != searchCheck && len(missing) < len(checks[check]) {
+				if check != searchCheck && slices.ContainsFunc(s.Checks[check], func(f string) bool { return !slices.Contains(missing, f) }) {
 					a.Outcome = "partial"
 				}
 			}
@@ -329,6 +400,18 @@ func missingFacts(out string, facts []string) []string {
 		}
 	}
 	return missing
+}
+
+// Comments and lists change every hour, so no sentence in them is a lasting
+// fact. Their links are: a menu or a sign-in page does not hold several.
+const enoughLinks, severalLinks = 3, "3 different links"
+
+func manyLinks(out, shape string) bool {
+	found := map[string]bool{}
+	for _, link := range regexp.MustCompile(shape).FindAllString(strings.ReplaceAll(out, `\/`, "/"), -1) {
+		found[link] = true
+	}
+	return len(found) >= enoughLinks
 }
 
 // verdict never calls a tool broken for lacking an account its README asks for:

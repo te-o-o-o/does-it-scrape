@@ -33,5 +33,21 @@
     "linkedin": {
       "company": ["crwl", "crawl", "https://www.linkedin.com/company/github", "-o", "markdown"]
     }
+  },
+  "cases": {
+    "github": {
+      "repo": ["crwl", "crawl", "https://github.com/git/git", "-o", "markdown"]
+    },
+    "youtube": {
+      "subtitles": []
+    },
+    "reddit": {
+      "comments": ["crwl", "crawl", "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/", "-b", "enable_stealth=true", "-c", "magic=true,delay_before_return_html=8", "-o", "markdown"],
+      "list": ["crwl", "crawl", "https://www.reddit.com/r/IAmA/top/?t=all", "-b", "enable_stealth=true", "-c", "magic=true,delay_before_return_html=8", "-o", "markdown"]
+    },
+    "instagram": {
+      "comments": ["crwl", "crawl", "https://www.instagram.com/p/BsOGulcndj-/", "-b", "enable_stealth=true", "-c", "magic=true,delay_before_return_html=8", "-o", "markdown"],
+      "profile": ["crwl", "crawl", "https://www.instagram.com/world_record_egg/", "-b", "enable_stealth=true", "-c", "magic=true,delay_before_return_html=8", "-o", "markdown"]
+    }
   }
 }

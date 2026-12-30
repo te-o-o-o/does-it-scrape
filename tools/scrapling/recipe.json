@@ -33,5 +33,21 @@
     "linkedin": {
       "company": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.linkedin.com/company/github", "out.md", "--network-idle"]
     }
+  },
+  "cases": {
+    "github": {
+      "repo": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "get", "https://github.com/git/git", "out.md"]
+    },
+    "youtube": {
+      "subtitles": []
+    },
+    "reddit": {
+      "comments": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/", "out.md", "--network-idle"],
+      "list": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.reddit.com/r/IAmA/top/?t=all", "out.md", "--network-idle"]
+    },
+    "instagram": {
+      "comments": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.instagram.com/p/BsOGulcndj-/", "out.md", "--network-idle"],
+      "profile": ["sh", "-c", "scrapling extract \"$@\" >&2 && cat out.md", "scrapling", "fetch", "https://www.instagram.com/world_record_egg/", "out.md", "--network-idle"]
+    }
   }
 }

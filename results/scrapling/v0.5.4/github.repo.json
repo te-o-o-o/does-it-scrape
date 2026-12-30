@@ -1,0 +1,38 @@
+{
+  "tool": "scrapling",
+  "version": "v0.5.4",
+  "site": "github",
+  "case": "repo",
+  "date": "2026-12-30T15:15:06Z",
+  "checks": [
+    "repo"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 2.467,
+      "bytes": 25979
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.254,
+      "bytes": 25979
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.996,
+      "bytes": 25979
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.573,
+      "bytes": 25979
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.012,
+      "bytes": 25979
+    }
+  ]
+}

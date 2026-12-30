@@ -123,7 +123,7 @@ func TestOutputIsCapped(t *testing.T) {
 func TestTry(t *testing.T) {
 	f := project(t)
 	cmds := map[string][]string{"page": {"demo", "https://control.test/"}}
-	facts := map[string][]string{"page": {"teapot", "coffee"}}
+	facts := site{Checks: map[string][]string{"page": {"teapot", "coffee"}}}
 	var kept string
 	send := func(script string) attempt {
 		f.runs(script)

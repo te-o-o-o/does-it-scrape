@@ -1,0 +1,43 @@
+{
+  "tool": "agent-reach",
+  "version": "v1.6.3",
+  "site": "reddit",
+  "case": "comments",
+  "date": "2026-12-30T15:11:47Z",
+  "checks": [
+    "comments"
+  ],
+  "verdict": "needs-login",
+  "attempts": [
+    {
+      "outcome": "error",
+      "seconds": 12.469,
+      "bytes": 908,
+      "wall": "The site refused the connection: “blocked by network security”."
+    },
+    {
+      "outcome": "error",
+      "seconds": 10.577,
+      "bytes": 907,
+      "wall": "The site refused the connection: “blocked by network security”."
+    },
+    {
+      "outcome": "error",
+      "seconds": 9.528,
+      "bytes": 907,
+      "wall": "The site refused the connection: “blocked by network security”."
+    },
+    {
+      "outcome": "error",
+      "seconds": 16.993,
+      "bytes": 908,
+      "wall": "The site refused the connection: “blocked by network security”."
+    },
+    {
+      "outcome": "error",
+      "seconds": 14.516,
+      "bytes": 908,
+      "wall": "The site refused the connection: “blocked by network security”."
+    }
+  ]
+}

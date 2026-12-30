@@ -33,5 +33,21 @@
     "linkedin": {
       "company": ["curl", "-sL", "--compressed", "https://www.linkedin.com/company/github"]
     }
+  },
+  "cases": {
+    "github": {
+      "repo": ["curl", "-sL", "--compressed", "https://github.com/git/git"]
+    },
+    "youtube": {
+      "subtitles": []
+    },
+    "reddit": {
+      "comments": ["curl", "-sL", "--compressed", "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/"],
+      "list": ["curl", "-sL", "--compressed", "https://www.reddit.com/r/IAmA/top/?t=all"]
+    },
+    "instagram": {
+      "comments": ["curl", "-sL", "--compressed", "https://www.instagram.com/p/BsOGulcndj-/"],
+      "profile": ["curl", "-sL", "--compressed", "https://www.instagram.com/world_record_egg/"]
+    }
   }
 }

@@ -1,0 +1,38 @@
+{
+  "tool": "agent-reach",
+  "version": "v1.6.3",
+  "site": "youtube",
+  "case": "subtitles",
+  "date": "2026-12-30T15:17:12Z",
+  "checks": [
+    "subtitles"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 4.835,
+      "bytes": 2814
+    },
+    {
+      "outcome": "pass",
+      "seconds": 4.891,
+      "bytes": 2814
+    },
+    {
+      "outcome": "pass",
+      "seconds": 3.987,
+      "bytes": 2814
+    },
+    {
+      "outcome": "pass",
+      "seconds": 4.597,
+      "bytes": 2814
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.399,
+      "bytes": 2814
+    }
+  ]
+}

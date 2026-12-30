@@ -2,7 +2,7 @@
   "tool": "agent-reach",
   "version": "v1.6.3",
   "site": "instagram",
-  "date": "2026-12-30T13:29:47Z",
+  "date": "2026-12-30T15:11:47Z",
   "checks": [
     "post"
   ],
@@ -10,53 +10,53 @@
   "attempts": [
     {
       "outcome": "missing",
-      "seconds": 1.167,
+      "seconds": 1.254,
       "missing": [
         "post: set a world record together and get the most liked post",
         "post: world_record_egg"
       ],
       "bytes": 2248,
-      "wall": "Instagram showed its login page instead of the post."
+      "wall": "Instagram showed its login page instead of the content."
     },
     {
       "outcome": "missing",
-      "seconds": 1.113,
+      "seconds": 1.562,
       "missing": [
         "post: set a world record together and get the most liked post",
         "post: world_record_egg"
       ],
       "bytes": 2248,
-      "wall": "Instagram showed its login page instead of the post."
+      "wall": "Instagram showed its login page instead of the content."
     },
     {
       "outcome": "missing",
-      "seconds": 1.418,
+      "seconds": 1.312,
       "missing": [
         "post: set a world record together and get the most liked post",
         "post: world_record_egg"
       ],
       "bytes": 2248,
-      "wall": "Instagram showed its login page instead of the post."
+      "wall": "Instagram showed its login page instead of the content."
     },
     {
       "outcome": "missing",
-      "seconds": 2.152,
-      "missing": [
-        "post: set a world record together and get the most liked post",
-        "post: world_record_egg"
-      ],
-      "bytes": 2249,
-      "wall": "Instagram showed its login page instead of the post."
-    },
-    {
-      "outcome": "missing",
-      "seconds": 1.258,
+      "seconds": 1.124,
       "missing": [
         "post: set a world record together and get the most liked post",
         "post: world_record_egg"
       ],
       "bytes": 2248,
-      "wall": "Instagram showed its login page instead of the post."
+      "wall": "Instagram showed its login page instead of the content."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.096,
+      "missing": [
+        "post: set a world record together and get the most liked post",
+        "post: world_record_egg"
+      ],
+      "bytes": 2248,
+      "wall": "Instagram showed its login page instead of the content."
     }
   ]
 }

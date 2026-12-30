@@ -26,9 +26,18 @@ A page can answer "200 OK" and contain only a captcha. That is why we look for f
 
 If the installation fails, or if we cannot check an answer, we publish nothing.
 
+## Several cases on one site
+
+Reading a post and reading its comments are not equally hard, so each case has its own five attempts and its own verdict. The first case gives the site its verdict on the home page. A harder one that fails never changes it.
+
+- **Comments and lists change every hour**, so no sentence in them is a lasting fact. We ask for at least three different links to a comment or a post, in the shape the site gives them.
+- **Incomplete** on a harder case means the page came back without that part. curl brings back an Instagram post, but not its comments.
+- **Not meant for it** is not a failure: the tool never offered that. A search tool is not asked to read a page.
+- Reddit and Instagram have harder cases so far. They are in [`sites.json`](../sites.json).
+
 ## When we test again
 
-We test a tool again when it has a new release, or when its results are more than 7 days old. If a verdict changes with a new release, we test the old version again on the same day: if it now gets the same verdict, the site or the connection changed, not the tool. A person reads the logs before a changed verdict is published.
+We test a tool again when it has a new release, or when its results are more than 7 days old, 30 for the harder cases. If a verdict changes with a new release, we test the old version again on the same day: if it now gets the same verdict, the site or the connection changed, not the tool. A person reads the logs before a changed verdict is published.
 
 ## How each tool reads pages
 
@@ -51,7 +60,7 @@ We do not publish the pages the tools bring back. Only the verdicts, the times, 
 ## What these results do not say
 
 - **They are a snapshot.** One computer, one internet connection, a few days. From another connection, a site may answer differently.
-- **One page per site, or two.** "Works on Reddit" means it read our Reddit thread, not all of Reddit. We did not test large volumes.
+- **A page or two per case.** "Works on Reddit" means it read our Reddit thread, not all of Reddit. We did not test large volumes.
 - **We are not experts in every tool.** Another option might get through where ours did not. The settings are not identical either, since each tool has its own.
 - **last30days is tested on eight sites, not ten.** It searches, so the control page and the Cloudflare demo make no sense for it. Its README says Reddit is free, but Reddit refused its searches from our connection: from another one, it may work.
 
@@ -59,6 +68,7 @@ We do not publish the pages the tools bring back. Only the verdicts, the times, 
 
 ```sh
 ./does-it-scrape run scrapling -site reddit
+./does-it-scrape run scrapling -site reddit -cases
 ```
 
 If you maintain one of these tools and think we used it wrong, [open an issue](https://github.com/te-o-o-o/does-it-scrape/issues) with the command we should have run. We will test again.

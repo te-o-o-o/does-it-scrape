@@ -1,0 +1,38 @@
+{
+  "tool": "crawl4ai",
+  "version": "v0.9.7",
+  "site": "reddit",
+  "case": "comments",
+  "date": "2026-12-30T15:11:47Z",
+  "checks": [
+    "comments"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 14.369,
+      "bytes": 64999
+    },
+    {
+      "outcome": "pass",
+      "seconds": 13.388,
+      "bytes": 67548
+    },
+    {
+      "outcome": "pass",
+      "seconds": 16.33,
+      "bytes": 65656
+    },
+    {
+      "outcome": "pass",
+      "seconds": 14.669,
+      "bytes": 65994
+    },
+    {
+      "outcome": "pass",
+      "seconds": 14.878,
+      "bytes": 66062
+    }
+  ]
+}
