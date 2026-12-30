@@ -698,7 +698,7 @@ if (DATA.live) {
     $('summary').textContent = v === 'blocked' ? `${t.tool} did not get ${topic() ? 'an answer' : 'the page'}.` : v === 'unsure' ? `${t.tool} got something, to check.` : `${t.tool} got ${topic() ? 'an answer' : 'the page'}.`;
     const text = t.text.trim(); if (!text) { note('Nothing came back', alone && !topic() ? 'Choose “Each in turn” to send the others.' : ''); return; }
     const head = el('header'), p = el('p'), out = el('pre', '', text); out.tabIndex = 0; const [lead, ...more] = says.split(/(?<=\.) /); p.append(el('b', '', lead), [...more, `${secs(t.seconds)}, ${weight(t.bytes)}`.replaceAll(' ', '\u00a0')].join(' ')); head.append(p); haul.replaceChildren(head, out);
-    if (v === 'pass') { const take = el('button', 'take', 'Copy text'); take.type = 'button'; take.onclick = () => { copy(take, out); setTimeout(() => take.textContent = 'Copy text', 2000); }; head.append(take); }
+    if (v !== 'blocked') { const take = el('button', 'take', 'Copy text'); take.type = 'button'; take.onclick = () => { copy(take, out); setTimeout(() => take.textContent = 'Copy text', 2000); }; head.append(take); }
     if (left) { const next = el('button', '', 'Not good? Try the next'); next.type = 'button'; next.onclick = () => { send.focus({preventScroll: true}); start(to); }; head.append(next); }
   }
   form.onsubmit = e => {
