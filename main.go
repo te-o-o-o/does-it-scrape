@@ -74,8 +74,8 @@ type result struct {
 }
 
 var ( // the tests shorten them
-	checkTimeout = 150 * time.Second // agent-reach needs up to 85 s to try all its Reddit paths
-	pause        = 4 * time.Second   // between attempts: we test sites, we don't hammer them
+	checkTimeout = 5 * time.Minute // scrapling needs up to 232 s to give up on Cloudflare: cut before, a refusal reads as a broken tool
+	pause        = 4 * time.Second // between attempts: we test sites, we don't hammer them
 )
 
 // The largest real answer so far is 1.5 MB. A scraper runs unknown code: without
