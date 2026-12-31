@@ -3,7 +3,7 @@
   "version": "8.24.0",
   "site": "instagram",
   "case": "comments",
-  "date": "2026-12-30T15:16:03Z",
+  "date": "2026-12-30T16:20:00Z",
   "checks": [
     "comments"
   ],
@@ -11,43 +11,43 @@
   "attempts": [
     {
       "outcome": "partial",
-      "seconds": 1,
+      "seconds": 1.151,
       "missing": [
         "comments: 3 different links"
       ],
-      "bytes": 603971
+      "bytes": 603977
     },
     {
       "outcome": "partial",
-      "seconds": 1.15,
+      "seconds": 1.026,
       "missing": [
         "comments: 3 different links"
       ],
-      "bytes": 603979
+      "bytes": 603952
     },
     {
       "outcome": "partial",
-      "seconds": 1.081,
+      "seconds": 1.557,
       "missing": [
         "comments: 3 different links"
       ],
-      "bytes": 603975
+      "bytes": 603959
     },
     {
       "outcome": "partial",
-      "seconds": 1.593,
+      "seconds": 0.993,
       "missing": [
         "comments: 3 different links"
       ],
-      "bytes": 603954
+      "bytes": 603942
     },
     {
       "outcome": "partial",
-      "seconds": 1.13,
+      "seconds": 0.94,
       "missing": [
         "comments: 3 different links"
       ],
-      "bytes": 604429
+      "bytes": 603928
     }
   ]
 }

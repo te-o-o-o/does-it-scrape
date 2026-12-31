@@ -2,36 +2,42 @@
   "tool": "scrapling",
   "version": "v0.5.4",
   "site": "tiktok",
-  "date": "2026-12-28T17:23:39Z",
+  "date": "2026-12-30T16:24:42Z",
   "checks": [
     "video"
   ],
+  "parts": {
+    "curl_cffi": "0.18.0",
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 15.932,
-      "bytes": 13221
+      "seconds": 11.42,
+      "bytes": 13150
     },
     {
       "outcome": "pass",
-      "seconds": 11.076,
-      "bytes": 13234
+      "seconds": 9.89,
+      "bytes": 13164
     },
     {
       "outcome": "pass",
-      "seconds": 13.195,
-      "bytes": 13778
+      "seconds": 10.819,
+      "bytes": 13162
     },
     {
       "outcome": "pass",
-      "seconds": 21.421,
-      "bytes": 13778
+      "seconds": 14.283,
+      "bytes": 13154
     },
     {
       "outcome": "pass",
-      "seconds": 18.07,
-      "bytes": 13234
+      "seconds": 11.531,
+      "bytes": 12815
     }
   ]
 }

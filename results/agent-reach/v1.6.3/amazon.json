@@ -2,36 +2,43 @@
   "tool": "agent-reach",
   "version": "v1.6.3",
   "site": "amazon",
-  "date": "2026-12-28T17:20:58Z",
+  "date": "2026-12-30T15:53:07Z",
   "checks": [
     "product"
   ],
+  "parts": {
+    "chromium": "156.0.8078.159",
+    "node": "26.15.1",
+    "opencli": "2.0.3",
+    "python": "3.13.11",
+    "yt-dlp": "2026.08.19"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 2.688,
-      "bytes": 215378
+      "seconds": 8.622,
+      "bytes": 196600
     },
     {
       "outcome": "pass",
-      "seconds": 1.919,
-      "bytes": 215378
+      "seconds": 8.683,
+      "bytes": 196698
     },
     {
       "outcome": "pass",
-      "seconds": 2.187,
-      "bytes": 215378
+      "seconds": 1.716,
+      "bytes": 214358
     },
     {
       "outcome": "pass",
-      "seconds": 1.734,
-      "bytes": 215378
+      "seconds": 1.855,
+      "bytes": 214931
     },
     {
       "outcome": "pass",
-      "seconds": 2.602,
-      "bytes": 215378
+      "seconds": 1.764,
+      "bytes": 214931
     }
   ]
 }

@@ -2,7 +2,7 @@
   "tool": "curl",
   "version": "8.24.0",
   "site": "reddit",
-  "date": "2026-12-28T17:24:26Z",
+  "date": "2026-12-30T16:19:32Z",
   "checks": [
     "post"
   ],
@@ -10,7 +10,7 @@
   "attempts": [
     {
       "outcome": "missing",
-      "seconds": 0.823,
+      "seconds": 0.312,
       "missing": [
         "post: I am Barack Obama, President of the United States -- AMA",
         "post: PresidentObama",
@@ -21,7 +21,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 0.457,
+      "seconds": 0.443,
       "missing": [
         "post: I am Barack Obama, President of the United States -- AMA",
         "post: PresidentObama",
@@ -32,7 +32,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 0.612,
+      "seconds": 0.347,
       "missing": [
         "post: I am Barack Obama, President of the United States -- AMA",
         "post: PresidentObama",
@@ -43,7 +43,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 0.885,
+      "seconds": 0.369,
       "missing": [
         "post: I am Barack Obama, President of the United States -- AMA",
         "post: PresidentObama",
@@ -54,7 +54,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 0.908,
+      "seconds": 0.325,
       "missing": [
         "post: I am Barack Obama, President of the United States -- AMA",
         "post: PresidentObama",

@@ -2,36 +2,41 @@
   "tool": "crawl4ai",
   "version": "v0.9.7",
   "site": "tiktok",
-  "date": "2026-12-28T17:21:59Z",
+  "date": "2026-12-30T16:13:40Z",
   "checks": [
     "video"
   ],
+  "parts": {
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 13.766,
-      "bytes": 1990
+      "seconds": 12.037,
+      "bytes": 1999
     },
     {
       "outcome": "pass",
-      "seconds": 21.101,
-      "bytes": 2092
+      "seconds": 11.983,
+      "bytes": 1999
     },
     {
       "outcome": "pass",
-      "seconds": 13.862,
-      "bytes": 2079
+      "seconds": 12.811,
+      "bytes": 1986
     },
     {
       "outcome": "pass",
-      "seconds": 11.836,
-      "bytes": 2079
+      "seconds": 14.034,
+      "bytes": 1986
     },
     {
       "outcome": "pass",
-      "seconds": 12.75,
-      "bytes": 2079
+      "seconds": 12.509,
+      "bytes": 2090
     }
   ]
 }

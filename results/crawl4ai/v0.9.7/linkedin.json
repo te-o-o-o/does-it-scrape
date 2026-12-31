@@ -2,36 +2,41 @@
   "tool": "crawl4ai",
   "version": "v0.9.7",
   "site": "linkedin",
-  "date": "2026-12-30T13:32:04Z",
+  "date": "2026-12-30T16:13:40Z",
   "checks": [
     "company"
   ],
+  "parts": {
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 5.508,
+      "seconds": 5.765,
       "bytes": 46738
     },
     {
       "outcome": "pass",
-      "seconds": 4.762,
-      "bytes": 45038
+      "seconds": 4.281,
+      "bytes": 46738
     },
     {
       "outcome": "pass",
-      "seconds": 5.113,
-      "bytes": 48838
+      "seconds": 4.449,
+      "bytes": 46738
     },
     {
       "outcome": "pass",
-      "seconds": 4.414,
-      "bytes": 45038
+      "seconds": 5.195,
+      "bytes": 51140
     },
     {
       "outcome": "pass",
-      "seconds": 4.52,
-      "bytes": 45038
+      "seconds": 4.306,
+      "bytes": 46738
     }
   ]
 }

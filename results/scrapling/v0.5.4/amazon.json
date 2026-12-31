@@ -2,36 +2,42 @@
   "tool": "scrapling",
   "version": "v0.5.4",
   "site": "amazon",
-  "date": "2026-12-28T17:25:18Z",
+  "date": "2026-12-30T16:24:42Z",
   "checks": [
     "product"
   ],
+  "parts": {
+    "curl_cffi": "0.18.0",
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 39.173,
-      "bytes": 214562
+      "seconds": 34.414,
+      "bytes": 215600
     },
     {
       "outcome": "pass",
-      "seconds": 36.156,
-      "bytes": 215328
+      "seconds": 34.203,
+      "bytes": 211223
     },
     {
       "outcome": "pass",
-      "seconds": 34.852,
-      "bytes": 215237
+      "seconds": 34.288,
+      "bytes": 215959
     },
     {
       "outcome": "pass",
-      "seconds": 35.67,
-      "bytes": 220354
+      "seconds": 34.313,
+      "bytes": 211518
     },
     {
       "outcome": "pass",
-      "seconds": 35.424,
-      "bytes": 214188
+      "seconds": 34.217,
+      "bytes": 214297
     }
   ]
 }

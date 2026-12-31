@@ -2,7 +2,7 @@
   "tool": "curl",
   "version": "8.24.0",
   "site": "x",
-  "date": "2026-12-28T17:24:26Z",
+  "date": "2026-12-30T16:19:32Z",
   "checks": [
     "post"
   ],
@@ -10,47 +10,47 @@
   "attempts": [
     {
       "outcome": "missing",
-      "seconds": 1.996,
+      "seconds": 0.986,
       "missing": [
         "post: just setting up my twttr"
       ],
-      "bytes": 17150,
+      "bytes": 23818,
       "wall": "The site sent an empty shell: “JavaScript is not available”."
     },
     {
       "outcome": "missing",
-      "seconds": 1.096,
+      "seconds": 1.363,
       "missing": [
         "post: just setting up my twttr"
       ],
-      "bytes": 17150,
+      "bytes": 23818,
       "wall": "The site sent an empty shell: “JavaScript is not available”."
     },
     {
       "outcome": "missing",
-      "seconds": 1.137,
+      "seconds": 1.001,
       "missing": [
         "post: just setting up my twttr"
       ],
-      "bytes": 17150,
+      "bytes": 23818,
       "wall": "The site sent an empty shell: “JavaScript is not available”."
     },
     {
       "outcome": "missing",
-      "seconds": 1.736,
+      "seconds": 0.985,
       "missing": [
         "post: just setting up my twttr"
       ],
-      "bytes": 17150,
+      "bytes": 23818,
       "wall": "The site sent an empty shell: “JavaScript is not available”."
     },
     {
       "outcome": "missing",
-      "seconds": 3.566,
+      "seconds": 0.953,
       "missing": [
         "post: just setting up my twttr"
       ],
-      "bytes": 17150,
+      "bytes": 23818,
       "wall": "The site sent an empty shell: “JavaScript is not available”."
     }
   ]

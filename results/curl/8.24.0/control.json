@@ -2,7 +2,7 @@
   "tool": "curl",
   "version": "8.24.0",
   "site": "control",
-  "date": "2026-12-28T17:24:26Z",
+  "date": "2026-12-30T16:19:32Z",
   "checks": [
     "page"
   ],
@@ -10,27 +10,27 @@
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 0.998,
+      "seconds": 0.709,
       "bytes": 25109
     },
     {
       "outcome": "pass",
-      "seconds": 0.588,
+      "seconds": 0.604,
       "bytes": 25109
     },
     {
       "outcome": "pass",
-      "seconds": 0.749,
+      "seconds": 0.627,
       "bytes": 25109
     },
     {
       "outcome": "pass",
-      "seconds": 0.974,
+      "seconds": 0.629,
       "bytes": 25109
     },
     {
       "outcome": "pass",
-      "seconds": 1.554,
+      "seconds": 0.637,
       "bytes": 25109
     }
   ]

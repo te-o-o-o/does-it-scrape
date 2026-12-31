@@ -3,36 +3,41 @@
   "version": "v0.9.7",
   "site": "reddit",
   "case": "list",
-  "date": "2026-12-30T15:13:17Z",
+  "date": "2026-12-30T16:17:59Z",
   "checks": [
     "list"
   ],
+  "parts": {
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 13.675,
-      "bytes": 73314
+      "seconds": 13.275,
+      "bytes": 85459
     },
     {
       "outcome": "pass",
-      "seconds": 14.735,
-      "bytes": 76989
+      "seconds": 13.74,
+      "bytes": 77013
     },
     {
       "outcome": "pass",
-      "seconds": 13.412,
-      "bytes": 84708
+      "seconds": 12.559,
+      "bytes": 78467
     },
     {
       "outcome": "pass",
-      "seconds": 14.733,
-      "bytes": 9779
+      "seconds": 13.023,
+      "bytes": 76972
     },
     {
       "outcome": "pass",
-      "seconds": 12.689,
-      "bytes": 73314
+      "seconds": 12.707,
+      "bytes": 77178
     }
   ]
 }

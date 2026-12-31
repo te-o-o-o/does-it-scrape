@@ -2,36 +2,42 @@
   "tool": "scrapling",
   "version": "v0.5.4",
   "site": "linkedin",
-  "date": "2026-12-30T13:26:43Z",
+  "date": "2026-12-30T16:24:42Z",
   "checks": [
     "company"
   ],
+  "parts": {
+    "curl_cffi": "0.18.0",
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 5.812,
+      "seconds": 5.259,
+      "bytes": 50042
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.544,
+      "bytes": 50042
+    },
+    {
+      "outcome": "pass",
+      "seconds": 5.467,
+      "bytes": 50042
+    },
+    {
+      "outcome": "pass",
+      "seconds": 20.22,
       "bytes": 51642
     },
     {
       "outcome": "pass",
-      "seconds": 7.044,
+      "seconds": 6.081,
       "bytes": 51643
-    },
-    {
-      "outcome": "pass",
-      "seconds": 6.38,
-      "bytes": 50042
-    },
-    {
-      "outcome": "pass",
-      "seconds": 6.002,
-      "bytes": 50042
-    },
-    {
-      "outcome": "pass",
-      "seconds": 5.5,
-      "bytes": 51642
     }
   ]
 }

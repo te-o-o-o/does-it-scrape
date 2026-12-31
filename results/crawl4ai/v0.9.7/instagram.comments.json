@@ -3,36 +3,41 @@
   "version": "v0.9.7",
   "site": "instagram",
   "case": "comments",
-  "date": "2026-12-30T15:11:47Z",
+  "date": "2026-12-30T16:16:14Z",
   "checks": [
     "comments"
   ],
+  "parts": {
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 13.958,
-      "bytes": 15254
+      "seconds": 14.18,
+      "bytes": 16607
     },
     {
       "outcome": "pass",
-      "seconds": 12.489,
-      "bytes": 15254
+      "seconds": 12.031,
+      "bytes": 16607
     },
     {
       "outcome": "pass",
-      "seconds": 14.164,
-      "bytes": 15254
+      "seconds": 13.025,
+      "bytes": 16607
     },
     {
       "outcome": "pass",
-      "seconds": 16.11,
-      "bytes": 15254
+      "seconds": 12.722,
+      "bytes": 16607
     },
     {
       "outcome": "pass",
-      "seconds": 14.686,
-      "bytes": 15254
+      "seconds": 12.385,
+      "bytes": 16607
     }
   ]
 }

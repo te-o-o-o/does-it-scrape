@@ -3,7 +3,7 @@
   "version": "8.24.0",
   "site": "reddit",
   "case": "comments",
-  "date": "2026-12-30T15:16:03Z",
+  "date": "2026-12-30T16:19:56Z",
   "checks": [
     "comments"
   ],
@@ -11,7 +11,7 @@
   "attempts": [
     {
       "outcome": "missing",
-      "seconds": 0.368,
+      "seconds": 0.381,
       "missing": [
         "comments: I am Barack Obama, President of the United States -- AMA",
         "comments: truthfully the main thing other than work"
@@ -21,7 +21,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 0.574,
+      "seconds": 0.307,
       "missing": [
         "comments: I am Barack Obama, President of the United States -- AMA",
         "comments: truthfully the main thing other than work"
@@ -31,7 +31,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 0.612,
+      "seconds": 0.344,
       "missing": [
         "comments: I am Barack Obama, President of the United States -- AMA",
         "comments: truthfully the main thing other than work"
@@ -41,7 +41,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 0.362,
+      "seconds": 0.301,
       "missing": [
         "comments: I am Barack Obama, President of the United States -- AMA",
         "comments: truthfully the main thing other than work"
@@ -51,7 +51,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 0.363,
+      "seconds": 0.371,
       "missing": [
         "comments: I am Barack Obama, President of the United States -- AMA",
         "comments: truthfully the main thing other than work"

@@ -3,15 +3,21 @@
   "version": "v0.5.4",
   "site": "reddit",
   "case": "list",
-  "date": "2026-12-30T15:15:22Z",
+  "date": "2026-12-30T16:29:34Z",
   "checks": [
     "list"
   ],
+  "parts": {
+    "curl_cffi": "0.18.0",
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "blocked",
   "attempts": [
     {
       "outcome": "missing",
-      "seconds": 3.782,
+      "seconds": 3.325,
       "missing": [
         "list: 3 different links"
       ],
@@ -20,7 +26,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 3.833,
+      "seconds": 3.392,
       "missing": [
         "list: 3 different links"
       ],
@@ -29,7 +35,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 3.641,
+      "seconds": 4.267,
       "missing": [
         "list: 3 different links"
       ],
@@ -38,7 +44,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 3.57,
+      "seconds": 3.666,
       "missing": [
         "list: 3 different links"
       ],
@@ -47,7 +53,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 3.873,
+      "seconds": 3.822,
       "missing": [
         "list: 3 different links"
       ],
