@@ -2,36 +2,41 @@
   "tool": "crawl4ai",
   "version": "v0.9.7",
   "site": "github",
-  "date": "2026-12-28T17:02:58Z",
+  "date": "2026-12-30T16:13:40Z",
   "checks": [
     "thread"
   ],
+  "parts": {
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 8.364,
+      "seconds": 8.582,
       "bytes": 20695
     },
     {
       "outcome": "pass",
-      "seconds": 4.757,
+      "seconds": 5.101,
       "bytes": 20695
     },
     {
       "outcome": "pass",
-      "seconds": 5.806,
-      "bytes": 22568
-    },
-    {
-      "outcome": "pass",
-      "seconds": 4.69,
+      "seconds": 8.707,
       "bytes": 20695
     },
     {
       "outcome": "pass",
-      "seconds": 5.234,
-      "bytes": 22568
+      "seconds": 6.219,
+      "bytes": 20695
+    },
+    {
+      "outcome": "pass",
+      "seconds": 7.161,
+      "bytes": 20695
     }
   ]
 }

@@ -3,56 +3,41 @@
   "version": "v0.9.7",
   "site": "instagram",
   "case": "profile",
-  "date": "2026-12-30T15:13:15Z",
+  "date": "2026-12-31T08:30:39Z",
   "checks": [
     "profile"
   ],
-  "verdict": "blocked",
+  "parts": {
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
+  "verdict": "works",
   "attempts": [
     {
-      "outcome": "missing",
-      "seconds": 13.271,
-      "missing": [
-        "profile: 3 different links"
-      ],
-      "bytes": 2804,
-      "wall": "Instagram showed its login page instead of the content."
+      "outcome": "pass",
+      "seconds": 13.542,
+      "bytes": 10300
     },
     {
-      "outcome": "missing",
-      "seconds": 13.705,
-      "missing": [
-        "profile: 3 different links"
-      ],
-      "bytes": 2804,
-      "wall": "Instagram showed its login page instead of the content."
+      "outcome": "pass",
+      "seconds": 12.771,
+      "bytes": 10300
     },
     {
-      "outcome": "missing",
-      "seconds": 13.261,
-      "missing": [
-        "profile: 3 different links"
-      ],
-      "bytes": 2804,
-      "wall": "Instagram showed its login page instead of the content."
+      "outcome": "pass",
+      "seconds": 12.395,
+      "bytes": 10300
     },
     {
-      "outcome": "missing",
-      "seconds": 14.107,
-      "missing": [
-        "profile: 3 different links"
-      ],
-      "bytes": 2804,
-      "wall": "Instagram showed its login page instead of the content."
+      "outcome": "pass",
+      "seconds": 12.367,
+      "bytes": 10300
     },
     {
-      "outcome": "missing",
-      "seconds": 13.028,
-      "missing": [
-        "profile: 3 different links"
-      ],
-      "bytes": 2804,
-      "wall": "Instagram showed its login page instead of the content."
+      "outcome": "pass",
+      "seconds": 12.351,
+      "bytes": 10300
     }
   ]
 }

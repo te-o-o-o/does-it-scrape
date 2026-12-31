@@ -2,36 +2,41 @@
   "tool": "crawl4ai",
   "version": "v0.9.7",
   "site": "instagram",
-  "date": "2026-12-30T13:27:24Z",
+  "date": "2026-12-30T16:13:40Z",
   "checks": [
     "post"
   ],
+  "parts": {
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 12.807,
-      "bytes": 14399
+      "seconds": 13.264,
+      "bytes": 16607
     },
     {
       "outcome": "pass",
-      "seconds": 11.763,
-      "bytes": 14399
+      "seconds": 12.403,
+      "bytes": 16607
     },
     {
       "outcome": "pass",
-      "seconds": 13.291,
-      "bytes": 14399
+      "seconds": 13.775,
+      "bytes": 16607
     },
     {
       "outcome": "pass",
-      "seconds": 11.902,
-      "bytes": 14399
+      "seconds": 13.473,
+      "bytes": 16607
     },
     {
       "outcome": "pass",
-      "seconds": 13.479,
-      "bytes": 14399
+      "seconds": 13.553,
+      "bytes": 16607
     }
   ]
 }

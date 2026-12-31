@@ -2,7 +2,7 @@
   "tool": "curl",
   "version": "8.24.0",
   "site": "github",
-  "date": "2026-12-28T17:24:26Z",
+  "date": "2026-12-30T16:19:32Z",
   "checks": [
     "thread"
   ],
@@ -10,28 +10,28 @@
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 1.067,
-      "bytes": 340805
+      "seconds": 13.838,
+      "bytes": 340791
     },
     {
       "outcome": "pass",
-      "seconds": 0.497,
-      "bytes": 340802
+      "seconds": 4.167,
+      "bytes": 340791
     },
     {
       "outcome": "pass",
-      "seconds": 0.752,
-      "bytes": 340801
+      "seconds": 1.71,
+      "bytes": 340791
     },
     {
       "outcome": "pass",
-      "seconds": 0.919,
-      "bytes": 340802
+      "seconds": 1.736,
+      "bytes": 340792
     },
     {
       "outcome": "pass",
-      "seconds": 1.036,
-      "bytes": 340796
+      "seconds": 1.52,
+      "bytes": 340787
     }
   ]
 }

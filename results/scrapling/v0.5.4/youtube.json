@@ -2,36 +2,42 @@
   "tool": "scrapling",
   "version": "v0.5.4",
   "site": "youtube",
-  "date": "2026-12-28T16:53:07Z",
+  "date": "2026-12-30T16:24:42Z",
   "checks": [
     "info"
   ],
+  "parts": {
+    "curl_cffi": "0.18.0",
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 9.139,
-      "bytes": 25140
+      "seconds": 7.523,
+      "bytes": 24903
     },
     {
       "outcome": "pass",
-      "seconds": 8.778,
-      "bytes": 24904
+      "seconds": 8.289,
+      "bytes": 25205
     },
     {
       "outcome": "pass",
-      "seconds": 8.457,
-      "bytes": 25255
+      "seconds": 12.24,
+      "bytes": 26200
     },
     {
       "outcome": "pass",
-      "seconds": 12.273,
-      "bytes": 23382
+      "seconds": 8.131,
+      "bytes": 26023
     },
     {
       "outcome": "pass",
-      "seconds": 7.249,
-      "bytes": 25311
+      "seconds": 15.739,
+      "bytes": 29307
     }
   ]
 }

@@ -3,35 +3,41 @@
   "version": "v0.5.4",
   "site": "github",
   "case": "repo",
-  "date": "2026-12-30T15:15:06Z",
+  "date": "2026-12-30T16:28:21Z",
   "checks": [
     "repo"
   ],
+  "parts": {
+    "curl_cffi": "0.18.0",
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 2.467,
+      "seconds": 2.482,
       "bytes": 25979
     },
     {
       "outcome": "pass",
-      "seconds": 2.254,
+      "seconds": 4.062,
       "bytes": 25979
     },
     {
       "outcome": "pass",
-      "seconds": 1.996,
+      "seconds": 17.519,
+      "bytes": 26192
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.081,
       "bytes": 25979
     },
     {
       "outcome": "pass",
-      "seconds": 2.573,
-      "bytes": 25979
-    },
-    {
-      "outcome": "pass",
-      "seconds": 2.012,
+      "seconds": 4.495,
       "bytes": 25979
     }
   ]

@@ -2,36 +2,42 @@
   "tool": "scrapling",
   "version": "v0.5.4",
   "site": "instagram",
-  "date": "2026-12-30T13:26:02Z",
+  "date": "2026-12-30T16:24:42Z",
   "checks": [
     "post"
   ],
+  "parts": {
+    "curl_cffi": "0.18.0",
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 4.892,
-      "bytes": 13046
+      "seconds": 6.084,
+      "bytes": 15163
     },
     {
       "outcome": "pass",
-      "seconds": 5.896,
-      "bytes": 13046
+      "seconds": 4.49,
+      "bytes": 15163
     },
     {
       "outcome": "pass",
-      "seconds": 4.408,
-      "bytes": 13046
+      "seconds": 4.535,
+      "bytes": 15163
     },
     {
       "outcome": "pass",
-      "seconds": 4.231,
-      "bytes": 13046
+      "seconds": 5.163,
+      "bytes": 15163
     },
     {
       "outcome": "pass",
-      "seconds": 4.364,
-      "bytes": 13046
+      "seconds": 4.793,
+      "bytes": 15163
     }
   ]
 }

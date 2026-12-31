@@ -3,35 +3,42 @@
   "version": "v1.6.3",
   "site": "github",
   "case": "repo",
-  "date": "2026-12-30T15:18:25Z",
+  "date": "2026-12-30T15:53:39Z",
   "checks": [
     "repo"
   ],
+  "parts": {
+    "chromium": "156.0.8078.159",
+    "node": "26.15.1",
+    "opencli": "2.0.3",
+    "python": "3.13.11",
+    "yt-dlp": "2026.08.19"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 2.607,
+      "seconds": 2.45,
       "bytes": 4817
     },
     {
       "outcome": "pass",
-      "seconds": 2.113,
+      "seconds": 2.174,
       "bytes": 4817
     },
     {
       "outcome": "pass",
-      "seconds": 2.311,
+      "seconds": 2.151,
       "bytes": 4817
     },
     {
       "outcome": "pass",
-      "seconds": 2.26,
+      "seconds": 2.099,
       "bytes": 4817
     },
     {
       "outcome": "pass",
-      "seconds": 2.283,
+      "seconds": 2.358,
       "bytes": 4817
     }
   ]

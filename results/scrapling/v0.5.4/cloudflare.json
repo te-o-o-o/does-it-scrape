@@ -2,36 +2,62 @@
   "tool": "scrapling",
   "version": "v0.5.4",
   "site": "cloudflare",
-  "date": "2026-12-28T16:54:10Z",
+  "date": "2026-12-31T08:29:27Z",
   "checks": [
     "page"
   ],
-  "verdict": "works",
+  "parts": {
+    "curl_cffi": "0.18.0",
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
+  "verdict": "blocked",
   "attempts": [
     {
-      "outcome": "pass",
-      "seconds": 95.804,
-      "bytes": 1187
+      "outcome": "missing",
+      "seconds": 230.428,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1870,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
     },
     {
-      "outcome": "pass",
-      "seconds": 96.394,
-      "bytes": 1187
+      "outcome": "missing",
+      "seconds": 231.022,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1870,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
     },
     {
-      "outcome": "pass",
-      "seconds": 96.211,
-      "bytes": 1187
+      "outcome": "missing",
+      "seconds": 231.366,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1870,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
     },
     {
-      "outcome": "pass",
-      "seconds": 97.884,
-      "bytes": 1187
+      "outcome": "missing",
+      "seconds": 231.089,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1870,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
     },
     {
-      "outcome": "pass",
-      "seconds": 96.477,
-      "bytes": 1187
+      "outcome": "missing",
+      "seconds": 231.045,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1870,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
     }
   ]
 }

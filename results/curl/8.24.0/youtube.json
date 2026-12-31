@@ -2,7 +2,7 @@
   "tool": "curl",
   "version": "8.24.0",
   "site": "youtube",
-  "date": "2026-12-28T17:24:26Z",
+  "date": "2026-12-30T16:19:32Z",
   "checks": [
     "info"
   ],
@@ -10,28 +10,28 @@
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 1.388,
-      "bytes": 1469415
+      "seconds": 1.181,
+      "bytes": 1526324
     },
     {
       "outcome": "pass",
-      "seconds": 1.065,
-      "bytes": 1479455
+      "seconds": 0.985,
+      "bytes": 1517763
     },
     {
       "outcome": "pass",
-      "seconds": 1.153,
-      "bytes": 1456972
+      "seconds": 1.248,
+      "bytes": 1532924
     },
     {
       "outcome": "pass",
-      "seconds": 1.789,
-      "bytes": 1463750
+      "seconds": 0.774,
+      "bytes": 1523803
     },
     {
       "outcome": "pass",
-      "seconds": 3.342,
-      "bytes": 1462940
+      "seconds": 0.925,
+      "bytes": 1514780
     }
   ]
 }

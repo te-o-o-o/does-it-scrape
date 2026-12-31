@@ -3,35 +3,42 @@
   "version": "v1.6.3",
   "site": "youtube",
   "case": "subtitles",
-  "date": "2026-12-30T15:17:12Z",
+  "date": "2026-12-30T15:53:51Z",
   "checks": [
     "subtitles"
   ],
+  "parts": {
+    "chromium": "156.0.8078.159",
+    "node": "26.15.1",
+    "opencli": "2.0.3",
+    "python": "3.13.11",
+    "yt-dlp": "2026.08.19"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 4.835,
+      "seconds": 4.995,
       "bytes": 2814
     },
     {
       "outcome": "pass",
-      "seconds": 4.891,
+      "seconds": 4.76,
       "bytes": 2814
     },
     {
       "outcome": "pass",
-      "seconds": 3.987,
+      "seconds": 4.944,
       "bytes": 2814
     },
     {
       "outcome": "pass",
-      "seconds": 4.597,
+      "seconds": 4.824,
       "bytes": 2814
     },
     {
       "outcome": "pass",
-      "seconds": 5.399,
+      "seconds": 4.43,
       "bytes": 2814
     }
   ]

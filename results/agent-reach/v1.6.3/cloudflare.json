@@ -2,15 +2,31 @@
   "tool": "agent-reach",
   "version": "v1.6.3",
   "site": "cloudflare",
-  "date": "2026-12-29T14:59:33Z",
+  "date": "2026-12-30T15:53:07Z",
   "checks": [
     "page"
   ],
+  "parts": {
+    "chromium": "156.0.8078.159",
+    "node": "26.15.1",
+    "opencli": "2.0.3",
+    "python": "3.13.11",
+    "yt-dlp": "2026.08.19"
+  },
   "verdict": "blocked",
   "attempts": [
     {
       "outcome": "missing",
-      "seconds": 1.412,
+      "seconds": 6.968,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1865,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 1.031,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],
@@ -19,7 +35,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 1.283,
+      "seconds": 0.992,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],
@@ -28,7 +44,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 1.484,
+      "seconds": 1.344,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],
@@ -37,16 +53,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 1.359,
-      "missing": [
-        "page: You bypassed the Cloudflare challenge"
-      ],
-      "bytes": 1864,
-      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
-    },
-    {
-      "outcome": "missing",
-      "seconds": 1.483,
+      "seconds": 1.244,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],

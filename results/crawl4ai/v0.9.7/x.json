@@ -2,36 +2,41 @@
   "tool": "crawl4ai",
   "version": "v0.9.7",
   "site": "x",
-  "date": "2026-12-28T17:20:33Z",
+  "date": "2026-12-30T16:13:40Z",
   "checks": [
     "post"
   ],
+  "parts": {
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 15.804,
-      "bytes": 39523
-    },
-    {
-      "outcome": "pass",
-      "seconds": 13.285,
+      "seconds": 12.435,
       "bytes": 39724
     },
     {
       "outcome": "pass",
-      "seconds": 13.221,
+      "seconds": 14.368,
       "bytes": 39724
     },
     {
       "outcome": "pass",
-      "seconds": 13.939,
+      "seconds": 12.552,
       "bytes": 39724
     },
     {
       "outcome": "pass",
-      "seconds": 13.673,
-      "bytes": 39523
+      "seconds": 13.374,
+      "bytes": 39724
+    },
+    {
+      "outcome": "pass",
+      "seconds": 13.012,
+      "bytes": 39724
     }
   ]
 }

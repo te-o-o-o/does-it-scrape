@@ -2,7 +2,7 @@
   "tool": "curl",
   "version": "8.24.0",
   "site": "cloudflare",
-  "date": "2026-12-28T17:24:26Z",
+  "date": "2026-12-30T16:19:32Z",
   "checks": [
     "page"
   ],
@@ -10,16 +10,7 @@
   "attempts": [
     {
       "outcome": "missing",
-      "seconds": 0.846,
-      "missing": [
-        "page: You bypassed the Cloudflare challenge"
-      ],
-      "bytes": 5065,
-      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
-    },
-    {
-      "outcome": "missing",
-      "seconds": 0.375,
+      "seconds": 0.312,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],
@@ -28,29 +19,38 @@
     },
     {
       "outcome": "missing",
-      "seconds": 0.573,
+      "seconds": 0.713,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],
-      "bytes": 5065,
+      "bytes": 5062,
       "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
     },
     {
       "outcome": "missing",
-      "seconds": 0.782,
+      "seconds": 0.405,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],
-      "bytes": 5065,
+      "bytes": 5062,
       "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
     },
     {
       "outcome": "missing",
-      "seconds": 0.978,
+      "seconds": 0.345,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],
-      "bytes": 5065,
+      "bytes": 5062,
+      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.286,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 5062,
       "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
     }
   ]

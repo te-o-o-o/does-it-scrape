@@ -3,7 +3,7 @@
   "version": "8.24.0",
   "site": "github",
   "case": "repo",
-  "date": "2026-12-30T15:15:06Z",
+  "date": "2026-12-30T16:20:15Z",
   "checks": [
     "repo"
   ],
@@ -11,28 +11,28 @@
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 2.931,
+      "seconds": 1.938,
+      "bytes": 473162
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.547,
       "bytes": 473161
     },
     {
       "outcome": "pass",
-      "seconds": 1.553,
-      "bytes": 473160
+      "seconds": 1.504,
+      "bytes": 473167
     },
     {
       "outcome": "pass",
-      "seconds": 1.684,
-      "bytes": 473161
+      "seconds": 2.039,
+      "bytes": 473166
     },
     {
       "outcome": "pass",
-      "seconds": 1.866,
-      "bytes": 473161
-    },
-    {
-      "outcome": "pass",
-      "seconds": 1.397,
-      "bytes": 473161
+      "seconds": 1.488,
+      "bytes": 473166
     }
   ]
 }

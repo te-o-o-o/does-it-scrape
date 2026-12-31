@@ -2,36 +2,41 @@
   "tool": "crawl4ai",
   "version": "v0.9.7",
   "site": "amazon",
-  "date": "2026-12-28T17:23:30Z",
+  "date": "2026-12-30T16:13:40Z",
   "checks": [
     "product"
   ],
+  "parts": {
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "works",
   "attempts": [
     {
       "outcome": "pass",
-      "seconds": 17.116,
-      "bytes": 235317
+      "seconds": 14.623,
+      "bytes": 235741
     },
     {
       "outcome": "pass",
-      "seconds": 18.769,
-      "bytes": 237912
+      "seconds": 14.107,
+      "bytes": 234531
     },
     {
       "outcome": "pass",
-      "seconds": 16.252,
-      "bytes": 242748
+      "seconds": 16.376,
+      "bytes": 237569
     },
     {
       "outcome": "pass",
-      "seconds": 23.498,
-      "bytes": 241372
+      "seconds": 15.981,
+      "bytes": 237127
     },
     {
       "outcome": "pass",
-      "seconds": 24.36,
-      "bytes": 236400
+      "seconds": 16.271,
+      "bytes": 237856
     }
   ]
 }

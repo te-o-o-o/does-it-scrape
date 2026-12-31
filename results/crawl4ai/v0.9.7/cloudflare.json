@@ -2,24 +2,20 @@
   "tool": "crawl4ai",
   "version": "v0.9.7",
   "site": "cloudflare",
-  "date": "2026-12-28T17:27:05Z",
+  "date": "2026-12-30T16:13:40Z",
   "checks": [
     "page"
   ],
+  "parts": {
+    "patchright": "1.66.1",
+    "playwright": "1.66.1",
+    "python": "3.13.18"
+  },
   "verdict": "blocked",
   "attempts": [
     {
       "outcome": "missing",
-      "seconds": 11.817,
-      "missing": [
-        "page: You bypassed the Cloudflare challenge"
-      ],
-      "bytes": 1823,
-      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
-    },
-    {
-      "outcome": "missing",
-      "seconds": 13.72,
+      "seconds": 12.144,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],
@@ -28,7 +24,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 12.341,
+      "seconds": 11.709,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],
@@ -37,7 +33,7 @@
     },
     {
       "outcome": "missing",
-      "seconds": 12.367,
+      "seconds": 12.146,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],
@@ -46,7 +42,16 @@
     },
     {
       "outcome": "missing",
-      "seconds": 12.789,
+      "seconds": 11.994,
+      "missing": [
+        "page: You bypassed the Cloudflare challenge"
+      ],
+      "bytes": 1258,
+      "wall": "Cloudflare kept it on the waiting page: “Performing security verification”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 12.976,
       "missing": [
         "page: You bypassed the Cloudflare challenge"
       ],
