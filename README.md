@@ -17,7 +17,7 @@
 <p align="center">
   <img src="docs/home.png" width="48%" alt="The home page after a test of crawl4ai: ten sites drawn as small spheres around the scraper. Nine are green and unlocked, the Cloudflare demo is blocked.">
   &nbsp;
-  <img src="docs/site.png" width="48%" alt="The view of one site, scrapling on the Cloudflare demo: it works, 5 of 5 attempts, with the sentence it brought back, the command and the time of each attempt.">
+  <img src="docs/site.png" width="48%" alt="The view of one site, scrapling on Instagram: it passed 3 of 3 tests (a post, its comments, the posts of a profile), with the text it brought back, the command and the time of each attempt.">
 </p>
 <p align="center">
   <img src="docs/scraper.png" width="48%" alt="The view of one scraper, agent-reach: a list of sites on the left, each logo in the colour of its result, the result for Amazon on the right, and below it a link to scrape with the command to copy.">
