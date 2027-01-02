@@ -1,0 +1,67 @@
+{
+  "tool": "curl-cffi",
+  "version": "v0.18.0",
+  "site": "reddit",
+  "date": "2027-01-02T04:15:11Z",
+  "checks": [
+    "post"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 0.72,
+      "missing": [
+        "post: I am Barack Obama, President of the United States -- AMA",
+        "post: PresidentObama",
+        "post: taking your questions for half an hour"
+      ],
+      "bytes": 167021,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.535,
+      "missing": [
+        "post: I am Barack Obama, President of the United States -- AMA",
+        "post: PresidentObama",
+        "post: taking your questions for half an hour"
+      ],
+      "bytes": 167021,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.584,
+      "missing": [
+        "post: I am Barack Obama, President of the United States -- AMA",
+        "post: PresidentObama",
+        "post: taking your questions for half an hour"
+      ],
+      "bytes": 167021,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.584,
+      "missing": [
+        "post: I am Barack Obama, President of the United States -- AMA",
+        "post: PresidentObama",
+        "post: taking your questions for half an hour"
+      ],
+      "bytes": 167021,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.564,
+      "missing": [
+        "post: I am Barack Obama, President of the United States -- AMA",
+        "post: PresidentObama",
+        "post: taking your questions for half an hour"
+      ],
+      "bytes": 167021,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    }
+  ]
+}

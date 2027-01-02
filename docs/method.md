@@ -44,6 +44,7 @@ Each time, we install the tool from scratch as its docs say, so it gets what a n
 ## How each tool reads pages
 
 - **curl**: one HTTP request, no browser. It is our yardstick: if curl gets the page, the site is easy.
+- **curl-cffi**: one HTTP request too, but it imitates the way a browser opens the connection. We asked for Chrome everywhere, and Safari on TikTok, which refused Chrome.
 - **agent-reach**: GitHub's API, yt-dlp for YouTube, its own browser for Reddit and X, and Jina Reader, an outside service, for the rest.
 - **crawl4ai**: a headless browser. On Reddit, X, Amazon, TikTok, Instagram and Cloudflare, we turned on its stealth and "magic" options and an 8-second wait.
 - **scrapling**: an HTTP request that imitates a browser for the control page and GitHub, a stealth browser for the others. We waited for the network to go quiet, or used its Cloudflare option on the Cloudflare demo.

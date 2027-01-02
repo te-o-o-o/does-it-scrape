@@ -1,0 +1,63 @@
+{
+  "tool": "curl-cffi",
+  "version": "v0.18.0",
+  "site": "reddit",
+  "case": "comments",
+  "date": "2027-01-02T04:15:36Z",
+  "checks": [
+    "comments"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 0.596,
+      "missing": [
+        "comments: I am Barack Obama, President of the United States -- AMA",
+        "comments: truthfully the main thing other than work"
+      ],
+      "bytes": 167021,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.57,
+      "missing": [
+        "comments: I am Barack Obama, President of the United States -- AMA",
+        "comments: truthfully the main thing other than work"
+      ],
+      "bytes": 167021,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.608,
+      "missing": [
+        "comments: I am Barack Obama, President of the United States -- AMA",
+        "comments: truthfully the main thing other than work"
+      ],
+      "bytes": 167021,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.614,
+      "missing": [
+        "comments: I am Barack Obama, President of the United States -- AMA",
+        "comments: truthfully the main thing other than work"
+      ],
+      "bytes": 167021,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.689,
+      "missing": [
+        "comments: I am Barack Obama, President of the United States -- AMA",
+        "comments: truthfully the main thing other than work"
+      ],
+      "bytes": 167021,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "tool": "curl-cffi",
+  "version": "v0.18.0",
+  "site": "github",
+  "date": "2027-01-02T04:15:11Z",
+  "checks": [
+    "thread"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 2.007,
+      "bytes": 340729
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.51,
+      "bytes": 340723
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.51,
+      "bytes": 340729
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.519,
+      "bytes": 340729
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.507,
+      "bytes": 340728
+    }
+  ]
+}

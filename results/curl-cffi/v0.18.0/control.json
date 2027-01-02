@@ -1,0 +1,37 @@
+{
+  "tool": "curl-cffi",
+  "version": "v0.18.0",
+  "site": "control",
+  "date": "2027-01-02T04:15:11Z",
+  "checks": [
+    "page"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 0.641,
+      "bytes": 25110
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.641,
+      "bytes": 25110
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.586,
+      "bytes": 25110
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.623,
+      "bytes": 25110
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.651,
+      "bytes": 25110
+    }
+  ]
+}

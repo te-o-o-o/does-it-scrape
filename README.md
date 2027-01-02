@@ -34,6 +34,7 @@ Thank you to each of them, and to everyone who maintains them:
 - [agent-reach](https://github.com/Panniantong/Agent-Reach)
 - [crawl4ai](https://github.com/unclecode/crawl4ai)
 - [curl](https://github.com/curl/curl)
+- [curl_cffi](https://github.com/lexiforest/curl_cffi)
 - [last30days](https://github.com/mvanhorn/last30days-skill)
 - [scrapling](https://github.com/D4Vinci/Scrapling)
 
@@ -47,7 +48,7 @@ This product includes software developed by UncleCode (https://x.com/unclecode) 
 - **Sandboxed.** Each check runs in a new container, in a VM that sees neither your files nor your local network.
 - **One HTML page.** The results become a single animated page that opens from disk.
 
-Tested so far: agent-reach, scrapling, crawl4ai, last30days and curl, on up to ten sites: a control page, YouTube, GitHub, Reddit, X, Amazon, TikTok, Instagram, LinkedIn and a Cloudflare demo.
+Tested so far: agent-reach, scrapling, crawl4ai, last30days, curl-cffi and curl, on up to ten sites: a control page, YouTube, GitHub, Reddit, X, Amazon, TikTok, Instagram, LinkedIn and a Cloudflare demo.
 
 ## How we test
 
@@ -64,6 +65,8 @@ These are the commands we ran:
 | Tool | Sites | Command |
 |---|---|---|
 | **curl** 8.24.0 | All | `curl -sL --compressed <url>` |
+| **curl-cffi** v0.18.0 | All but TikTok | `curl-cffi get <url> --impersonate chrome --body` |
+| | TikTok | `curl-cffi get <url> --impersonate safari --body` |
 | **agent-reach** v1.6.3 | GitHub | `agent-reach github read <repo or url>` |
 | | YouTube | `agent-reach youtube read <url>`<br>`agent-reach youtube subtitle <url>` |
 | | Reddit | `agent-reach reddit read <url>` |

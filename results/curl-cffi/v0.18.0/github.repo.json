@@ -1,0 +1,38 @@
+{
+  "tool": "curl-cffi",
+  "version": "v0.18.0",
+  "site": "github",
+  "case": "repo",
+  "date": "2027-01-02T04:15:38Z",
+  "checks": [
+    "repo"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 0.588,
+      "bytes": 473068
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.775,
+      "bytes": 473067
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.543,
+      "bytes": 473067
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.598,
+      "bytes": 473066
+    },
+    {
+      "outcome": "pass",
+      "seconds": 0.565,
+      "bytes": 473066
+    }
+  ]
+}
