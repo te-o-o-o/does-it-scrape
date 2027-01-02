@@ -1,0 +1,37 @@
+{
+  "tool": "curl-cffi",
+  "version": "v0.18.0",
+  "site": "amazon",
+  "date": "2027-01-02T04:15:11Z",
+  "checks": [
+    "product"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 2.67,
+      "bytes": 2498822
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.576,
+      "bytes": 2499362
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.651,
+      "bytes": 2513694
+    },
+    {
+      "outcome": "pass",
+      "seconds": 2.605,
+      "bytes": 2502189
+    },
+    {
+      "outcome": "pass",
+      "seconds": 3.145,
+      "bytes": 2519878
+    }
+  ]
+}

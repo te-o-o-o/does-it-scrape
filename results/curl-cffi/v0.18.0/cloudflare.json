@@ -1,0 +1,42 @@
+{
+  "tool": "curl-cffi",
+  "version": "v0.18.0",
+  "site": "cloudflare",
+  "date": "2027-01-02T04:15:11Z",
+  "checks": [
+    "page"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "error",
+      "seconds": 0.945,
+      "bytes": 5919,
+      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
+    },
+    {
+      "outcome": "error",
+      "seconds": 0.42,
+      "bytes": 5918,
+      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
+    },
+    {
+      "outcome": "error",
+      "seconds": 0.422,
+      "bytes": 5919,
+      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
+    },
+    {
+      "outcome": "error",
+      "seconds": 0.432,
+      "bytes": 5918,
+      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
+    },
+    {
+      "outcome": "error",
+      "seconds": 0.427,
+      "bytes": 5918,
+      "wall": "Cloudflare kept it on the waiting page: “Just a moment...”."
+    }
+  ]
+}

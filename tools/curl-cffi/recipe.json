@@ -1,0 +1,53 @@
+{
+  "repo": "https://github.com/lexiforest/curl_cffi",
+  "version": "v0.18.0",
+  "unnamed": ["control", "github", "youtube", "reddit", "x", "amazon", "tiktok", "cloudflare", "instagram", "linkedin"],
+  "sites": {
+    "control": {
+      "page": ["curl-cffi", "get", "https://www.rfc-editor.org/rfc/rfc2324.html", "--impersonate", "chrome", "--body"]
+    },
+    "github": {
+      "thread": ["curl-cffi", "get", "https://github.com/bitcoin/bitcoin/issues/1", "--impersonate", "chrome", "--body"]
+    },
+    "youtube": {
+      "info": ["curl-cffi", "get", "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "--impersonate", "chrome", "--body"]
+    },
+    "reddit": {
+      "post": ["curl-cffi", "get", "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/", "--impersonate", "chrome", "--body"]
+    },
+    "x": {
+      "post": ["curl-cffi", "get", "https://x.com/jack/status/20", "--impersonate", "chrome", "--body"]
+    },
+    "amazon": {
+      "product": ["curl-cffi", "get", "https://www.amazon.com/dp/0135957052", "--impersonate", "chrome", "--body"]
+    },
+    "tiktok": {
+      "video": ["curl-cffi", "get", "https://www.tiktok.com/@scout2015/video/6718335390845095173", "--impersonate", "safari", "--body"]
+    },
+    "cloudflare": {
+      "page": ["curl-cffi", "get", "https://www.scrapingcourse.com/cloudflare-challenge", "--impersonate", "chrome", "--body"]
+    },
+    "instagram": {
+      "post": ["curl-cffi", "get", "https://www.instagram.com/p/BsOGulcndj-/", "--impersonate", "chrome", "--body"]
+    },
+    "linkedin": {
+      "company": ["curl-cffi", "get", "https://www.linkedin.com/company/github", "--impersonate", "chrome", "--body"]
+    }
+  },
+  "cases": {
+    "github": {
+      "repo": ["curl-cffi", "get", "https://github.com/git/git", "--impersonate", "chrome", "--body"]
+    },
+    "youtube": {
+      "subtitles": []
+    },
+    "reddit": {
+      "comments": ["curl-cffi", "get", "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/", "--impersonate", "chrome", "--body"],
+      "list": ["curl-cffi", "get", "https://www.reddit.com/r/IAmA/top/?t=all", "--impersonate", "chrome", "--body"]
+    },
+    "instagram": {
+      "comments": ["curl-cffi", "get", "https://www.instagram.com/p/BsOGulcndj-/", "--impersonate", "chrome", "--body"],
+      "profile": ["curl-cffi", "get", "https://www.instagram.com/world_record_egg/", "--impersonate", "chrome", "--body"]
+    }
+  }
+}

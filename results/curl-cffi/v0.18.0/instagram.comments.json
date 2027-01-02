@@ -1,0 +1,38 @@
+{
+  "tool": "curl-cffi",
+  "version": "v0.18.0",
+  "site": "instagram",
+  "case": "comments",
+  "date": "2027-01-02T04:15:39Z",
+  "checks": [
+    "comments"
+  ],
+  "verdict": "works",
+  "attempts": [
+    {
+      "outcome": "pass",
+      "seconds": 1.744,
+      "bytes": 752977
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.206,
+      "bytes": 752964
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.708,
+      "bytes": 752975
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.197,
+      "bytes": 752963
+    },
+    {
+      "outcome": "pass",
+      "seconds": 1.79,
+      "bytes": 752976
+    }
+  ]
+}

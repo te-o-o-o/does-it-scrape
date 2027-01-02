@@ -1,0 +1,58 @@
+{
+  "tool": "curl-cffi",
+  "version": "v0.18.0",
+  "site": "reddit",
+  "case": "list",
+  "date": "2027-01-02T04:15:59Z",
+  "checks": [
+    "list"
+  ],
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "outcome": "missing",
+      "seconds": 0.692,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 166971,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.618,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 166971,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.627,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 166971,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.598,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 166971,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    },
+    {
+      "outcome": "missing",
+      "seconds": 0.637,
+      "missing": [
+        "list: 3 different links"
+      ],
+      "bytes": 166971,
+      "wall": "The site answered with a captcha: “Prove your humanity”."
+    }
+  ]
+}

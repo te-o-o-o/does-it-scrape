@@ -1,0 +1,12 @@
+{
+  "stars": 7076,
+  "promise": "Python binding for curl-impersonate fork via cffi. A http client that can impersonate browser tls/ja3/http2 fingerprints.",
+  "notes": [
+    "curl in disguise: same single request, but it opens the connection the way a real browser does.",
+    "On TikTok we used its Safari disguise. As Chrome, it got a “Please wait...” page five times out of five."
+  ],
+  "how": {
+    "*": "One HTTP request that imitates Chrome, down to the way it opens the connection. No browser, so no JavaScript runs.",
+    "tiktok": "One HTTP request that imitates Safari, down to the way it opens the connection. No browser, so no JavaScript runs."
+  }
+}
